@@ -4,7 +4,7 @@
 **Repository:** firetvstick2k2-afk/ASTRALIUM  
 **Arbeitsbranch:** `development`  
 **Letzter Funktionscommit:** `ec5d344501f46946d87d57004e60dee80eeabc79`  
-**Letzter bestätigter CI-Lauf:** CI #162, Run `46191504426`, vollständig erfolgreich auf dem Vorgängerstand `7bdd9b9b045a895cff6605fdf943246ad947d16e` (Android und iOS). CI für den neuen Funktionscommit `84a7cf4b8d0bed51fc5f941300b1f859aa7a94c7` steht noch aus.
+**Letzter bestätigter CI-Lauf:** CI #162, Run `46191504426`, vollständig erfolgreich auf dem Vorgängerstand `7bdd9b9b045a895cff6605fdf943246ad947d16e` (Android und iOS). CI für den aktuellen Code-Stand `ec5d344501f46946d87d57004e60dee80eeabc79` ist noch nicht erfolgreich bestätigt. Der erste Analyse-Lauf #163 scheiterte an neu ausgelösten Non-null-Assertion-Warnungen; diese wurden im Folgecommit entfernt. Nach diesem Dokumentationsupdate läuft die CI erneut.
 
 ## Aktueller technischer Stand
 
@@ -63,7 +63,7 @@
 ## Nächste Schritte
 1. CI #166 für Code-Stand `ec5d344501f46946d87d57004e60dee80eeabc79` abwarten und prüfen.
 2. Radix-Darstellung fachlich und visuell prüfen: Zeichenring-Orientierung, Hausachsen, Glyphen-Kollisionen und Aspektlinien.
-2. Zusätzliche Tests für Aspektdarstellung/Geometrie und Ergebnisdaten ergänzen.
+3. Zusätzliche Tests für Aspektdarstellung/Geometrie und Ergebnisdaten ergänzen.
 3. Unabhängige Referenztests für Ephemeriden und Häusersysteme vervollständigen.
 4. Native sichere Speicherung auf echten Android-/iOS-Geräten prüfen.
 5. Open-Meteo-Nutzungsbedingungen/Attribution für kommerzielle Nutzung klären; ebenso Rechte an Fixstern-Daten vor kommerziellem Einsatz.

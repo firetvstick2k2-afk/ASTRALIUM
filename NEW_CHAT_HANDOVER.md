@@ -4,7 +4,7 @@
 **Repository:** https://github.com/firetvstick2k2-afk/ASTRALIUM  
 **Branch:** `development`  
 **Letzter Funktionscommit:** `ec5d344501f46946d87d57004e60dee80eeabc79`  
-**Letzter bestätigter CI-Lauf:** #162 (Run `46191504426`) – vollständig erfolgreich auf dem Vorgängerstand. CI für Funktionscommit `84a7cf4b8d0bed51fc5f941300b1f859aa7a94c7` steht noch aus.  
+**Letzter bestätigter CI-Lauf:** #162 (Run `46191504426`) – vollständig erfolgreich auf dem Vorgängerstand. CI für den aktuellen Code-Stand `ec5d344501f46946d87d57004e60dee80eeabc79` ist noch nicht erfolgreich bestätigt. Der erste Analyse-Lauf #163 scheiterte an neu ausgelösten Non-null-Assertion-Warnungen; diese wurden im Folgecommit entfernt. Nach diesem Dokumentationsupdate läuft die CI erneut.  
 **Main:** unverändert lassen.
 
 ## Aktueller Stand
@@ -27,7 +27,7 @@
 ## Nächste Schritte
 1. CI #166 für Code-Stand `ec5d344501f46946d87d57004e60dee80eeabc79` abwarten und prüfen.
 2. Radix-Kreis fachlich/visuell prüfen: Orientierung, Häuser, Glyphen-Kollisionen und Aspektlinien.
-2. Gezielte Tests für Aspektdarstellung und Geometrie ergänzen.
+3. Gezielte Tests für Aspektdarstellung und Geometrie ergänzen.
 3. Ephemeriden- und Häusersystem-Referenztests vervollständigen.
 4. Native `flutter_secure_storage`-Funktion auf echten Android-/iOS-Geräten prüfen.
 5. Open-Meteo-Bedingungen/Attribution und Fixstern-Datenrechte vor kommerziellem Einsatz klären.
