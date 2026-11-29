@@ -159,7 +159,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const Text(
             'ASTRONOMISCHE DATEN',
             style: TextStyle(
-              color: Color(0xFF9A7135),
+              color: Color(0xFFFFE7A3),
               fontWeight: FontWeight.bold,
               letterSpacing: 1.5,
             ),
@@ -167,7 +167,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 8),
           const Text(
             'Lade die JPL-Ephemeriden einmalig auf dein Gerät. Danach stehen sie auch ohne Internetverbindung zur Verfügung.',
-            style: TextStyle(color: Color(0xFF716653), height: 1.45),
+            style: const TextStyle(color: Color(0xFFF1F4FA), height: 1.45, shadows: [Shadow(color: Colors.black87, blurRadius: 5)]),
           ),
           if (widget.runtime.restoreError != null) ...[
             const SizedBox(height: 12),
@@ -177,7 +177,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           if (widget.runtime.persistenceWarning != null) ...[
             const SizedBox(height: 8),
             Text(widget.runtime.persistenceWarning!,
-                style: const TextStyle(color: Color(0xFF9A7135))),
+                style: const TextStyle(color: Color(0xFFFFE7A3), shadows: [Shadow(color: Colors.black87, blurRadius: 5)])),
           ],
           const SizedBox(height: 16),
           Card(
@@ -203,7 +203,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ? '${_bytes(_received)} von ${_bytes(_total)} geladen'
                   : '${_bytes(_received)} geladen',
               textAlign: TextAlign.center,
-              style: const TextStyle(color: Color(0xFF716653)),
+              style: const TextStyle(color: Color(0xFFF1F4FA), shadows: [Shadow(color: Colors.black87, blurRadius: 5)]),
             ),
           ],
           if (_error != null) ...[
@@ -260,14 +260,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   const Chip(label: Text('Empfohlen')),
               ],
             ),
-            Text(kernel.coverage, style: const TextStyle(color: Color(0xFF716653))),
-            Text(kernel.sizeLabel, style: const TextStyle(color: Color(0xFF716653))),
+            Text(kernel.coverage, style: const TextStyle(color: Color(0xFFEAF0FA))),
+            Text(kernel.sizeLabel, style: const TextStyle(color: Color(0xFFEAF0FA))),
             if (path != null)
               Text(
                 'Lokal gespeichert: ${File(path).parent.path}',
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 11, color: Color(0xFF82745F)),
+                style: const TextStyle(fontSize: 11, color: Color(0xFF596579)),
               ),
             const SizedBox(height: 12),
             if (path != null && !isActive) ...[
@@ -287,7 +287,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ] else if (isActive)
               const Text('Diese Datei bleibt bis zum Beenden der App geöffnet.',
-                  style: TextStyle(color: Color(0xFF716653), fontSize: 12))
+                  style: TextStyle(color: Color(0xFF596579), fontSize: 12))
             else if (path == null)
               FilledButton.icon(
                 onPressed: isBusy ? null : () => _download(kernel),
