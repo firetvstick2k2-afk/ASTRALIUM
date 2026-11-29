@@ -117,7 +117,7 @@ class HomeScreen extends StatelessWidget {
           children: [
             _WelcomeHeader(),
             SizedBox(height: 22),
-            _BirthChartCard(),
+            _BirthChartCard(runtime: runtime),
             SizedBox(height: 16),
             _SectionHeading(title: 'DEIN UNIVERSUM'),
             SizedBox(height: 10),
@@ -190,14 +190,22 @@ class _WelcomeHeader extends StatelessWidget {
 }
 
 class _BirthChartCard extends StatelessWidget {
-  const _BirthChartCard();
+  const _BirthChartCard({required this.runtime});
+
+  final EphemerisRuntime runtime;
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Row(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => ProfilesScreen(runtime: runtime)),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Row(
           children: [
             Container(
               width: 104,
@@ -246,6 +254,7 @@ class _BirthChartCard extends StatelessWidget {
               ),
             ),
           ],
+          ),
         ),
       ),
     );
