@@ -3,7 +3,7 @@
 **Stand:** 29.11.2026  
 **Repository:** https://github.com/firetvstick2k2-afk/ASTRALIUM  
 **Branch:** `development`  
-**Letzter Funktionscommit:** `84a7cf4b8d0bed51fc5f941300b1f859aa7a94c7`  
+**Letzter Funktionscommit:** `ec5d344501f46946d87d57004e60dee80eeabc79`  
 **Letzter bestätigter CI-Lauf:** #162 (Run `46191504426`) – vollständig erfolgreich auf dem Vorgängerstand. CI für Funktionscommit `84a7cf4b8d0bed51fc5f941300b1f859aa7a94c7` steht noch aus.  
 **Main:** unverändert lassen.
 
@@ -25,7 +25,7 @@
 - `docs/HANDOFF.md` ist die ausführlichere technische Übergabe.
 
 ## Nächste Schritte
-1. CI für Funktionscommit `84a7cf4b8d0bed51fc5f941300b1f859aa7a94c7` abwarten und prüfen.
+1. CI #166 für Code-Stand `ec5d344501f46946d87d57004e60dee80eeabc79` abwarten und prüfen.
 2. Radix-Kreis fachlich/visuell prüfen: Orientierung, Häuser, Glyphen-Kollisionen und Aspektlinien.
 2. Gezielte Tests für Aspektdarstellung und Geometrie ergänzen.
 3. Ephemeriden- und Häusersystem-Referenztests vervollständigen.

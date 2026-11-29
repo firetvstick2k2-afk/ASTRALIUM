@@ -3,7 +3,7 @@
 **Stand:** 29.11.2026  
 **Repository:** firetvstick2k2-afk/ASTRALIUM  
 **Arbeitsbranch:** `development`  
-**Letzter Funktionscommit:** `84a7cf4b8d0bed51fc5f941300b1f859aa7a94c7`  
+**Letzter Funktionscommit:** `ec5d344501f46946d87d57004e60dee80eeabc79`  
 **Letzter bestätigter CI-Lauf:** CI #162, Run `46191504426`, vollständig erfolgreich auf dem Vorgängerstand `7bdd9b9b045a895cff6605fdf943246ad947d16e` (Android und iOS). CI für den neuen Funktionscommit `84a7cf4b8d0bed51fc5f941300b1f859aa7a94c7` steht noch aus.
 
 ## Aktueller technischer Stand
@@ -61,7 +61,7 @@
 7. Licence Studio, produktiven privaten Schlüssel, gemeinsamen TSL1-Produkt-Claim und Topf Secret Admin-Aktivierung nicht verändern.
 
 ## Nächste Schritte
-1. CI für Funktionscommit `84a7cf4b8d0bed51fc5f941300b1f859aa7a94c7` abwarten und prüfen.
+1. CI #166 für Code-Stand `ec5d344501f46946d87d57004e60dee80eeabc79` abwarten und prüfen.
 2. Radix-Darstellung fachlich und visuell prüfen: Zeichenring-Orientierung, Hausachsen, Glyphen-Kollisionen und Aspektlinien.
 2. Zusätzliche Tests für Aspektdarstellung/Geometrie und Ergebnisdaten ergänzen.
 3. Unabhängige Referenztests für Ephemeriden und Häusersysteme vervollständigen.
