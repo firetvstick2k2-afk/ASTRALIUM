@@ -53,6 +53,17 @@ class _ProfilesScreenState extends State<ProfilesScreen> {
   }
 
   Future<void> _calculateProfile(BirthProfile profile) async {
+    if (profile.birthTimeAccuracy == BirthTimeAccuracy.unknown ||
+        profile.birthTime == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Ohne Geburtszeit können Aszendent und Häuser nicht zuverlässig berechnet werden. Bitte ergänze später die Uhrzeit.',
+          ),
+        ),
+      );
+      return;
+    }
     final engine = widget.runtime.activeEngine;
     if (engine == null) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -72,7 +83,12 @@ class _ProfilesScreenState extends State<ProfilesScreen> {
       )(profile);
       if (!mounted) return;
       await Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => RadixScreen(result: result)),
+        MaterialPageRoute(
+          builder: (_) => RadixScreen(
+            result: result,
+            birthTimeAccuracy: profile.birthTimeAccuracy,
+          ),
+        ),
       );
     } catch (error) {
       if (!mounted) return;
@@ -187,16 +203,19 @@ class _ProfileDialog extends StatefulWidget {
 class _ProfileDialogState extends State<_ProfileDialog> {
   final _formKey = GlobalKey<FormState>();
   final _name = TextEditingController();
+  final _birthName = TextEditingController();
   final _time = TextEditingController();
   final _place = TextEditingController();
   final _geocoder = OpenMeteoBirthPlaceGeocoder();
   DateTime? _birthDate;
+  BirthTimeAccuracy _birthTimeAccuracy = BirthTimeAccuracy.exact;
   GeocodedBirthPlace? _selectedPlace;
   bool _searchingPlace = false;
 
   @override
   void dispose() {
     _name.dispose();
+    _birthName.dispose();
     _time.dispose();
     _place.dispose();
     super.dispose();
@@ -302,8 +321,10 @@ class _ProfileDialogState extends State<_ProfileDialog> {
       BirthProfile(
         id: DateTime.now().microsecondsSinceEpoch.toString(),
         name: _name.text.trim(),
+        birthName: _birthName.text.trim().isEmpty ? null : _birthName.text.trim(),
         birthDate: _birthDate!,
-        birthTime: time.isEmpty ? null : time,
+        birthTime: _birthTimeAccuracy == BirthTimeAccuracy.unknown || time.isEmpty ? null : time,
+        birthTimeAccuracy: _birthTimeAccuracy,
         birthPlace: _place.text.trim(),
         birthPlaceLatitude: place.latitudeDegrees,
         birthPlaceLongitude: place.longitudeDegrees,
@@ -328,6 +349,14 @@ class _ProfileDialogState extends State<_ProfileDialog> {
                 decoration: const InputDecoration(labelText: 'Name'),
                 validator: (value) =>
                     value == null || value.trim().isEmpty ? 'Bitte Namen eingeben' : null,
+              ),
+              const SizedBox(height: 8),
+              TextFormField(
+                controller: _birthName,
+                decoration: const InputDecoration(
+                  labelText: 'Geburtsname (optional)',
+                  hintText: 'z. B. Müller',
+                ),
               ),
               const SizedBox(height: 8),
               ListTile(
