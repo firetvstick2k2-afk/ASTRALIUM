@@ -157,6 +157,60 @@ class EphemerisDownloadService {
     }
   }
 
+
+  /// Imports a selected file stream without loading the large kernel into memory.
+  /// The existing installed kernel is kept until the imported file passes SHA-256.
+  Future<String> importStream(
+    EphemerisKernel kernel,
+    Stream<List<int>> bytes, {
+    required void Function(int received, int total) onProgress,
+    int total = -1,
+  }) async {
+    final target = await _fileFor(kernel);
+    final temporary = File('${target.path}.part');
+    var received = 0;
+    try {
+      final sink = temporary.openWrite();
+      try {
+        await for (final chunk in bytes) {
+          sink.add(chunk);
+          received += chunk.length;
+          onProgress(received, total);
+        }
+        await sink.flush();
+      } finally {
+        await sink.close();
+      }
+
+      if (total > 0 && received != total) {
+        throw const FormatException('Die importierte Datei ist unvollständig.');
+      }
+      final actual = await _sha256(temporary);
+      if (actual != kernel.sha256) {
+        throw const FormatException(
+          'Die SHA-256-Prüfung ist fehlgeschlagen. Die importierte Datei passt nicht zu dieser Ephemeride.',
+        );
+      }
+
+      await installedPath(kernel);
+      final backup = File('${target.path}.bak');
+      if (await target.exists()) await _fileRenamer(target, backup.path);
+      try {
+        await _fileRenamer(temporary, target.path);
+      } catch (_) {
+        if (!await target.exists() && await backup.exists()) {
+          await _fileRenamer(backup, target.path);
+        }
+        rethrow;
+      }
+      if (await backup.exists()) await backup.delete();
+      return target.path;
+    } catch (_) {
+      if (await temporary.exists()) await temporary.delete();
+      rethrow;
+    }
+  }
+
   Future<void> delete(EphemerisKernel kernel) async {
     final file = await _fileFor(kernel);
     final temporary = File('${file.path}.part');
