@@ -3,11 +3,16 @@
 **Stand:** 29.11.2026  
 **Repository:** https://github.com/firetvstick2k2-afk/ASTRALIUM  
 **Branch:** `development`  
-**Letzter Funktionscommit:** `ec5d344501f46946d87d57004e60dee80eeabc79`  
-**Letzter bestätigter CI-Lauf:** #169 (Run `46306718429`) – vollständig erfolgreich auf Branch `development`, HEAD `7dec92c5f32d11307dea92a048b19fb6a07c2190`. Android: Analyse, Tests, Debug-APK-Build und APK-Upload erfolgreich. iOS: Analyse, Tests und unsigned Build erfolgreich. Das Android-Artefakt `astralium-android-debug` wurde hochgeladen.  
+**Letzter Funktionscommit:** `c63a594c5b4f8dfc25918036a0fe89f6c9dcea16`  
+**Letzter bestätigter CI-Lauf:** #169 (Run `46306718429`) – vollständig erfolgreich auf Branch `development`. Neuere Änderungen sind in CI #184 (Run `46312441095`) auf dem aktuellen Branch-HEAD `c63a594c5b4f8dfc25918036a0fe89f6c9dcea16` eingereiht; Ergebnis steht noch aus.  
 **Main:** unverändert lassen.
 
 ## Aktueller Stand
+- Globale Lizenzsperre in `MaterialApp.builder`: Ohne wiederhergestellte und aktive TSL1-Lizenz wird die Lizenzseite über sämtliche App-Routen gelegt. Ungültige Lizenz, fehlende Lizenz und Speicherfehler sperren den Zugang (fail closed). Bei Deaktivierung wird der App-Inhalt ebenfalls sofort verdeckt. Verifier, privater Schlüssel, Licence Studio und Produkt-Claim blieben unverändert.
+- Lizenzbildschirmtext erläutert jetzt, dass ASTRALIUM nur mit gültiger Lizenz nutzbar ist.
+- Geburtsprofile speichern optionalen Geburtsnamen sowie `BirthTimeAccuracy` (`exact`, `approximate`, `unknown`); alte gespeicherte Profile bleiben kompatibel.
+- Profileingabe bietet genaue, ungefähre oder unbekannte Geburtszeit. Unbekannte Zeit wird ohne erfundene Uhrzeit gespeichert und die Radix-Berechnung wird dafür blockiert. Ungefähre Zeit wird in der Radix-Ansicht sichtbar als Näherung markiert.
+- Regressionstests für Geburtsname, ungefähre Zeitgenauigkeit und Legacy-Kompatibilität ergänzt.
 - Geburtsortsuche mit auswählbaren Treffern speichert Koordinaten, Land und IANA-Zeitzone im Geburtsprofil.
 - Profil-Tap führt über `CalculateProfileRadix`, historische IANA-Zeitauflösung und aktive Ephemeriden-Engine zur Radix-Berechnung.
 - Fehlende Geburtszeit sowie DST-Lücken/-Dopplungen werden nicht geraten.
