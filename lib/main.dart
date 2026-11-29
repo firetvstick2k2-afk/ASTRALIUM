@@ -181,15 +181,23 @@ class _WelcomeHeader extends StatelessWidget {
         Text(
           'Die Sprache der Sterne',
           style: TextStyle(
-            color: Color(0xFFF4EBDD),
+            color: Color(0xFFFFF3D9),
             fontSize: 27,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w700,
+            shadows: [
+              Shadow(color: Color(0xCC050D1B), blurRadius: 12, offset: Offset(0, 2)),
+              Shadow(color: Color(0x887A6A9D), blurRadius: 20),
+            ],
           ),
         ),
         SizedBox(height: 6),
         Text(
           'Entdecke dein persönliches Himmelsbild.',
-          style: TextStyle(color: Color(0xFFC0C9D8), fontSize: 15),
+          style: TextStyle(
+            color: Color(0xFFE0E8F5),
+            fontSize: 15,
+            shadows: [Shadow(color: Color(0xDD050D1B), blurRadius: 8)],
+          ),
         ),
       ],
     );
