@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import 'infrastructure/ephemeris/ephemeris_runtime.dart';
@@ -111,8 +113,9 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: SafeArea(
-        child: ListView(
+      body: _CosmicBackdrop(
+        child: SafeArea(
+          child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
           children: [
             _WelcomeHeader(),
@@ -157,10 +160,77 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
           ],
+          ),
         ),
       ),
     );
   }
+}
+
+class _CosmicBackdrop extends StatelessWidget {
+  const _CosmicBackdrop({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        const DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF0A1426), Color(0xFF142541), Color(0xFF090F1E)],
+            ),
+          ),
+        ),
+        const IgnorePointer(child: CustomPaint(painter: _StarfieldPainter())),
+        child,
+      ],
+    );
+  }
+}
+
+class _StarfieldPainter extends CustomPainter {
+  const _StarfieldPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final random = math.Random(27);
+    final stars = <Offset>[];
+    for (var i = 0; i < 115; i++) {
+      final point = Offset(random.nextDouble() * size.width, random.nextDouble() * size.height);
+      stars.add(point);
+      final radius = i % 13 == 0 ? 1.35 : 0.55 + random.nextDouble() * 0.55;
+      final paint = Paint()
+        ..color = (i % 9 == 0 ? const Color(0xFFD9BC83) : const Color(0xFFB9C9E5))
+            .withOpacity(i % 13 == 0 ? 0.78 : 0.38);
+      canvas.drawCircle(point, radius, paint);
+    }
+
+    final constellationPaint = Paint()
+      ..color = const Color(0xFFB18A4A).withOpacity(0.16)
+      ..strokeWidth = 0.7
+      ..style = PaintingStyle.stroke;
+    for (var i = 0; i + 1 < stars.length; i += 17) {
+      canvas.drawLine(stars[i], stars[i + 1], constellationPaint);
+      if (i + 4 < stars.length) canvas.drawLine(stars[i + 1], stars[i + 4], constellationPaint);
+    }
+
+    final glow = Paint()
+      ..shader = RadialGradient(
+        colors: [const Color(0xFF6552A3).withOpacity(0.12), Colors.transparent],
+      ).createShader(Rect.fromCircle(
+        center: Offset(size.width * 0.82, size.height * 0.24),
+        radius: size.width * 0.62,
+      ));
+    canvas.drawCircle(Offset(size.width * 0.82, size.height * 0.24), size.width * 0.62, glow);
+  }
+
+  @override
+  bool shouldRepaint(covariant _StarfieldPainter oldDelegate) => false;
 }
 
 class _WelcomeHeader extends StatelessWidget {
@@ -182,7 +252,7 @@ class _WelcomeHeader extends StatelessWidget {
         SizedBox(height: 6),
         Text(
           'Entdecke dein persönliches Himmelsbild.',
-          style: TextStyle(color: Color(0xFF716653), fontSize: 15),
+          style: TextStyle(color: Color(0xFFC0C9D8), fontSize: 15),
         ),
       ],
     );
@@ -197,6 +267,11 @@ class _BirthChartCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      color: const Color(0xFF182943).withOpacity(0.94),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(color: const Color(0xFFC6A66C).withOpacity(0.58)),
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
@@ -212,8 +287,8 @@ class _BirthChartCard extends StatelessWidget {
               height: 104,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: const Color(0xFF17263D),
-                border: Border.all(color: const Color(0xFFB18A4A), width: 2),
+                color: const Color(0xFF0B172B),
+                border: Border.all(color: const Color(0xFFD1B477), width: 2),
               ),
               child: const Center(
                 child: RadixPreview(size: 96),
@@ -227,7 +302,7 @@ class _BirthChartCard extends StatelessWidget {
                   Text(
                     'Dein Geburtshoroskop',
                     style: TextStyle(
-                      color: Color(0xFF17263D),
+                      color: Color(0xFFF4EBDD),
                       fontSize: 17,
                       fontWeight: FontWeight.w600,
                     ),
@@ -236,7 +311,7 @@ class _BirthChartCard extends StatelessWidget {
                   Text(
                     'Lege dein Geburtsprofil an und entdecke dein persönliches Radix.',
                     style: TextStyle(
-                      color: Color(0xFF716653),
+                      color: Color(0xFFC0C9D8),
                       height: 1.4,
                     ),
                   ),
@@ -244,7 +319,7 @@ class _BirthChartCard extends StatelessWidget {
                   Text(
                     'PROFIL ANLEGEN  →',
                     style: TextStyle(
-                      color: Color(0xFF9A7135),
+                      color: Color(0xFFD7B879),
                       letterSpacing: 1.1,
                       fontWeight: FontWeight.bold,
                       fontSize: 11,
@@ -271,7 +346,7 @@ class _SectionHeading extends StatelessWidget {
     return Text(
       title,
       style: const TextStyle(
-        color: Color(0xFF9A7135),
+        color: Color(0xFFD7B879),
         fontWeight: FontWeight.bold,
         letterSpacing: 2,
         fontSize: 11,
@@ -296,12 +371,17 @@ class _FeatureTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      margin: const EdgeInsets.only(bottom: 9),
+      color: const Color(0xFF172943).withOpacity(0.92),
+      margin: const EdgeInsets.only(bottom: 10),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(color: const Color(0xFF8192AD).withOpacity(0.24)),
+      ),
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
         leading: CircleAvatar(
-          backgroundColor: const Color(0xFFECE1CE),
-          foregroundColor: const Color(0xFF17263D),
+          backgroundColor: const Color(0xFF2A3B58),
+          foregroundColor: const Color(0xFFD7B879),
           child: Icon(icon),
         ),
         title: Text(
@@ -313,11 +393,11 @@ class _FeatureTile extends StatelessWidget {
         ),
         subtitle: Text(
           subtitle,
-          style: const TextStyle(color: Color(0xFF716653)),
+          style: const TextStyle(color: Color(0xFFC0C9D8)),
         ),
         trailing: const Icon(
           Icons.chevron_right,
-          color: Color(0xFF9A7135),
+          color: Color(0xFFD7B879),
         ),
         onTap: onTap,
       ),
