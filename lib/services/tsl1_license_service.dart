@@ -31,8 +31,7 @@ class SecureLicenseTokenStore implements LicenseTokenStore {
 }
 
 /// Keeps the signed token in platform secure storage and re-verifies it
-/// whenever the app starts. This service reports entitlement state only;
-/// it deliberately does not lock the rest of the app.
+/// whenever the app starts. The application shell uses this state to gate access.
 class Tsl1LicenseService extends ChangeNotifier {
   Tsl1LicenseService({
     LicenseTokenStore? store,
