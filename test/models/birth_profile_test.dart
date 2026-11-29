@@ -26,7 +26,7 @@ void main() {
   test('round-trips birth name and approximate birth time accuracy', () {
     final profile = BirthProfile(
       id: 'profile-approx',
-      name: 'Andre Schlüter',
+      name: 'André Schlüter',
       birthName: 'Müller',
       birthDate: DateTime(1977, 9, 27),
       birthTime: '14:00',
@@ -36,6 +36,7 @@ void main() {
 
     final restored = BirthProfile.fromJson(profile.toJson());
 
+    expect(restored.name, 'André Schlüter');
     expect(restored.birthName, 'Müller');
     expect(restored.birthTime, '14:00');
     expect(restored.birthTimeAccuracy, BirthTimeAccuracy.approximate);
