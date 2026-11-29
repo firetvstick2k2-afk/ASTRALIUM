@@ -33,6 +33,20 @@ class AstraliumApp extends StatelessWidget {
     return MaterialApp(
       title: 'ASTRALIUM',
       debugShowCheckedModeBanner: false,
+      builder: (context, child) => AnimatedBuilder(
+        animation: licenseService,
+        builder: (context, _) {
+          if (!licenseService.isRestored) {
+            return const Scaffold(
+              body: Center(child: CircularProgressIndicator()),
+            );
+          }
+          if (licenseService.status != LicenseStatus.active) {
+            return LicenseScreen(service: licenseService);
+          }
+          return child ?? const SizedBox.shrink();
+        },
+      ),
       theme: ThemeData(
         useMaterial3: true,
         scaffoldBackgroundColor: parchment,
@@ -57,7 +71,7 @@ class AstraliumApp extends StatelessWidget {
           ),
         ),
       ),
-      home: LicenseGate(runtime: runtime, licenseService: licenseService),
+      home: HomeScreen(runtime: runtime, licenseService: licenseService),
     );
   }
 }
@@ -302,33 +316,3 @@ class _FeatureTile extends StatelessWidget {
   }
 }
 
-
-/// Blocks all application features until a valid TSL1 license is active.
-class LicenseGate extends StatelessWidget {
-  const LicenseGate({
-    super.key,
-    required this.runtime,
-    required this.licenseService,
-  });
-
-  final EphemerisRuntime runtime;
-  final Tsl1LicenseService licenseService;
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: licenseService,
-      builder: (context, _) {
-        if (!licenseService.isRestored) {
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
-        }
-        if (licenseService.status != LicenseStatus.active) {
-          return LicenseScreen(service: licenseService);
-        }
-        return HomeScreen(runtime: runtime, licenseService: licenseService);
-      },
-    );
-  }
-}
