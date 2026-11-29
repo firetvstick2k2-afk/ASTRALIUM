@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'infrastructure/ephemeris/ephemeris_runtime.dart';
 import 'services/ephemeris_download_service.dart';
@@ -34,6 +35,9 @@ class AstraliumApp extends StatelessWidget {
 
     return MaterialApp(
       title: 'ASTRALIUM',
+      locale: const Locale('de', 'DE'),
+      supportedLocales: const [Locale('de', 'DE')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       debugShowCheckedModeBanner: false,
       builder: (context, child) => AnimatedBuilder(
         animation: licenseService,
@@ -198,35 +202,69 @@ class _StarfieldPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // Deterministic star positions keep the sky calm and recognizable.
     final random = math.Random(27);
-    final stars = <Offset>[];
-    for (var i = 0; i < 115; i++) {
-      final point = Offset(random.nextDouble() * size.width, random.nextDouble() * size.height);
-      stars.add(point);
-      final radius = i % 13 == 0 ? 1.35 : 0.55 + random.nextDouble() * 0.55;
-      final paint = Paint()
-        ..color = (i % 9 == 0 ? const Color(0xFFD9BC83) : const Color(0xFFB9C9E5))
-            .withOpacity(i % 13 == 0 ? 0.78 : 0.38);
-      canvas.drawCircle(point, radius, paint);
+    for (var i = 0; i < 150; i++) {
+      final point = Offset(
+        random.nextDouble() * size.width,
+        random.nextDouble() * size.height,
+      );
+      final bright = i % 11 == 0;
+      final radius = bright ? 1.45 : 0.55 + random.nextDouble() * 0.5;
+      final color = bright ? const Color(0xFFFFD995) : const Color(0xFFD9E5F7);
+      canvas.drawCircle(
+        point,
+        radius,
+        Paint()..color = color.withOpacity(bright ? 0.92 : 0.58),
+      );
+      if (bright) {
+        final glow = Paint()
+          ..color = color.withOpacity(0.13)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3);
+        canvas.drawCircle(point, radius * 3.2, glow);
+      }
     }
 
-    final constellationPaint = Paint()
-      ..color = const Color(0xFFB18A4A).withOpacity(0.16)
-      ..strokeWidth = 0.7
+    // Three subtle, intentional constellation patterns instead of random
+    // long connections across the entire screen.
+    const constellations = [
+      [Offset(.10, .20), Offset(.17, .16), Offset(.23, .22), Offset(.29, .13)],
+      [Offset(.70, .18), Offset(.77, .24), Offset(.84, .17), Offset(.91, .25)],
+      [Offset(.16, .70), Offset(.23, .65), Offset(.29, .72), Offset(.36, .66)],
+      [Offset(.66, .76), Offset(.73, .69), Offset(.80, .75), Offset(.87, .68)],
+    ];
+    final linePaint = Paint()
+      ..color = const Color(0xFFD6B878).withOpacity(0.34)
+      ..strokeWidth = 0.85
       ..style = PaintingStyle.stroke;
-    for (var i = 0; i + 1 < stars.length; i += 17) {
-      canvas.drawLine(stars[i], stars[i + 1], constellationPaint);
-      if (i + 4 < stars.length) canvas.drawLine(stars[i + 1], stars[i + 4], constellationPaint);
+    final nodePaint = Paint()..color = const Color(0xFFFFD995).withOpacity(0.8);
+    for (final constellation in constellations) {
+      final points = constellation
+          .map((point) => Offset(point.dx * size.width, point.dy * size.height))
+          .toList();
+      for (var i = 0; i < points.length - 1; i++) {
+        canvas.drawLine(points[i], points[i + 1], linePaint);
+      }
+      for (final point in points) {
+        canvas.drawCircle(point, 1.5, nodePaint);
+      }
     }
 
     final glow = Paint()
       ..shader = RadialGradient(
-        colors: [const Color(0xFF6552A3).withOpacity(0.12), Colors.transparent],
+        colors: [
+          const Color(0xFF7963B8).withOpacity(0.18),
+          Colors.transparent,
+        ],
       ).createShader(Rect.fromCircle(
-        center: Offset(size.width * 0.82, size.height * 0.24),
-        radius: size.width * 0.62,
+        center: Offset(size.width * 0.78, size.height * 0.30),
+        radius: size.width * 0.58,
       ));
-    canvas.drawCircle(Offset(size.width * 0.82, size.height * 0.24), size.width * 0.62, glow);
+    canvas.drawCircle(
+      Offset(size.width * 0.78, size.height * 0.30),
+      size.width * 0.58,
+      glow,
+    );
   }
 
   @override
@@ -244,7 +282,7 @@ class _WelcomeHeader extends StatelessWidget {
         Text(
           'Die Sprache der Sterne',
           style: TextStyle(
-            color: Color(0xFF17263D),
+            color: Color(0xFFF4EBDD),
             fontSize: 27,
             fontWeight: FontWeight.w600,
           ),
