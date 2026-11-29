@@ -4,9 +4,14 @@ import '../domain/astrology/chart_calculation_result.dart';
 import '../widgets/radix_preview.dart';
 
 class RadixScreen extends StatelessWidget {
-  const RadixScreen({super.key, this.result});
+  const RadixScreen({
+    super.key,
+    this.result,
+    this.isApproximateBirthTime = false,
+  });
 
   final ChartCalculationResult? result;
+  final bool isApproximateBirthTime;
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +38,19 @@ class RadixScreen extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
             ),
+            if (isApproximateBirthTime) ...[
+              const SizedBox(height: 8),
+              Card(
+                color: const Color(0xFF3A2D1D),
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Text(
+                    'Hinweis: Die Geburtszeit ist ungefähr. Aszendent, MC und Häuser können deshalb abweichen.',
+                    style: const TextStyle(color: Color(0xFFF2D9A6), height: 1.4),
+                  ),
+                ),
+              ),
+            ],
             const SizedBox(height: 12),
             Center(
               child: InteractiveViewer(
