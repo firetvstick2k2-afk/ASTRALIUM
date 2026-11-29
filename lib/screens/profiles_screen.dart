@@ -364,21 +364,122 @@ class _ProfileDialogState extends State<_ProfileDialog> {
                 trailing: const Icon(Icons.calendar_month),
                 onTap: _chooseDate,
               ),
-              TextFormField(
-                controller: _time,
+              DropdownButtonFormField<BirthTimeAccuracy>(
+                value: _birthTimeAccuracy,
                 decoration: const InputDecoration(
-                  labelText: 'Geburtszeit',
-                  hintText: 'z. B. 14:35',
+                  labelText: 'Genauigkeit der Geburtszeit',
                 ),
-                keyboardType: TextInputType.datetime,
-                validator: (value) {
-                  final text = value?.trim() ?? '';
-                  if (text.isEmpty) return 'Für die genaue Radix-Berechnung erforderlich';
-                  return RegExp(r'^([01]\d|2[0-3]):[0-5]\d$').hasMatch(text)
-                      ? null
-                      : 'Bitte HH:MM verwenden';
+                items: const [
+                  DropdownMenuItem(
+                    value: BirthTimeAccuracy.exact,
+                    child: Text('Uhrzeit genau bekannt'),
+                  ),
+                  DropdownMenuItem(
+                    value: BirthTimeAccuracy.approximate,
+                    child: Text('Uhrzeit ungefähr bekannt'),
+                  ),
+                  DropdownMenuItem(
+                    value: BirthTimeAccuracy.unknown,
+                    child: Text('Geburtszeit unbekannt'),
+                  ),
+                ],
+                onChanged: (value) {
+                  if (value == null) return;
+                  setState(() {
+                    _birthTimeAccuracy = value;
+                    if (value == BirthTimeAccuracy.unknown) _time.clear();
+                  });
                 },
               ),
+              if (_birthTimeAccuracy != BirthTimeAccuracy.unknown) ...[
+                const SizedBox(height: 8),
+                TextFormField(
+                  controller: _time,
+                  decoration: InputDecoration(
+                    labelText: _birthTimeAccuracy == BirthTimeAccuracy.approximate
+                        ? 'Ungefähre Geburtszeit'
+                        : 'Geburtszeit',
+                    hintText: 'z. B. 14:00',
+                  ),
+                  keyboardType: TextInputType.datetime,
+                  validator: (value) {
+                    if (_birthTimeAccuracy == BirthTimeAccuracy.unknown) return null;
+                    final text = value?.trim() ?? '';
+                    if (text.isEmpty) return 'Bitte eine Uhrzeit eingeben';
+                    return RegExp(r'^([01]\\d|2[0-3]):[0-5]\\d
+              const SizedBox(height: 8),
+              TextFormField(
+                controller: _place,
+                decoration: InputDecoration(
+                  labelText: 'Geburtsort',
+                  hintText: 'z. B. Münster',
+                  suffixIcon: IconButton(
+                    tooltip: 'Ort suchen',
+                    onPressed: _searchingPlace ? null : _searchBirthPlace,
+                    icon: _searchingPlace
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.search),
+                  ),
+                ),
+                onChanged: (_) => setState(() => _selectedPlace = null),
+                validator: (value) =>
+                    value == null || value.trim().isEmpty ? 'Bitte Geburtsort eingeben' : null,
+              ),
+              if (_selectedPlace != null) ...[
+                const SizedBox(height: 6),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Ausgewählt: ${_selectedPlace!.timeZoneId}',
+                    style: const TextStyle(color: Color(0xFF47734D), fontSize: 12),
+                  ),
+                ),
+              ],
+              const SizedBox(height: 4),
+              const Text(
+                'Für die Berechnung wird der ausgewählte Ort mit Koordinaten und historischer Zeitzone gespeichert.',
+                style: TextStyle(color: Color(0xFF716653), fontSize: 12),
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Abbrechen'),
+        ),
+        FilledButton(onPressed: _save, child: const Text('Speichern')),
+      ],
+    );
+  }
+}
+).hasMatch(text)
+                        ? null
+                        : 'Bitte HH:MM verwenden';
+                  },
+                ),
+              ],
+              if (_birthTimeAccuracy == BirthTimeAccuracy.approximate)
+                const Padding(
+                  padding: EdgeInsets.only(top: 6),
+                  child: Text(
+                    'Die Radix wird als Näherung berechnet. Aszendent und Häuser können abweichen.',
+                    style: TextStyle(color: Color(0xFF9A7135), fontSize: 12),
+                  ),
+                ),
+              if (_birthTimeAccuracy == BirthTimeAccuracy.unknown)
+                const Padding(
+                  padding: EdgeInsets.only(top: 6),
+                  child: Text(
+                    'Ohne Geburtszeit kann keine verlässliche Radix mit Aszendent und Häusern erstellt werden.',
+                    style: TextStyle(color: Color(0xFF9A7135), fontSize: 12),
+                  ),
+                ),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _place,
