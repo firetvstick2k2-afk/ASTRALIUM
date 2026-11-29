@@ -482,12 +482,6 @@ class _ProfileDialogState extends State<_ProfileDialog> {
     );
   }
 }
-).hasMatch(text)
-                        ? null
-                        : 'Bitte HH:MM verwenden';
-                  },
-                ),
-              ],
               if (_birthTimeAccuracy == BirthTimeAccuracy.approximate)
                 const Padding(
                   padding: EdgeInsets.only(top: 6),
