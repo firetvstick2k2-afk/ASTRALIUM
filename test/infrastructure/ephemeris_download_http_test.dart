@@ -74,6 +74,47 @@ void main() {
       expect(progress.last.$2, expectedBytes.length);
     });
 
+
+    test('imports a verified offline kernel stream', () async {
+      final kernel = await serve();
+      final importedPath = await service.importStream(
+        kernel,
+        Stream<List<int>>.fromIterable([
+          expectedBytes.sublist(0, 8),
+          expectedBytes.sublist(8),
+        ]),
+        total: expectedBytes.length,
+        onProgress: (_, __) {},
+      );
+
+      expect(await File(importedPath).readAsBytes(), expectedBytes);
+      expect(await File('$importedPath.part').exists(), isFalse);
+    });
+
+    test('rejects an invalid offline file and preserves the installed kernel',
+        () async {
+      final directory = Directory('${temporaryDirectory.path}/ephemerides');
+      await directory.create();
+      final installed = File('${directory.path}/fixture.bsp');
+      await installed.writeAsBytes(expectedBytes);
+      final kernel = await serve(
+        body: utf8.encode('not-the-pinned-kernel'),
+      );
+
+      await expectLater(
+        service.importStream(
+          kernel,
+          Stream<List<int>>.value(utf8.encode('not-the-pinned-kernel')),
+          onProgress: (_, __) {},
+        ),
+        throwsA(isA<FormatException>()),
+      );
+
+      expect(await installed.readAsBytes(), expectedBytes);
+      expect(await File('${installed.path}.part').exists(), isFalse);
+      expect(await File('${installed.path}.bak').exists(), isFalse);
+    });
+
     test('downloads and verifies a chunked response without Content-Length',
         () async {
       final kernel = await serve(omitContentLength: true);
