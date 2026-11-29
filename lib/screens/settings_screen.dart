@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:file_picker/file_picker.dart';
 
 import '../infrastructure/ephemeris/ephemeris_runtime.dart';
 import '../services/ephemeris_download_service.dart';
@@ -58,6 +59,47 @@ class _SettingsScreenState extends State<SettingsScreen> {
       );
       if (!mounted) return;
       setState(() => _installed[kernel.id] = path);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _error = error.toString());
+    } finally {
+      if (mounted) setState(() => _downloading = null);
+    }
+  }
+
+
+  Future<void> _import(EphemerisKernel kernel) async {
+    try {
+      final selected = await FilePicker.pickFile(
+        type: FileType.custom,
+        allowedExtensions: const ['bsp'],
+      );
+      if (selected == null) return;
+      final stream = selected.readAsByteStream();
+      final total = selected.lengthSync() ?? await selected.length() ?? -1;
+      setState(() {
+        _downloading = kernel.id;
+        _received = 0;
+        _total = total;
+        _error = null;
+      });
+      final path = await widget.runtime.importKernel(
+        kernel,
+        stream,
+        total: total,
+        onProgress: (received, expected) {
+          if (!mounted) return;
+          setState(() {
+            _received = received;
+            _total = expected;
+          });
+        },
+      );
+      if (!mounted) return;
+      setState(() => _installed[kernel.id] = path);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${kernel.title} wurde offline importiert und geprüft.')),
+      );
     } catch (error) {
       if (!mounted) return;
       setState(() => _error = error.toString());
@@ -255,6 +297,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     : const Icon(Icons.download),
                 label: Text(isDownloading ? 'Wird geladen …' : 'Herunterladen'),
               ),
+            if (!isActive) ...[
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: isBusy ? null : () => _import(kernel),
+                icon: const Icon(Icons.folder_open),
+                label: const Text('Datei offline importieren'),
+              ),
+            ],
           ],
         ),
       ),
