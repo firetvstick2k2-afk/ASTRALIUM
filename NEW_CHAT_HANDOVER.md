@@ -4,7 +4,7 @@
 **Repository:** https://github.com/firetvstick2k2-afk/ASTRALIUM  
 **Branch:** `development`  
 **Letzter Funktionscommit:** `ec5d344501f46946d87d57004e60dee80eeabc79`  
-**Letzter bestätigter CI-Lauf:** #162 (Run `46191504426`) – vollständig erfolgreich auf dem Vorgängerstand. CI für den aktuellen Code-Stand `ec5d344501f46946d87d57004e60dee80eeabc79` ist noch nicht erfolgreich bestätigt. Der erste Analyse-Lauf #163 scheiterte an neu ausgelösten Non-null-Assertion-Warnungen; diese wurden im Folgecommit entfernt. Nach diesem Dokumentationsupdate läuft die CI erneut.  
+**Letzter bestätigter CI-Lauf:** #169 (Run `46306718429`) – vollständig erfolgreich auf Branch `development`, HEAD `7dec92c5f32d11307dea92a048b19fb6a07c2190`. Android: Analyse, Tests, Debug-APK-Build und APK-Upload erfolgreich. iOS: Analyse, Tests und unsigned Build erfolgreich. Das Android-Artefakt `astralium-android-debug` wurde hochgeladen.  
 **Main:** unverändert lassen.
 
 ## Aktueller Stand
@@ -25,13 +25,12 @@
 - `docs/HANDOFF.md` ist die ausführlichere technische Übergabe.
 
 ## Nächste Schritte
-1. Den neuesten CI-Lauf für den aktuellen Branch-Stand abwarten und prüfen.
-2. Radix-Kreis fachlich/visuell prüfen: Orientierung, Häuser, Glyphen-Kollisionen und Aspektlinien.
-3. Gezielte Tests für Aspektdarstellung und Geometrie ergänzen.
-4. Ephemeriden- und Häusersystem-Referenztests vervollständigen.
-5. Native `flutter_secure_storage`-Funktion auf echten Android-/iOS-Geräten prüfen.
-6. Open-Meteo-Bedingungen/Attribution und Fixstern-Datenrechte vor kommerziellem Einsatz klären.
-7. Funktionskatalog gemeinsam priorisieren.
+1. Radix-Kreis fachlich/visuell prüfen: Orientierung, Häuser, Glyphen-Kollisionen und Aspektlinien. Die Quellcode-Prüfung bestätigt aktuell ASC links und die Zuordnung der Längengrade relativ zum ASC; die tatsächliche optische Wirkung und Kollisionen müssen noch anhand einer Geräteansicht geprüft werden.
+2. Gezielte Tests für Aspektdarstellung und Geometrie ergänzen.
+3. Ephemeriden- und Häusersystem-Referenztests vervollständigen.
+4. Native `flutter_secure_storage`-Funktion auf echten Android-/iOS-Geräten prüfen.
+5. Open-Meteo-Bedingungen/Attribution und Fixstern-Datenrechte vor kommerziellem Einsatz klären.
+6. Funktionskatalog gemeinsam priorisieren.
 
 ## Wichtige fachliche Anforderungen
 - Klassische, traditionelle und moderne Astrologie getrennt führen.
