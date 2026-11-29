@@ -25,13 +25,13 @@
 - `docs/HANDOFF.md` ist die ausführlichere technische Übergabe.
 
 ## Nächste Schritte
-1. CI #166 für Code-Stand `ec5d344501f46946d87d57004e60dee80eeabc79` abwarten und prüfen.
+1. Den neuesten CI-Lauf für den aktuellen Branch-Stand abwarten und prüfen.
 2. Radix-Kreis fachlich/visuell prüfen: Orientierung, Häuser, Glyphen-Kollisionen und Aspektlinien.
 3. Gezielte Tests für Aspektdarstellung und Geometrie ergänzen.
-3. Ephemeriden- und Häusersystem-Referenztests vervollständigen.
-4. Native `flutter_secure_storage`-Funktion auf echten Android-/iOS-Geräten prüfen.
-5. Open-Meteo-Bedingungen/Attribution und Fixstern-Datenrechte vor kommerziellem Einsatz klären.
-6. Funktionskatalog gemeinsam priorisieren.
+4. Ephemeriden- und Häusersystem-Referenztests vervollständigen.
+5. Native `flutter_secure_storage`-Funktion auf echten Android-/iOS-Geräten prüfen.
+6. Open-Meteo-Bedingungen/Attribution und Fixstern-Datenrechte vor kommerziellem Einsatz klären.
+7. Funktionskatalog gemeinsam priorisieren.
 
 ## Wichtige fachliche Anforderungen
 - Klassische, traditionelle und moderne Astrologie getrennt führen.

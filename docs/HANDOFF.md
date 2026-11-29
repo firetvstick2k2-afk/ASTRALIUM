@@ -61,10 +61,10 @@
 7. Licence Studio, produktiven privaten Schlüssel, gemeinsamen TSL1-Produkt-Claim und Topf Secret Admin-Aktivierung nicht verändern.
 
 ## Nächste Schritte
-1. CI #166 für Code-Stand `ec5d344501f46946d87d57004e60dee80eeabc79` abwarten und prüfen.
+1. Den neuesten CI-Lauf für den aktuellen Branch-Stand abwarten und prüfen.
 2. Radix-Darstellung fachlich und visuell prüfen: Zeichenring-Orientierung, Hausachsen, Glyphen-Kollisionen und Aspektlinien.
 3. Zusätzliche Tests für Aspektdarstellung/Geometrie und Ergebnisdaten ergänzen.
-3. Unabhängige Referenztests für Ephemeriden und Häusersysteme vervollständigen.
-4. Native sichere Speicherung auf echten Android-/iOS-Geräten prüfen.
-5. Open-Meteo-Nutzungsbedingungen/Attribution für kommerzielle Nutzung klären; ebenso Rechte an Fixstern-Daten vor kommerziellem Einsatz.
-6. Funktionskatalog gemeinsam priorisieren.
+4. Unabhängige Referenztests für Ephemeriden und Häusersysteme vervollständigen.
+5. Native sichere Speicherung auf echten Android-/iOS-Geräten prüfen.
+6. Open-Meteo-Nutzungsbedingungen/Attribution für kommerzielle Nutzung klären; ebenso Rechte an Fixstern-Daten vor kommerziellem Einsatz.
+7. Funktionskatalog gemeinsam priorisieren.
