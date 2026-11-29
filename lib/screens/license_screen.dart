@@ -188,7 +188,7 @@ class _LicenseScreenState extends State<LicenseScreen> {
               ],
               const SizedBox(height: 24),
               const Text(
-                'Der Lizenzschlüssel wird verschlüsselt im sicheren Speicher des Geräts abgelegt und beim nächsten App-Start erneut geprüft. Ohne gültige Lizenz bleibt die App derzeit weiterhin zugänglich; es wird noch keine globale App-Sperre aktiviert.',
+                'Der Lizenzschlüssel wird sicher auf diesem Gerät gespeichert und bei jedem App-Start offline geprüft. ASTRALIUM ist nur mit einer gültigen Lizenz nutzbar.',
                 style: TextStyle(color: Color(0xFF82745F), fontSize: 12, height: 1.45),
               ),
             ],
