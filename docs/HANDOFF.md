@@ -3,12 +3,14 @@
 **Stand:** 29.11.2026  
 **Repository:** firetvstick2k2-afk/ASTRALIUM  
 **Arbeitsbranch:** `development`  
-**Letzter Funktionscommit:** `ec5d344501f46946d87d57004e60dee80eeabc79`  
-**Letzter bestätigter CI-Lauf:** CI #169, Run `46306718429`, vollständig erfolgreich auf Branch `development`, HEAD `7dec92c5f32d11307dea92a048b19fb6a07c2190`. Android: Analyse, Tests, Debug-APK-Build und APK-Upload erfolgreich. iOS: Analyse, Tests und unsigned Build erfolgreich. Das Android-Artefakt `astralium-android-debug` wurde hochgeladen.
+**Letzter Funktionscommit:** `c63a594c5b4f8dfc25918036a0fe89f6c9dcea16`  
+**Letzter bestätigter CI-Lauf:** CI #169, Run `46306718429`, vollständig erfolgreich. Neuere Änderungen laufen in CI #184, Run `46312441095`, auf Branch `development`, HEAD `c63a594c5b4f8dfc25918036a0fe89f6c9dcea16`; Ergebnis steht noch aus. Das Android-Artefakt `astralium-android-debug` wurde hochgeladen.
 
 ## Aktueller technischer Stand
 
 ### Geburtsprofile und Radix
+- Geburtsprofile speichern optional den Geburtsnamen und die Genauigkeit der Uhrzeit (`exact`, `approximate`, `unknown`). JSON-Altbestände ohne diese Felder bleiben lesbar; vorhandene Uhrzeiten werden als exakt interpretiert, fehlende als unbekannt.
+- Die Profileingabe bietet die drei Zeitgenauigkeitsoptionen. Bei unbekannter Uhrzeit wird keine Uhrzeit geraten und die Radix-Berechnung blockiert; bei ungefährer Uhrzeit wird die Radix sichtbar als Näherung gekennzeichnet (ASC/MC/Häuser können abweichen).
 - Geburtsortsuche mit auswählbaren Treffern speichert Koordinaten, Land und IANA-Zeitzone im Geburtsprofil.
 - `CalculateProfileRadix` führt Profile über `IanaBirthChartInputResolver` und die aktive Ephemeriden-Engine zur Berechnung.
 - Historische IANA-Zeitzonen werden für die Umrechnung lokaler Geburtszeit nach UTC verwendet. Fehlende Geburtszeit sowie nicht eindeutige/nicht existente DST-Zeiten werden nicht geraten.
@@ -43,12 +45,13 @@
 - Astrodienst (astro.com) und die vom Nutzer bereitgestellte Beispiel-Preisliste dienen als Ideen-/Recherchequellen. Keine Texte, Preise oder geschützten Inhalte übernehmen.
 
 ## TSL1-Lizenzintegration
+- Globale App-Zugangssperre ist jetzt aktiviert: `MaterialApp.builder` zeigt bei fehlender, ungültiger oder nicht wiederherstellbarer Lizenz ausschließlich die Lizenzseite. Das gilt über alle App-Routen hinweg; auch eine Deaktivierung verdeckt die App unmittelbar. Erst Status `active` gibt den Navigator-Inhalt frei.
+- Der Lizenzbildschirm weist darauf hin, dass ASTRALIUM nur mit gültiger Lizenz nutzbar ist.
 - Nur der öffentliche EC-Prüfschlüssel wird in ASTRALIUM verwendet. Privater Hauptschlüssel, Licence Studio, Topf Secret und dessen separate Admin-Aktivierung bleiben unverändert.
 - Gemeinsamer signierter Produkt-Claim `topf_secret` bleibt unverändert; Generator wird nicht verändert.
 - Offline-Prüfer: `lib/infrastructure/licensing/tsl1_license_verifier.dart`; Dienst: `lib/services/tsl1_license_service.dart`.
 - Token werden über `flutter_secure_storage` abgelegt und beim Start offline verifiziert.
 - Reale Android-/iOS-Geräteprüfung der nativen sicheren Speicherung bleibt offen.
-- Keine globale App-Sperrpolitik beschlossen.
 
 ## Verbindliche Regeln
 1. Ausschließlich auf `development` arbeiten.
