@@ -113,6 +113,33 @@ class EphemerisRuntime {
     }
   }
 
+
+  /// Imports a user-selected kernel stream, verifies it, then atomically installs it.
+  Future<String> importKernel(
+    EphemerisKernel kernel,
+    Stream<List<int>> bytes, {
+    required void Function(int received, int total) onProgress,
+    int total = -1,
+  }) async {
+    final catalogKernel = _catalogKernel(kernel);
+    if (_activeKernelId == kernel.id || _activationKernelId == kernel.id) {
+      throw StateError('Eine aktive oder gerade geöffnete Ephemeride darf nicht ersetzt werden.');
+    }
+    if (!_mutatingKernelIds.add(kernel.id)) {
+      throw StateError('Für diese Ephemeride läuft bereits eine Dateiaktion.');
+    }
+    try {
+      return await _downloads.importStream(
+        catalogKernel,
+        bytes,
+        total: total,
+        onProgress: onProgress,
+      );
+    } finally {
+      _mutatingKernelIds.remove(kernel.id);
+    }
+  }
+
   EphemerisKernel _catalogKernel(EphemerisKernel kernel) {
     final matches = _kernels.where((item) =>
         item.id == kernel.id && item.fileName == kernel.fileName);
