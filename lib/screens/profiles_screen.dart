@@ -407,10 +407,30 @@ class _ProfileDialogState extends State<_ProfileDialog> {
                   ),
                   keyboardType: TextInputType.datetime,
                   validator: (value) {
-                    if (_birthTimeAccuracy == BirthTimeAccuracy.unknown) return null;
                     final text = value?.trim() ?? '';
                     if (text.isEmpty) return 'Bitte eine Uhrzeit eingeben';
-                    return RegExp(r'^([01]\\d|2[0-3]):[0-5]\\d
+                    return RegExp(r'^([01]\d|2[0-3]):[0-5]\d$').hasMatch(text)
+                        ? null
+                        : 'Bitte HH:MM verwenden';
+                  },
+                ),
+              ],
+              if (_birthTimeAccuracy == BirthTimeAccuracy.approximate)
+                const Padding(
+                  padding: EdgeInsets.only(top: 6),
+                  child: Text(
+                    'Die Radix wird als Näherung berechnet. Aszendent und Häuser können abweichen.',
+                    style: TextStyle(color: Color(0xFF9A7135), fontSize: 12),
+                  ),
+                ),
+              if (_birthTimeAccuracy == BirthTimeAccuracy.unknown)
+                const Padding(
+                  padding: EdgeInsets.only(top: 6),
+                  child: Text(
+                    'Ohne Geburtszeit kann keine verlässliche Radix mit Aszendent und Häusern erstellt werden.',
+                    style: TextStyle(color: Color(0xFF9A7135), fontSize: 12),
+                  ),
+                ),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _place,
