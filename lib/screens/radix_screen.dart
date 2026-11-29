@@ -10,7 +10,8 @@ class RadixScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final calculated = result != null;
+    final chart = result != null && result!.isValid ? result : null;
+    final calculated = chart != null;
     return Scaffold(
       backgroundColor: const Color(0xFF0B1424),
       appBar: AppBar(
@@ -38,7 +39,7 @@ class RadixScreen extends StatelessWidget {
                 minScale: .8,
                 maxScale: 3.5,
                 boundaryMargin: const EdgeInsets.all(90),
-                child: RadixPreview(size: 340, result: result),
+                child: RadixPreview(size: 340, result: chart),
               ),
             ),
             if (calculated) ...[
@@ -60,18 +61,18 @@ class RadixScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Engine: ' + result!.engineId + ' ' + result!.engineVersion,
+                        'Engine: ' + chart!.engineId + ' ' + chart!.engineVersion,
                         style: const TextStyle(color: Color(0xFFD5CCBD)),
                       ),
-                      if (result!.ascendantLongitudeDegrees != null)
+                      if (chart!.ascendantLongitudeDegrees != null)
                         _ValueLine(
                           label: 'Aszendent',
-                          value: result!.ascendantLongitudeDegrees!.toStringAsFixed(2) + '°',
+                          value: chart!.ascendantLongitudeDegrees!.toStringAsFixed(2) + '°',
                         ),
-                      if (result!.midheavenLongitudeDegrees != null)
+                      if (chart!.midheavenLongitudeDegrees != null)
                         _ValueLine(
                           label: 'Medium Coeli',
-                          value: result!.midheavenLongitudeDegrees!.toStringAsFixed(2) + '°',
+                          value: chart!.midheavenLongitudeDegrees!.toStringAsFixed(2) + '°',
                         ),
                       const Divider(color: Color(0xFF526078), height: 22),
                       const Text(
@@ -82,7 +83,7 @@ class RadixScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      for (final position in result!.positions)
+                      for (final position in chart!.positions)
                         _ValueLine(
                           label: position.bodyId,
                           value: position.longitudeDegrees.toStringAsFixed(2) + '°' +
@@ -97,27 +98,27 @@ class RadixScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      if (result!.aspects.isEmpty)
+                      if (chart!.aspects.isEmpty)
                         const Text(
                           'Innerhalb der eingestellten Orben wurden keine Hauptaspekte gefunden.',
                           style: TextStyle(color: Color(0xFFD5CCBD), height: 1.35),
                         ),
-                      for (final aspect in result!.aspects)
+                      for (final aspect in chart!.aspects)
                         _ValueLine(
                           label: aspect.firstBodyId + ' – ' + aspect.secondBodyId +
                               ' · ' + aspect.aspect.displayName,
                           value: 'Orb ' + aspect.orbDegrees.toStringAsFixed(2) + '°',
                         ),
-                      if (result!.houseCuspsDegrees.isNotEmpty) ...[
+                      if (chart!.houseCuspsDegrees.isNotEmpty) ...[
                         const Divider(color: Color(0xFF526078), height: 22),
                         Text(
-                          'Häusersystem: ' + (result!.effectiveHouseSystem ?? 'unbekannt'),
+                          'Häusersystem: ' + (chart!.effectiveHouseSystem ?? 'unbekannt'),
                           style: const TextStyle(color: Color(0xFFD5CCBD)),
                         ),
-                        for (var i = 0; i < result!.houseCuspsDegrees.length; i++)
+                        for (var i = 0; i < chart!.houseCuspsDegrees.length; i++)
                           _ValueLine(
                             label: 'Haus ' + (i + 1).toString(),
-                            value: result!.houseCuspsDegrees[i].toStringAsFixed(2) + '°',
+                            value: chart!.houseCuspsDegrees[i].toStringAsFixed(2) + '°',
                           ),
                       ],
                     ],

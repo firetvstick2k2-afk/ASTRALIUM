@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:horoskopium/domain/astrology/chart_calculation_result.dart';
 import 'package:horoskopium/domain/astrology/celestial_position.dart';
 import 'package:horoskopium/widgets/radix_preview.dart';
+import 'package:horoskopium/screens/radix_screen.dart';
 
 void main() {
   testWidgets('Radix wheel paints real positions, angles and house cusps', (tester) async {
@@ -40,6 +41,26 @@ void main() {
     ));
 
     expect(find.text('DEIN RADIX'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Radix screen does not present an invalid result as calculated', (tester) async {
+    final invalidResult = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'sun', longitudeDegrees: 15),
+      ],
+      engineId: '',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+    );
+
+    await tester.pumpWidget(MaterialApp(
+      home: RadixScreen(result: invalidResult),
+    ));
+
+    expect(find.text('DEIN RADIX'), findsOneWidget);
+    expect(find.text('Berechnung erfolgreich'), findsNothing);
+    expect(find.textContaining('Engine:'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }
