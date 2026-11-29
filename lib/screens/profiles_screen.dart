@@ -84,10 +84,7 @@ class _ProfilesScreenState extends State<ProfilesScreen> {
       if (!mounted) return;
       await Navigator.of(context).push(
         MaterialPageRoute(
-          builder: (_) => RadixScreen(
-            result: result,
-            birthTimeAccuracy: profile.birthTimeAccuracy,
-          ),
+          builder: (_) => RadixScreen(result: result),
         ),
       );
     } catch (error) {
