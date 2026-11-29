@@ -4,7 +4,7 @@
 **Repository:** firetvstick2k2-afk/ASTRALIUM  
 **Arbeitsbranch:** `development`  
 **Letzter Funktionscommit:** `ec5d344501f46946d87d57004e60dee80eeabc79`  
-**Letzter bestätigter CI-Lauf:** CI #162, Run `46191504426`, vollständig erfolgreich auf dem Vorgängerstand `7bdd9b9b045a895cff6605fdf943246ad947d16e` (Android und iOS). CI für den aktuellen Code-Stand `ec5d344501f46946d87d57004e60dee80eeabc79` ist noch nicht erfolgreich bestätigt. Der erste Analyse-Lauf #163 scheiterte an neu ausgelösten Non-null-Assertion-Warnungen; diese wurden im Folgecommit entfernt. Nach diesem Dokumentationsupdate läuft die CI erneut.
+**Letzter bestätigter CI-Lauf:** CI #169, Run `46306718429`, vollständig erfolgreich auf Branch `development`, HEAD `7dec92c5f32d11307dea92a048b19fb6a07c2190`. Android: Analyse, Tests, Debug-APK-Build und APK-Upload erfolgreich. iOS: Analyse, Tests und unsigned Build erfolgreich. Das Android-Artefakt `astralium-android-debug` wurde hochgeladen.
 
 ## Aktueller technischer Stand
 
@@ -29,12 +29,11 @@
 - Aspekte werden nur aus real gelieferten Positionen berechnet; es gibt keine geschätzten Aspektlinien.
 
 ## Letzter CI-Stand
-- CI #162, Run `46191504426`, Commit `7bdd9b9b045a895cff6605fdf943246ad947d16e`: success für Android und iOS.
-- Für Funktionscommit `84a7cf4b8d0bed51fc5f941300b1f859aa7a94c7` ist der zugehörige CI-Lauf zum Zeitpunkt dieser Dokumentation noch nicht bestätigt.
-- CI #152, Run `46174397878`, Commit `2c9f006145fe0bd357821021a3456ad94a22c569`: success.
-- CI #153, Run `46175622835`: success auf einem Zwischenstand.
-- CI #158, Run `46175669817`, HEAD `175cec2c018dfb694abb1c0b14744a42ce9c3aba`: success; dies ist der aktuelle maßgebliche grüne Stand.
-- Mehrere Zwischenläufe #154–#157 wurden durch nachfolgende Pushes abgebrochen/ersetzt; sie sind nicht der maßgebliche Endlauf.
+- CI #169, Run `46306718429`, HEAD `7dec92c5f32d11307dea92a048b19fb6a07c2190`: vollständig erfolgreich.
+- Android: Analyse, Tests, Debug-APK-Build und Upload des Artefakts `astralium-android-debug` erfolgreich.
+- iOS: Analyse, Tests und unsigned Build erfolgreich.
+- CI #162, Run `46191504426`, war der vorherige vollständig grüne Vorgängerstand.
+- Frühere CI-Läufe #152, #153 und #158 sind historische Zwischenstände; CI #169 ist der aktuelle maßgebliche grüne Stand.
 
 ## Funktionsplanung
 - `docs/FUNKTIONEN.md` ist der lebende fachliche Funktionskatalog.
@@ -61,10 +60,9 @@
 7. Licence Studio, produktiven privaten Schlüssel, gemeinsamen TSL1-Produkt-Claim und Topf Secret Admin-Aktivierung nicht verändern.
 
 ## Nächste Schritte
-1. Den neuesten CI-Lauf für den aktuellen Branch-Stand abwarten und prüfen.
-2. Radix-Darstellung fachlich und visuell prüfen: Zeichenring-Orientierung, Hausachsen, Glyphen-Kollisionen und Aspektlinien.
-3. Zusätzliche Tests für Aspektdarstellung/Geometrie und Ergebnisdaten ergänzen.
-4. Unabhängige Referenztests für Ephemeriden und Häusersysteme vervollständigen.
-5. Native sichere Speicherung auf echten Android-/iOS-Geräten prüfen.
-6. Open-Meteo-Nutzungsbedingungen/Attribution für kommerzielle Nutzung klären; ebenso Rechte an Fixstern-Daten vor kommerziellem Einsatz.
-7. Funktionskatalog gemeinsam priorisieren.
+1. Radix-Darstellung fachlich und visuell prüfen: Zeichenring-Orientierung, Hausachsen, Glyphen-Kollisionen und Aspektlinien. Die Quellcode-Prüfung bestätigt aktuell ASC links und die Zuordnung der Längengrade relativ zum ASC; die tatsächliche optische Wirkung und Kollisionen müssen noch anhand einer Geräteansicht geprüft werden.
+2. Zusätzliche Tests für Aspektdarstellung/Geometrie und Ergebnisdaten ergänzen.
+3. Unabhängige Referenztests für Ephemeriden und Häusersysteme vervollständigen.
+4. Native sichere Speicherung auf echten Android-/iOS-Geräten prüfen.
+5. Open-Meteo-Nutzungsbedingungen/Attribution für kommerzielle Nutzung klären; ebenso Rechte an Fixstern-Daten vor kommerziellem Einsatz.
+6. Funktionskatalog gemeinsam priorisieren.
