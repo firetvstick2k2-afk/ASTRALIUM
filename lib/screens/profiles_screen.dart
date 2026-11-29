@@ -8,6 +8,7 @@ import '../domain/location/geocoded_birth_place.dart';
 import '../models/birth_profile.dart';
 import '../services/profile_store.dart';
 import 'radix_screen.dart';
+import '../widgets/cosmic_background.dart';
 import '../infrastructure/location/open_meteo_birth_place_geocoder.dart';
 
 class ProfilesScreen extends StatefulWidget {
@@ -117,11 +118,12 @@ class _ProfilesScreenState extends State<ProfilesScreen> {
         icon: const Icon(Icons.add),
         label: const Text('Profil anlegen'),
       ),
-      body: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : _profiles.isEmpty
-              ? const _EmptyProfiles()
-              : ListView.separated(
+      body: CosmicBackground(
+        child: _loading
+            ? const Center(child: CircularProgressIndicator())
+            : _profiles.isEmpty
+                ? const _EmptyProfiles()
+                : ListView.separated(
                   padding: const EdgeInsets.fromLTRB(16, 18, 16, 100),
                   itemCount: _profiles.length,
                   separatorBuilder: (_, __) => const SizedBox(height: 8),
@@ -157,6 +159,7 @@ class _ProfilesScreenState extends State<ProfilesScreen> {
                     );
                   },
                 ),
+      ),
     );
   }
 
