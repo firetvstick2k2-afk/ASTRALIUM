@@ -23,6 +23,37 @@ void main() {
     expect(restored.birthPlaceCountry, 'Germany');
   });
 
+  test('round-trips birth name and approximate birth time accuracy', () {
+    final profile = BirthProfile(
+      id: 'profile-approx',
+      name: 'Andre Schlüter',
+      birthName: 'Müller',
+      birthDate: DateTime(1977, 9, 27),
+      birthTime: '14:00',
+      birthTimeAccuracy: BirthTimeAccuracy.approximate,
+      birthPlace: 'Kassel, Germany',
+    );
+
+    final restored = BirthProfile.fromJson(profile.toJson());
+
+    expect(restored.birthName, 'Müller');
+    expect(restored.birthTime, '14:00');
+    expect(restored.birthTimeAccuracy, BirthTimeAccuracy.approximate);
+  });
+
+  test('legacy profile with a birth time defaults to exact accuracy', () {
+    final restored = BirthProfile.fromJson({
+      'id': 'legacy-time',
+      'name': 'Ada',
+      'birthDate': '1990-04-12T00:00:00.000',
+      'birthTime': '14:35',
+      'birthPlace': 'Münster',
+    });
+
+    expect(restored.birthTimeAccuracy, BirthTimeAccuracy.exact);
+    expect(restored.birthName, isNull);
+  });
+
   test('loads legacy profile data without selected-place metadata', () {
     final restored = BirthProfile.fromJson({
       'id': 'legacy',
