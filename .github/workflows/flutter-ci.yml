@@ -81,11 +81,11 @@ jobs:
           EOF
           if [[ -f android/app/build.gradle.kts ]]; then
             cat >> android/app/build.gradle.kts <<'KOTLIN'
-          val astraliumKeystoreProperties = java.util.Properties()
+          val astraliumKeystoreProperties = Properties()
           val astraliumKeystoreFile = rootProject.file("key.properties")
           if (astraliumKeystoreFile.exists()) {
-              java.io.FileInputStream(astraliumKeystoreFile).use {
-                  astraliumKeystoreProperties.load(it)
+              astraliumKeystoreFile.inputStream().use { stream ->
+                  astraliumKeystoreProperties.load(stream)
               }
           }
           android {
