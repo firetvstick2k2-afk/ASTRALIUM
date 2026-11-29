@@ -42,7 +42,7 @@ class RadixScreen extends StatelessWidget {
                 child: RadixPreview(size: 340, result: chart),
               ),
             ),
-            if (calculated) ...[
+            if (chart != null) ...[
               const SizedBox(height: 12),
               Card(
                 color: const Color(0xFF17263D),
@@ -61,18 +61,18 @@ class RadixScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Engine: ' + chart!.engineId + ' ' + chart!.engineVersion,
+                        'Engine: ' + chart.engineId + ' ' + chart.engineVersion,
                         style: const TextStyle(color: Color(0xFFD5CCBD)),
                       ),
-                      if (chart!.ascendantLongitudeDegrees != null)
+                      if (chart.ascendantLongitudeDegrees != null)
                         _ValueLine(
                           label: 'Aszendent',
-                          value: chart!.ascendantLongitudeDegrees!.toStringAsFixed(2) + '°',
+                          value: chart.ascendantLongitudeDegrees!.toStringAsFixed(2) + '°',
                         ),
-                      if (chart!.midheavenLongitudeDegrees != null)
+                      if (chart.midheavenLongitudeDegrees != null)
                         _ValueLine(
                           label: 'Medium Coeli',
-                          value: chart!.midheavenLongitudeDegrees!.toStringAsFixed(2) + '°',
+                          value: chart.midheavenLongitudeDegrees!.toStringAsFixed(2) + '°',
                         ),
                       const Divider(color: Color(0xFF526078), height: 22),
                       const Text(
@@ -83,7 +83,7 @@ class RadixScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      for (final position in chart!.positions)
+                      for (final position in chart.positions)
                         _ValueLine(
                           label: position.bodyId,
                           value: position.longitudeDegrees.toStringAsFixed(2) + '°' +
@@ -98,27 +98,27 @@ class RadixScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      if (chart!.aspects.isEmpty)
+                      if (chart.aspects.isEmpty)
                         const Text(
                           'Innerhalb der eingestellten Orben wurden keine Hauptaspekte gefunden.',
                           style: TextStyle(color: Color(0xFFD5CCBD), height: 1.35),
                         ),
-                      for (final aspect in chart!.aspects)
+                      for (final aspect in chart.aspects)
                         _ValueLine(
                           label: aspect.firstBodyId + ' – ' + aspect.secondBodyId +
                               ' · ' + aspect.aspect.displayName,
                           value: 'Orb ' + aspect.orbDegrees.toStringAsFixed(2) + '°',
                         ),
-                      if (chart!.houseCuspsDegrees.isNotEmpty) ...[
+                      if (chart.houseCuspsDegrees.isNotEmpty) ...[
                         const Divider(color: Color(0xFF526078), height: 22),
                         Text(
-                          'Häusersystem: ' + (chart!.effectiveHouseSystem ?? 'unbekannt'),
+                          'Häusersystem: ' + (chart.effectiveHouseSystem ?? 'unbekannt'),
                           style: const TextStyle(color: Color(0xFFD5CCBD)),
                         ),
-                        for (var i = 0; i < chart!.houseCuspsDegrees.length; i++)
+                        for (var i = 0; i < chart.houseCuspsDegrees.length; i++)
                           _ValueLine(
                             label: 'Haus ' + (i + 1).toString(),
-                            value: chart!.houseCuspsDegrees[i].toStringAsFixed(2) + '°',
+                            value: chart.houseCuspsDegrees[i].toStringAsFixed(2) + '°',
                           ),
                       ],
                     ],

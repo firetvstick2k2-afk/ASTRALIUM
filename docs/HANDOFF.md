@@ -63,7 +63,7 @@
 ## Nächste Schritte
 1. CI für Funktionscommit `84a7cf4b8d0bed51fc5f941300b1f859aa7a94c7` abwarten und prüfen.
 2. Radix-Darstellung fachlich und visuell prüfen: Zeichenring-Orientierung, Hausachsen, Glyphen-Kollisionen und Aspektlinien.
-3. Zusätzliche Tests für Aspektdarstellung/Geometrie und Ergebnisdaten ergänzen.
+2. Zusätzliche Tests für Aspektdarstellung/Geometrie und Ergebnisdaten ergänzen.
 3. Unabhängige Referenztests für Ephemeriden und Häusersysteme vervollständigen.
 4. Native sichere Speicherung auf echten Android-/iOS-Geräten prüfen.
 5. Open-Meteo-Nutzungsbedingungen/Attribution für kommerzielle Nutzung klären; ebenso Rechte an Fixstern-Daten vor kommerziellem Einsatz.
