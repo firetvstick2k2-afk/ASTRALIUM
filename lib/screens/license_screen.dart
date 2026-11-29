@@ -112,7 +112,7 @@ class _LicenseScreenState extends State<LicenseScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Lizenztyp: ${license.type}'),
+                        Text('Lizenztyp: ${license.isLifetime ? 'Lifetime' : license.type}'),
                         const SizedBox(height: 6),
                         Text('Kunde: ${license.customerName}'),
                         const SizedBox(height: 6),
