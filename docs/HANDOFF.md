@@ -1,10 +1,10 @@
 # ASTRALIUM – Handoff
 
-**Stand:** 28.11.2026  
-**Repository:** firetvstick2k2-afk/Horoskopium  
+**Stand:** 29.11.2026  
+**Repository:** firetvstick2k2-afk/ASTRALIUM  
 **Arbeitsbranch:** `development`  
-**Aktueller HEAD:** `175cec2c018dfb694abb1c0b14744a42ce9c3aba`  
-**Letzter bestätigter CI-Lauf:** CI #158, Run `46175669817`, vollständig erfolgreich auf dem aktuellen HEAD (Android: Analyse, Tests, Debug-APK; iOS: Analyse, Tests, unsigned Build).
+**Letzter Funktionscommit:** `84a7cf4b8d0bed51fc5f941300b1f859aa7a94c7`  
+**Letzter bestätigter CI-Lauf:** CI #162, Run `46191504426`, vollständig erfolgreich auf dem Vorgängerstand `7bdd9b9b045a895cff6605fdf943246ad947d16e` (Android und iOS). CI für den neuen Funktionscommit `84a7cf4b8d0bed51fc5f941300b1f859aa7a94c7` steht noch aus.
 
 ## Aktueller technischer Stand
 
@@ -15,6 +15,8 @@
 - Radix-Ergebnis enthält reale Engine-Positionen, Aszendent, MC und Häuserspitzen, soweit von der Berechnung geliefert.
 - `RadixPreview` zeichnet echte Positionen, Tierkreisring, vorhandene Häuserspitzen, ASC/MC-Achsen und jetzt auch berechnete Hauptaspekt-Verbindungen.
 - `RadixScreen` listet zusätzlich erkannte Hauptaspekte mit Orbis.
+- Fehlerkorrektur vom 29.11.2026: `RadixScreen` wertet `ChartCalculationResult.isValid` aus, bevor Ergebnisdetails als erfolgreich dargestellt werden. Ungültige Ergebnisse werden wie ein nicht vorhandenes Ergebnis behandelt; die Radix-Vorschau zeigt den neutralen Platzhalter.
+- Regressionstest in `test/widgets/radix_preview_test.dart` deckt diesen Fall ab (ungültige Engine-ID).
 
 ### Hauptaspekte – neu integriert
 - `lib/domain/astrology/aspect_calculator.dart`: Konjunktion, Sextil, Quadrat, Trigon und Opposition.
@@ -27,6 +29,8 @@
 - Aspekte werden nur aus real gelieferten Positionen berechnet; es gibt keine geschätzten Aspektlinien.
 
 ## Letzter CI-Stand
+- CI #162, Run `46191504426`, Commit `7bdd9b9b045a895cff6605fdf943246ad947d16e`: success für Android und iOS.
+- Für Funktionscommit `84a7cf4b8d0bed51fc5f941300b1f859aa7a94c7` ist der zugehörige CI-Lauf zum Zeitpunkt dieser Dokumentation noch nicht bestätigt.
 - CI #152, Run `46174397878`, Commit `2c9f006145fe0bd357821021a3456ad94a22c569`: success.
 - CI #153, Run `46175622835`: success auf einem Zwischenstand.
 - CI #158, Run `46175669817`, HEAD `175cec2c018dfb694abb1c0b14744a42ce9c3aba`: success; dies ist der aktuelle maßgebliche grüne Stand.
@@ -57,7 +61,8 @@
 7. Licence Studio, produktiven privaten Schlüssel, gemeinsamen TSL1-Produkt-Claim und Topf Secret Admin-Aktivierung nicht verändern.
 
 ## Nächste Schritte
-1. Radix-Darstellung fachlich und visuell prüfen: Zeichenring-Orientierung, Hausachsen, Glyphen-Kollisionen und Aspektlinien.
+1. CI für Funktionscommit `84a7cf4b8d0bed51fc5f941300b1f859aa7a94c7` abwarten und prüfen.
+2. Radix-Darstellung fachlich und visuell prüfen: Zeichenring-Orientierung, Hausachsen, Glyphen-Kollisionen und Aspektlinien.
 2. Zusätzliche Tests für Aspektdarstellung/Geometrie und Ergebnisdaten ergänzen.
 3. Unabhängige Referenztests für Ephemeriden und Häusersysteme vervollständigen.
 4. Native sichere Speicherung auf echten Android-/iOS-Geräten prüfen.

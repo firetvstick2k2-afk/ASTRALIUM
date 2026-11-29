@@ -1,10 +1,10 @@
 # ASTRALIUM – Chat-Handover
 
-**Stand:** 28.11.2026  
-**Repository:** https://github.com/firetvstick2k2-afk/Horoskopium  
+**Stand:** 29.11.2026  
+**Repository:** https://github.com/firetvstick2k2-afk/ASTRALIUM  
 **Branch:** `development`  
-**Aktueller HEAD:** `175cec2c018dfb694abb1c0b14744a42ce9c3aba`  
-**Letzter CI-Lauf:** #158 (Run `46175669817`) – vollständig erfolgreich für Android und iOS.  
+**Letzter Funktionscommit:** `84a7cf4b8d0bed51fc5f941300b1f859aa7a94c7`  
+**Letzter bestätigter CI-Lauf:** #162 (Run `46191504426`) – vollständig erfolgreich auf dem Vorgängerstand. CI für Funktionscommit `84a7cf4b8d0bed51fc5f941300b1f859aa7a94c7` steht noch aus.  
 **Main:** unverändert lassen.
 
 ## Aktueller Stand
@@ -16,6 +16,8 @@
 - Aspektberechnung erfolgt in `CalculateRadix` an der Anwendungsgrenze, nicht in der Ephemeriden-Engine.
 - `ChartCalculationResult` speichert die unveränderliche Aspektliste; Profilberechnungen verwenden denselben Use Case.
 - Radix-Grafik zeichnet die gelieferten Planetenpositionen und berechneten Aspektverbindungen. Die Ergebnisansicht listet Aspekte und Orben.
+- `RadixScreen` akzeptiert ein Ergebnis nur noch bei `ChartCalculationResult.isValid`; ungültige Ergebnisse werden nicht mehr fälschlich als erfolgreiche Berechnung angezeigt und lösen die neutrale Radix-Platzhalteransicht aus.
+- Regressionstest ergänzt: ungültiges Ergebnis (leere Engine-ID) darf weder „Berechnung erfolgreich“ noch Engine-Daten anzeigen.
 - Standard-Orben (Konjunktion 8°, Sextil 6°, Quadrat 7°, Trigon 7°, Opposition 8°) sind Anwendungs-Defaults und keine universellen Regeln.
 - Keine applying/separating-Aussage, da Geschwindigkeitsdaten im Positionsmodell fehlen.
 - CI #158 auf HEAD `175cec2c018dfb694abb1c0b14744a42ce9c3aba` vollständig grün: Android-Analyse, Tests, Debug-APK sowie iOS-Analyse, Tests, unsigned Build.
@@ -23,7 +25,8 @@
 - `docs/HANDOFF.md` ist die ausführlichere technische Übergabe.
 
 ## Nächste Schritte
-1. Radix-Kreis fachlich/visuell prüfen: Orientierung, Häuser, Glyphen-Kollisionen und Aspektlinien.
+1. CI für Funktionscommit `84a7cf4b8d0bed51fc5f941300b1f859aa7a94c7` abwarten und prüfen.
+2. Radix-Kreis fachlich/visuell prüfen: Orientierung, Häuser, Glyphen-Kollisionen und Aspektlinien.
 2. Gezielte Tests für Aspektdarstellung und Geometrie ergänzen.
 3. Ephemeriden- und Häusersystem-Referenztests vervollständigen.
 4. Native `flutter_secure_storage`-Funktion auf echten Android-/iOS-Geräten prüfen.
