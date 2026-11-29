@@ -6,6 +6,7 @@ import 'screens/profiles_screen.dart';
 import 'screens/settings_screen.dart';
 import 'widgets/radix_preview.dart';
 import 'services/tsl1_license_service.dart';
+import 'screens/license_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -56,7 +57,7 @@ class AstraliumApp extends StatelessWidget {
           ),
         ),
       ),
-      home: HomeScreen(runtime: runtime, licenseService: licenseService),
+      home: LicenseGate(runtime: runtime, licenseService: licenseService),
     );
   }
 }
@@ -297,6 +298,37 @@ class _FeatureTile extends StatelessWidget {
         ),
         onTap: onTap,
       ),
+    );
+  }
+}
+
+
+/// Blocks all application features until a valid TSL1 license is active.
+class LicenseGate extends StatelessWidget {
+  const LicenseGate({
+    super.key,
+    required this.runtime,
+    required this.licenseService,
+  });
+
+  final EphemerisRuntime runtime;
+  final Tsl1LicenseService licenseService;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: licenseService,
+      builder: (context, _) {
+        if (!licenseService.isRestored) {
+          return const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          );
+        }
+        if (licenseService.status != LicenseStatus.active) {
+          return LicenseScreen(service: licenseService);
+        }
+        return HomeScreen(runtime: runtime, licenseService: licenseService);
+      },
     );
   }
 }
