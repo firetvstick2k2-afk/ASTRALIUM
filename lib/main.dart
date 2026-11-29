@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -8,6 +6,7 @@ import 'services/ephemeris_download_service.dart';
 import 'screens/profiles_screen.dart';
 import 'screens/settings_screen.dart';
 import 'widgets/radix_preview.dart';
+import 'widgets/cosmic_background.dart';
 import 'services/tsl1_license_service.dart';
 import 'screens/license_screen.dart';
 
@@ -117,7 +116,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: _CosmicBackdrop(
+      body: CosmicBackground(
         child: SafeArea(
           child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
@@ -169,106 +168,6 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
-}
-
-class _CosmicBackdrop extends StatelessWidget {
-  const _CosmicBackdrop({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        const DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFF0A1426), Color(0xFF142541), Color(0xFF090F1E)],
-            ),
-          ),
-        ),
-        const IgnorePointer(child: CustomPaint(painter: _StarfieldPainter())),
-        child,
-      ],
-    );
-  }
-}
-
-class _StarfieldPainter extends CustomPainter {
-  const _StarfieldPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    // Deterministic star positions keep the sky calm and recognizable.
-    final random = math.Random(27);
-    for (var i = 0; i < 150; i++) {
-      final point = Offset(
-        random.nextDouble() * size.width,
-        random.nextDouble() * size.height,
-      );
-      final bright = i % 11 == 0;
-      final radius = bright ? 1.45 : 0.55 + random.nextDouble() * 0.5;
-      final color = bright ? const Color(0xFFFFD995) : const Color(0xFFD9E5F7);
-      canvas.drawCircle(
-        point,
-        radius,
-        Paint()..color = color.withOpacity(bright ? 0.92 : 0.58),
-      );
-      if (bright) {
-        final glow = Paint()
-          ..color = color.withOpacity(0.13)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3);
-        canvas.drawCircle(point, radius * 3.2, glow);
-      }
-    }
-
-    // Three subtle, intentional constellation patterns instead of random
-    // long connections across the entire screen.
-    const constellations = [
-      [Offset(.10, .20), Offset(.17, .16), Offset(.23, .22), Offset(.29, .13)],
-      [Offset(.70, .18), Offset(.77, .24), Offset(.84, .17), Offset(.91, .25)],
-      [Offset(.16, .70), Offset(.23, .65), Offset(.29, .72), Offset(.36, .66)],
-      [Offset(.66, .76), Offset(.73, .69), Offset(.80, .75), Offset(.87, .68)],
-    ];
-    final linePaint = Paint()
-      ..color = const Color(0xFFD6B878).withOpacity(0.34)
-      ..strokeWidth = 0.85
-      ..style = PaintingStyle.stroke;
-    final nodePaint = Paint()..color = const Color(0xFFFFD995).withOpacity(0.8);
-    for (final constellation in constellations) {
-      final points = constellation
-          .map((point) => Offset(point.dx * size.width, point.dy * size.height))
-          .toList();
-      for (var i = 0; i < points.length - 1; i++) {
-        canvas.drawLine(points[i], points[i + 1], linePaint);
-      }
-      for (final point in points) {
-        canvas.drawCircle(point, 1.5, nodePaint);
-      }
-    }
-
-    final glow = Paint()
-      ..shader = RadialGradient(
-        colors: [
-          const Color(0xFF7963B8).withOpacity(0.18),
-          Colors.transparent,
-        ],
-      ).createShader(Rect.fromCircle(
-        center: Offset(size.width * 0.78, size.height * 0.30),
-        radius: size.width * 0.58,
-      ));
-    canvas.drawCircle(
-      Offset(size.width * 0.78, size.height * 0.30),
-      size.width * 0.58,
-      glow,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _StarfieldPainter oldDelegate) => false;
 }
 
 class _WelcomeHeader extends StatelessWidget {
