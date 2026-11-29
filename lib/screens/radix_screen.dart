@@ -60,6 +60,21 @@ class RadixScreen extends StatelessWidget {
                 child: RadixPreview(size: 340, result: chart),
               ),
             ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => _RadixMagnifier(chart: chart),
+                  ),
+                ),
+                icon: const Icon(Icons.zoom_in),
+                label: const Text('Radix-Lupe öffnen'),
+                style: TextButton.styleFrom(
+                  foregroundColor: const Color(0xFFE5C98F),
+                ),
+              ),
+            ),
             if (chart != null) ...[
               const SizedBox(height: 12),
               Card(
@@ -176,6 +191,120 @@ class RadixScreen extends StatelessWidget {
                   : 'Dies ist zunächst ein Gestaltungs-Prototyp. Es werden bewusst noch keine erfundenen Planetenpositionen oder Aspekte angezeigt. Die echten Positionen kommen erst aus der geprüften Berechnungs-Engine.',
               textAlign: TextAlign.center,
               style: const TextStyle(color: Color(0xFFB8B0A2), height: 1.45, fontSize: 12),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RadixMagnifier extends StatefulWidget {
+  const _RadixMagnifier({required this.chart});
+
+  final ChartCalculationResult? chart;
+
+  @override
+  State<_RadixMagnifier> createState() => _RadixMagnifierState();
+}
+
+class _RadixMagnifierState extends State<_RadixMagnifier> {
+  final TransformationController _controller = TransformationController();
+  static const double _minimumScale = 0.75;
+  static const double _maximumScale = 7;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _zoom(double factor) {
+    final current = _controller.value;
+    final scale = current.getMaxScaleOnAxis();
+    final target = (scale * factor).clamp(_minimumScale, _maximumScale);
+    final ratio = target / scale;
+    final bounds = context.size;
+    if (bounds == null) return;
+    final focal = Offset(bounds.width / 2, bounds.height / 2);
+    _controller.value = Matrix4.translationValues(focal.dx, focal.dy, 0)
+      ..multiply(Matrix4.diagonal3Values(ratio, ratio, 1))
+      ..multiply(Matrix4.translationValues(-focal.dx, -focal.dy, 0))
+      ..multiply(current);
+  }
+
+  void _reset() {
+    _controller.value = Matrix4.identity();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF080F1D),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF111D31),
+        foregroundColor: const Color(0xFFF2E7D2),
+        title: const Text('Radix-Lupe'),
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              child: Text(
+                'Mit zwei Fingern zoomen · Mit einem Finger verschieben',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Color(0xFFD5CCBD), fontSize: 12),
+              ),
+            ),
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final diameter = constraints.maxWidth < constraints.maxHeight
+                      ? constraints.maxWidth * 0.92
+                      : constraints.maxHeight * 0.92;
+                  return ClipRect(
+                    child: InteractiveViewer(
+                      transformationController: _controller,
+                      minScale: _minimumScale,
+                      maxScale: _maximumScale,
+                      boundaryMargin: const EdgeInsets.all(1500),
+                      constrained: false,
+                      child: SizedBox(
+                        width: diameter,
+                        height: diameter,
+                        child: RadixPreview(size: diameter, result: widget.chart),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  IconButton.filledTonal(
+                    tooltip: 'Verkleinern',
+                    onPressed: () => _zoom(0.75),
+                    icon: const Icon(Icons.remove),
+                  ),
+                  TextButton.icon(
+                    onPressed: _reset,
+                    icon: const Icon(Icons.center_focus_strong),
+                    label: const Text('Zurücksetzen'),
+                    style: TextButton.styleFrom(
+                      foregroundColor: const Color(0xFFE5C98F),
+                    ),
+                  ),
+                  IconButton.filledTonal(
+                    tooltip: 'Vergrößern',
+                    onPressed: () => _zoom(1.35),
+                    icon: const Icon(Icons.add),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
