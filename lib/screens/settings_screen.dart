@@ -7,6 +7,7 @@ import '../infrastructure/ephemeris/ephemeris_runtime.dart';
 import '../services/ephemeris_download_service.dart';
 import '../services/tsl1_license_service.dart';
 import 'license_screen.dart';
+import '../widgets/cosmic_background.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key, required this.runtime, required this.licenseService});
@@ -151,7 +152,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Einstellungen')),
-      body: ListView(
+      body: CosmicBackground(
+        child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           const Text(
@@ -214,6 +216,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             style: TextStyle(color: Color(0xFF716653), fontSize: 12, height: 1.4),
           ),
         ],
+      ),
       ),
     );
   }
