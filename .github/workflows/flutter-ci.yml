@@ -48,11 +48,100 @@ jobs:
       - name: Build Android debug APK
         run: flutter build apk --debug
 
-      - name: Upload Android APK
+      - name: Upload Android debug APK
         uses: actions/upload-artifact@v4
         with:
           name: astralium-android-debug
           path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+
+      - name: Configure Android release signing
+        if: github.event_name != 'pull_request'
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::GitHub Secret $name fehlt oder ist leer."
+              exit 1
+            fi
+          done
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/astralium-upload.jks
+          test -s android/app/astralium-upload.jks
+          cat > android/key.properties <<EOF
+          storeFile=app/astralium-upload.jks
+          storePassword=$ANDROID_KEYSTORE_PASSWORD
+          keyAlias=$ANDROID_KEY_ALIAS
+          keyPassword=$ANDROID_KEY_PASSWORD
+          EOF
+          if [[ -f android/app/build.gradle.kts ]]; then
+            cat >> android/app/build.gradle.kts <<'KOTLIN'
+          val astraliumKeystoreProperties = java.util.Properties()
+          val astraliumKeystoreFile = rootProject.file("key.properties")
+          if (astraliumKeystoreFile.exists()) {
+              java.io.FileInputStream(astraliumKeystoreFile).use {
+                  astraliumKeystoreProperties.load(it)
+              }
+          }
+          android {
+              signingConfigs {
+                  create("release") {
+                      keyAlias = astraliumKeystoreProperties["keyAlias"] as String
+                      keyPassword = astraliumKeystoreProperties["keyPassword"] as String
+                      storeFile = file(astraliumKeystoreProperties["storeFile"] as String)
+                      storePassword = astraliumKeystoreProperties["storePassword"] as String
+                  }
+              }
+              buildTypes {
+                  getByName("release") {
+                      signingConfig = signingConfigs.getByName("release")
+                  }
+              }
+          }
+          KOTLIN
+          elif [[ -f android/app/build.gradle ]]; then
+            cat >> android/app/build.gradle <<'GROOVY'
+          def astraliumKeystoreProperties = new Properties()
+          def astraliumKeystoreFile = rootProject.file("key.properties")
+          if (astraliumKeystoreFile.exists()) {
+              astraliumKeystoreProperties.load(new FileInputStream(astraliumKeystoreFile))
+          }
+          android {
+              signingConfigs {
+                  release {
+                      keyAlias astraliumKeystoreProperties['keyAlias']
+                      keyPassword astraliumKeystoreProperties['keyPassword']
+                      storeFile file(astraliumKeystoreProperties['storeFile'])
+                      storePassword astraliumKeystoreProperties['storePassword']
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                  }
+              }
+          }
+          GROOVY
+          else
+            echo "::error::Kein unterstütztes Android-Gradle-Buildskript gefunden."
+            exit 1
+          fi
+
+      - name: Build signed Android release APK
+        if: github.event_name != 'pull_request'
+        run: flutter build apk --release
+
+      - name: Upload signed Android release APK
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: astralium-android-release-signed
+          path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
 
   ios:
