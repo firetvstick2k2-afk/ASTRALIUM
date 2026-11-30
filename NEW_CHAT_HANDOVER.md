@@ -133,3 +133,10 @@
 - Die ausführliche und professionelle Radix-Deutung zeigt Zeichen, Grad, Haus, Tag-/Nachtstatus und Formelhinweis im Abschnitt „Klassische Lots“.
 - Neue Tests für Tag/Nacht, Formelwerte, Hauszuordnung und fehlende Daten; Integrationstest ergänzt.
 - CI für den aktuellen Commit-Stand noch ausstehend.
+
+
+## Radix-Text – integrierte Grundsignatur
+- Neu in `radix_interpreter.dart`: ausführliche und professionelle Deutung erhalten nach der Einzelbeschreibung von Sonne, Mond und Aszendent einen eigenen Syntheseabschnitt „Das Zusammenspiel deiner Grundpfeiler“.
+- Die Synthese verbindet die drei tatsächlich vorhandenen Zeichenpositionen und vergleicht ihre Elemente. Sie formuliert Gemeinsamkeiten bzw. unterschiedliche Erfahrungsweisen vorsichtig und nicht-deterministisch.
+- Fehlt Sonne, Mond oder Aszendent, wird keine vollständige Dreier-Synthese erzeugt. Häuser, Herrscher und Aspekte werden nicht vorgetäuscht, sondern als notwendige nächste Vertiefung benannt.
+- Integrationstest prüft die konkrete Verbindung der drei Grundfaktoren. Ephemeridenkern und Berechnungslogik unverändert.
