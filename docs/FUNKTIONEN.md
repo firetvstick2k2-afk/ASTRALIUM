@@ -437,7 +437,7 @@ Die drei Deutungstiefen sind als auswählbares Konzept in der Radix-Ansicht bego
 - **Professionell:** ausführlichere Einordnung, zusätzliche Reflexionsfragen und methodische Hinweise.
 - Die Deutung liegt getrennt von Ephemeriden- und Aspektberechnung in `lib/domain/astrology/radix_interpreter.dart`.
 - Die Texte sind symbolisch und nicht-deterministisch. Fehlende Faktoren werden ausgelassen.
-- Dies ist ein erster technischer und inhaltlicher Ausbau, noch keine vollständige astrologische Fachauswertung. Würden und komplexe Aspektfiguren sind noch nicht Bestandteil dieser Stufe. Eine erste traditionelle Zeichenherrscher- und Dispositorenkette ist ergänzt.
+- Dies ist ein erster technischer und inhaltlicher Ausbau, noch keine vollständige astrologische Fachauswertung. Traditionelle Würden und erste komplexe Aspektfiguren sind inzwischen ergänzt; weitere historische Würdensysteme und vertiefte Fachregeln bleiben offen.
 - Ergänzt wurden eine erste Element- und Modalitätsbilanz aus den tatsächlich vorhandenen Positionen der zehn klassischen Planeten sowie traditionelle Zeichenherrscher-/Dispositorenketten. Mondknoten und Lilith werden bewusst nicht mitgezählt; eine fehlende Position wird nicht ergänzt. Bei Gleichstand wird keine künstliche Dominanz behauptet.
 
 
@@ -473,3 +473,10 @@ Vom Nutzer ausdrücklich zur Aufnahme in den Funktionsumfang freigegeben; zunäc
 - In späteren PDF-Berichten denselben Interpretationsinhalt wiederverwenden.
 - Berechnung, Faktor-Datenmodell und Interpretation sauber trennen. Bestehende Ephemeriden-Engine und vorhandene Lilith-Daten (`lilith_mean`, `lilith_osculating`) vor einer Implementierung prüfen; keine Doppelberechnung oder Vermischung verschiedener Lilith-Definitionen.
 - Alle Aussagen ausdrücklich als astrologische Symbolik kennzeichnen, nicht als wissenschaftlich belegte Persönlichkeitsdiagnose oder Vorhersage.
+
+
+## Umsetzungsstand – komplexe Aspektfiguren
+- Erste geometrische Erkennung von **T-Quadrat**, **Großem Trigon**, **Yod (Fingerzeig Gottes)** und **Drachenfigur** in `lib/domain/astrology/aspect_pattern_detector.dart`.
+- Die Erkennung verwendet tatsächliche ekliptikale Positionen und enge, explizit dokumentierte Standardorbes. Für das Yod wird der Quinkunx (150°) direkt aus den Positionen geprüft, da er noch nicht zu den regulären Hauptaspekten des bestehenden Aspektrechners gehört.
+- Erkannte Figuren werden in der ausführlichen und professionellen Radix-Deutung als eigener Abschnitt angezeigt. Fehlt eine notwendige geometrische Beziehung, wird die Figur nicht ausgegeben.
+- Die Beschreibungen bleiben symbolisch und nicht-deterministisch. Die Erkennung ist eine erste technische Stufe; astrologische Schulvarianten und benutzerspezifische Orben sind noch nicht konfigurierbar.
