@@ -453,3 +453,11 @@ Vom Nutzer ausdrücklich gewünschte Erweiterung:
 - Local Space als eigenständige Methode separat halten.
 - Berechnungsgrundlage, Geburtszeitgenauigkeit, Koordinaten und verwendete Orben/Einflusszonen transparent anzeigen.
 - Keine Empfehlung als objektiv besten Wohnort und keine Erfolgsgarantie: Die Karte ist eine symbolische astrologische Orientierung, keine wissenschaftlich belegte Orts- oder Lebensberatung.
+
+
+## Umsetzungsstand – traditionelle Würden in der Radix-Deutung
+- Erste Einordnung der wesentlichen Zeichenwürden für die sieben klassischen Planeten ergänzt: Domizil, Exil, Erhöhung und Fall.
+- Die Erhöhungsgrade werden in der Zuordnung hinterlegt und eine Position nahe dem exakten Grad wird kenntlich gemacht.
+- Die Würdentabelle wird nur für tatsächlich vorhandene Positionen der sieben klassischen Planeten erzeugt; Uranus, Neptun, Pluto, Mondknoten und Lilith erhalten keine klassische Würdenzuordnung.
+- Triplizitäts-, Term- und Dekanwürden sowie Punktesysteme sind ausdrücklich noch nicht enthalten.
+- Die Deutung bleibt symbolisch und beschreibt eine historische astrologische Bewertungstradition, keine messbare Stärke oder Schwäche.
