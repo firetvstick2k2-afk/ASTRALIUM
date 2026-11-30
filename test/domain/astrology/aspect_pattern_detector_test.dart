@@ -31,7 +31,8 @@ void main() {
   });
 
   test('does not invent a pattern when one required aspect is outside orb', () {
-    final patterns = detector.detect(positions([0, 120, 241]));
+    // 130° and 110° are both outside the 5° trine orb.
+    final patterns = detector.detect(positions([0, 120, 250]));
     expect(patterns.any((pattern) => pattern.name == 'Großes Trigon'), isFalse);
   });
 
