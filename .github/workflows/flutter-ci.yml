@@ -33,8 +33,27 @@ jobs:
       - name: Generate platform projects
         run: flutter create . --project-name horoskopium --platforms=android,ios
 
-      - name: Set Android launcher label
-        run: sed -i 's/android:label="[^"]*"/android:label="ASTRALIUM"/' android/app/src/main/AndroidManifest.xml
+      - name: Configure Android app label and internet permission
+        shell: bash
+        run: |
+          set -euo pipefail
+          manifest="android/app/src/main/AndroidManifest.xml"
+          sed -i 's/android:label="[^"]*"/android:label="ASTRALIUM"/' "$manifest"
+          python3 - <<'PY'
+          from pathlib import Path
+
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          content = manifest.read_text()
+          permission = '    <uses-permission android:name="android.permission.INTERNET" />'
+          if "android.permission.INTERNET" not in content:
+              if "<application" not in content:
+                  raise SystemExit("AndroidManifest.xml enthält kein application-Element.")
+              content = content.replace("<application", permission + "\\n\\n    <application", 1)
+              manifest.write_text(content)
+          print("INTERNET-Berechtigung ist im Haupt-Manifest vorhanden.")
+          PY
+          grep -q 'android.permission.INTERNET' "$manifest"
+          cat "$manifest"
 
       - name: Install dependencies
         run: flutter pub get
