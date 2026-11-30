@@ -175,3 +175,13 @@
 - Tests prüfen eine vorhandene Mars-Position im Zeichen Waage/Haus 7 sowie den fehlenden Venus-Datensatz.
 - Änderungen bleiben auf `development`; Ephemeriden-Engine, Lizenzsystem, TSL1, Licence Studio, Topf Secret und `main` bleiben unangetastet.
 - CI für diesen Schritt: nachfolgender Workflow-Lauf ist maßgeblich.
+
+## Persönlichere Radix-Texte – erster Ausbau (01.12.2026)
+- Nutzerpräferenz präzisiert: astrologische Fachfaktoren wie Planeten, Zeichen, Häuser, Aspekte, Achsen und Konstellationen sollen ausdrücklich sichtbar bleiben; die Texte müssen diese Faktoren jedoch mit persönlicher Ansprache und möglichen Alltagserfahrungen verbinden.
+- Zielstil: fachlich nachvollziehbar, direkt an den Leser gerichtet, differenziert und nicht deterministisch. Mögliche Chancen, innere Spannungsfelder und Reflexionsimpulse sollen aus den tatsächlichen Konstellationen abgeleitet werden, nicht aus austauschbaren Floskeln.
+- In `lib/domain/astrology/radix_interpreter.dart` wurden die persönlichen Deutungen von Sonne/Mond sowie die Texte zu weiteren Planetenfaktoren ausgebaut. Die Synthese von Sonne, Mond und Aszendent verbindet nun zusätzlich die tatsächlichen Hausstellungen, sofern zwölf Hausspitzen vorhanden sind.
+- Regressionstest in `test/domain/astrology/radix_interpreter_test.dart` prüft die persönliche Ansprache und die Einbindung der tatsächlichen Häuser.
+- Änderungen ausschließlich auf `development`. Berechnungs-/Ephemeriden-Engine, Lizenzsystem, TSL1, Licence Studio, Topf Secret und `main` wurden nicht verändert.
+- Build #298 (Run `46528618082`) auf Commit `9d70253388021e1e32111e442811ff41f1d06b4c` war vollständig erfolgreich: Android Analyze, Tests, Debug-APK und signierte Release-APK.
+- Neuester Code-Stand: Commit `7b95d0d19f6eb4844af14d57ca38ab75d181ab01`. CI für diesen finalen Commit ist noch nicht verifiziert; ein vorheriger Lauf wurde durch nachfolgende Commits abgelöst.
+- Nächste Schritte: CI für den aktuellen Stand erfolgreich abschließen, anschließend Aspekttexte und die Verknüpfung weiterer Faktoren weiter personalisieren. Keine Zukunftsprognosen als sichere Ereignisse formulieren; astrologische Ausblicke bleiben symbolische Tendenzen und Reflexionsangebote.
