@@ -124,17 +124,44 @@ class RadixInterpreter {
         sections.add(InterpretationSection(title: 'Persönliche Grundsignatur', subtitle: 'Sonne, Mond und Aszendent', body: parts.join('\n\n')));
       }
 
-      final positions = chart.positions.where((p) => _roles.containsKey(p.bodyId)).toList()
+      final positions = chart.positions.where((p) =>
+          _roles.containsKey(p.bodyId) &&
+          p.bodyId != 'north_node_mean' &&
+          p.bodyId != 'north_node_true'
+        ).toList()
         ..sort((a,b) => _order(a.bodyId).compareTo(_order(b.bodyId)));
       for (final p in positions) {
         final i = _signIndex(p.longitudeDegrees);
         final house = _houseOf(p.longitudeDegrees, chart.houseCuspsDegrees);
-        final title = _bodyName(p.bodyId) + ' im ' + _signs[i] + (house == null ? '' : ' · Haus ' + house.toString());
-        var body = 'Der ' + _bodyName(p.bodyId) + ' steht astrologisch für ' + _roles[p.bodyId]! + '. Im Zeichen ' + _signs[i] + ' kann sich dieses Thema auf eine ' + _qualities[i] + ' Weise ausdrücken. Das Element ' + _elements[i] + ' gibt der Symbolik eine zusätzliche Färbung.';
+        final title = _factorName(p.bodyId) + ' im ' + _signs[i] + (house == null ? '' : ' · Haus ' + house.toString());
+        var body = _positionMeaning(p.bodyId, _signs[i], _qualities[i]);
+        body += ' Das Element ' + _elements[i] + ' gibt der Symbolik eine zusätzliche Färbung.';
         if (house != null) body += ' Im ' + house.toString() + '. Haus richtet sich dieser Themenbereich besonders auf ' + _houses[house - 1] + '.';
         if (p.isRetrograde) body += ' Die Position ist als rückläufig markiert; astrologisch wird dies häufig als stärker nach innen gerichtete oder überprüfende Ausdrucksweise gelesen.';
         if (depth == InterpretationDepth.professional) body += '\n\nEine hilfreiche Reflexionsfrage lautet: Wie zeigt sich dieses Thema im Alltag, wo unterstützt es dich und wo eröffnet es neue Entwicklungsmöglichkeiten? Die Stellung allein legt keine feste Verhaltensweise fest.';
         sections.add(InterpretationSection(title: title, subtitle: _roles[p.bodyId], body: body));
+      }
+      final northNode = _find(chart, 'north_node_mean') ?? _find(chart, 'north_node_true');
+      if (northNode != null) {
+        final southLongitude = (northNode.longitudeDegrees + 180) % 360;
+        final northHouse = _houseOf(northNode.longitudeDegrees, chart.houseCuspsDegrees);
+        final southHouse = _houseOf(southLongitude, chart.houseCuspsDegrees);
+        final method = northNode.bodyId == 'north_node_mean'
+            ? 'Mittlerer nördlicher Mondknoten'
+            : 'Wahrer nördlicher Mondknoten';
+        final southLine = 'Südlicher Mondknoten: ' + _sign(southLongitude) +
+            (southHouse == null ? '' : ' · Haus ' + southHouse.toString());
+        final northLine = method + ': ' + _sign(northNode.longitudeDegrees) +
+            (northHouse == null ? '' : ' · Haus ' + northHouse.toString());
+        sections.add(InterpretationSection(
+          title: 'Mondknotenachse',
+          subtitle: 'Gegenüberliegende Punkte · ' + (northNode.bodyId == 'north_node_mean' ? 'mittlere' : 'wahre') + ' Berechnung',
+          body: northLine + '\\n' + southLine +
+              '\\n\\nDie Mondknoten sind die Schnittpunkte der Mondbahn mit der Ekliptik. In der astrologischen Symbolik wird der nördliche Knoten oft mit neuen Erfahrungen und Entwicklungsschritten verbunden, der südliche mit vertrauten Mustern und bereits verfügbaren Fähigkeiten. Beide Pole gehören zusammen: Es geht nicht darum, eine Seite abzuwerten, sondern um ein bewusstes Gleichgewicht. Diese Deutung beschreibt keine festgelegte Lebensaufgabe und kein Schicksal.' +
+              (depth == InterpretationDepth.professional
+                  ? '\\n\\nDie Achse wird aus dem tatsächlich gelieferten nördlichen Knoten und seinem geometrisch gegenüberliegenden Punkt gebildet. Ein südlicher Knoten wird nicht als unabhängige Ephemeridenposition vorausgesetzt.'
+                  : ''),
+        ));
       }
       final balancePositions = positions
           .where((position) => _classicalBodies.contains(position.bodyId))
@@ -286,6 +313,26 @@ class RadixInterpreter {
           : 'Astrologische Deutungen sind symbolische Anregungen zur Selbstreflexion, keine wissenschaftlich gesicherten Aussagen oder festen Vorhersagen. Nicht berechnete Faktoren werden bewusst ausgelassen.',
     ));
     return RadixInterpretation(depth: depth, sections: sections);
+  }
+
+  String _factorName(String id) => switch (id) {
+    'lilith_mean' => 'Schwarze Mond-Lilith (mittlere)',
+    'lilith_osculating' => 'Schwarze Mond-Lilith (wahre/osculierende)',
+    _ => _bodyName(id),
+  };
+
+  String _positionMeaning(String id, String sign, String quality) {
+    if (id == 'lilith_mean' || id == 'lilith_osculating') {
+      final method = id == 'lilith_mean'
+          ? 'Die mittlere Mond-Lilith glättet die Bewegung des Mondapogäums.'
+          : 'Die wahre/osculierende Mond-Lilith folgt dem momentanen oskulierenden Mondapogäum und kann stärker schwanken.';
+      return method + ' In der astrologischen Symbolik steht Lilith für Autonomie, Grenzen, nicht angepasste Bedürfnisse und Themen, bei denen ein Mensch sich nicht vereinnahmen lassen möchte. Im Zeichen ' +
+          sign + ' kann sich dieses Motiv auf eine ' + quality +
+          ' Weise zeigen. Das ist eine Einladung zur Reflexion, keine Diagnose und kein Urteil über die Persönlichkeit. Schwarze Mond-Lilith ist kein Planet und nicht identisch mit dem Asteroiden 1181 Lilith.';
+    }
+    return 'Der ' + _bodyName(id) + ' steht astrologisch für ' + _roles[id]! +
+        '. Im Zeichen ' + sign + ' kann sich dieses Thema auf eine ' +
+        quality + ' Weise ausdrücken.';
   }
 
   String _luminary(String name, CelestialPosition p, String theme) {
