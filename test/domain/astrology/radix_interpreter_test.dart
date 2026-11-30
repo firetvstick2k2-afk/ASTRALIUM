@@ -8,7 +8,7 @@ void main() {
     positions: const [
       CelestialPosition(bodyId: 'sun', longitudeDegrees: 15),
       CelestialPosition(bodyId: 'moon', longitudeDegrees: 48),
-      CelestialPosition(bodyId: 'mercury', longitudeDegrees: 17, isRetrograde: true),
+      CelestialPosition(bodyId: 'mercury', longitudeDegrees: 17, isRetrograde: true),\n      CelestialPosition(bodyId: 'mars', longitudeDegrees: 200),
     ],
     engineId: 'test-engine',
     engineVersion: '1.0',
@@ -35,6 +35,15 @@ void main() {
     expect(compact.sections.any((s) => s.title == 'Dein erster Überblick'), isTrue);
     expect(compact.sections.any((s) => s.title.contains('Merkur im Widder')), isFalse);
     expect(professional.sections.length, greaterThan(compact.sections.length));
+  });
+
+  test('detailed interpretation follows traditional sign rulers', () {
+    final result = interpreter.interpret(chart);
+    final rulers = result.sections.firstWhere(
+      (section) => section.title == 'Zeichenherrscher und Dispositoren',
+    );
+    expect(rulers.body, contains('Sonne im Zeichen Widder: Herrscher Mars im Zeichen Waage'));
+    expect(rulers.body, contains('Herrscher Venus (Position nicht im Ergebnis vorhanden)'));
   });
 
   test('detailed interpretation summarizes elements and modalities', () {
