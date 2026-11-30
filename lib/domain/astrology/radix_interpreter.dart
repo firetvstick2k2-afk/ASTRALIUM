@@ -42,16 +42,26 @@ class RadixInterpreter {
     'mars', 'venus', 'mercury', 'moon', 'sun', 'mercury',
     'venus', 'mars', 'jupiter', 'saturn', 'saturn', 'jupiter',
   ];
-  // Traditional essential dignities for the seven classical planets:
-  // [domicile sign index, exaltation sign index, exact exaltation degree].
-  static const _essentialDignities = <String, List<int>>{
-    'sun': [4, 0, 19],
-    'moon': [3, 1, 3],
-    'mercury': [5, 5, 15],
-    'venus': [6, 11, 27],
-    'mars': [0, 9, 28],
-    'jupiter': [8, 3, 15],
-    'saturn': [9, 6, 21],
+  // Traditional essential dignities for the seven classical planets.
+  // Each planet has one or two domicile signs; exaltation stores
+  // [sign index, exact degree within that sign].
+  static const _domicileSigns = <String, List<int>>{
+    'sun': [4],
+    'moon': [3],
+    'mercury': [2, 5],
+    'venus': [1, 6],
+    'mars': [0, 7],
+    'jupiter': [8, 11],
+    'saturn': [9, 10],
+  };
+  static const _exaltations = <String, List<int>>{
+    'sun': [0, 19],
+    'moon': [1, 3],
+    'mercury': [5, 15],
+    'venus': [11, 27],
+    'mars': [9, 28],
+    'jupiter': [3, 15],
+    'saturn': [6, 21],
   };
   static const _classicalBodies = {
     'sun','moon','mercury','venus','mars',
@@ -249,19 +259,20 @@ class RadixInterpreter {
     return name + ' im Zeichen ' + _signs[i] + ': In der astrologischen Symbolik verbindet diese Stellung ' + theme + ' mit einer Ausdrucksweise, die als ' + _qualities[i] + ' beschrieben wird.';
   }
   String? _essentialDignity(CelestialPosition position) {
-    final data = _essentialDignities[position.bodyId];
-    if (data == null) return null;
+    final domiciles = _domicileSigns[position.bodyId];
+    final exaltation = _exaltations[position.bodyId];
+    if (domiciles == null || exaltation == null) return null;
     final signIndex = _signIndex(position.longitudeDegrees);
-    final domicile = data[0];
-    final exaltation = data[1];
-    final detriment = (domicile + 6) % 12;
-    final fall = (exaltation + 6) % 12;
+    final exaltationSign = exaltation[0];
+    final fall = (exaltationSign + 6) % 12;
     final localDegree = position.longitudeDegrees % 30;
     final parts = <String>[];
-    if (signIndex == domicile) parts.add('im Domizil');
-    if (signIndex == detriment) parts.add('im Exil (Gegenzeichen des Domizils)');
-    if (signIndex == exaltation) {
-      final nearExactDegree = (localDegree - data[2]).abs() < 0.5;
+    if (domiciles.contains(signIndex)) parts.add('im Domizil');
+    if (domiciles.any((domicile) => signIndex == (domicile + 6) % 12)) {
+      parts.add('im Exil (Gegenzeichen des Domizils)');
+    }
+    if (signIndex == exaltationSign) {
+      final nearExactDegree = (localDegree - exaltation[1]).abs() < 0.5;
       parts.add('in Erhöhung' +
           (nearExactDegree ? ' nahe dem exakten Erhöhungsgrad' : ''));
     }
