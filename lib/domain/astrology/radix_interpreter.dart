@@ -190,16 +190,16 @@ class RadixInterpreter {
         sections.add(InterpretationSection(
           title: 'Wesentliche Würden und Schwächen',
           subtitle: 'Traditionelle Domizile, Erhöhungen und Gegenzeichen',
-          body: dignityLines.join('\\n\\n') +
+          body: dignityLines.join('\n\n') +
               (depth == InterpretationDepth.professional
-                  ? '\\n\\nDiese erste Würdentabelle verwendet ausschließlich '
+                  ? '\n\nDiese erste Würdentabelle verwendet ausschließlich '
                       'die sieben klassischen Planeten und traditionelle '
                       'Zeichenwürden. Begriffe wie Domizil, Exil, Erhöhung und '
                       'Fall beschreiben eine historische astrologische '
                       'Bewertungstradition; sie sind keine Messung realer '
                       'Stärke oder Schwäche. Weitere Würdensysteme wie Triplizität, '
                       'Term und Dekanat sind hier noch nicht berücksichtigt.'
-                  : '\\n\\nDie Einordnung folgt den traditionellen '
+                  : '\n\nDie Einordnung folgt den traditionellen '
                       'Zeichenwürden der sieben klassischen Planeten.')
         ));
       }
