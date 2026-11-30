@@ -480,3 +480,12 @@ Vom Nutzer ausdrücklich zur Aufnahme in den Funktionsumfang freigegeben; zunäc
 - Die Erkennung verwendet tatsächliche ekliptikale Positionen und enge, explizit dokumentierte Standardorbes. Für das Yod wird der Quinkunx (150°) direkt aus den Positionen geprüft, da er noch nicht zu den regulären Hauptaspekten des bestehenden Aspektrechners gehört.
 - Erkannte Figuren werden in der ausführlichen und professionellen Radix-Deutung als eigener Abschnitt angezeigt. Fehlt eine notwendige geometrische Beziehung, wird die Figur nicht ausgegeben.
 - Die Beschreibungen bleiben symbolisch und nicht-deterministisch. Die Erkennung ist eine erste technische Stufe; astrologische Schulvarianten und benutzerspezifische Orben sind noch nicht konfigurierbar.
+
+
+## Umsetzungsstand – klassische Lots (Glücks- und Geistpunkt)
+- Neu: `lib/domain/astrology/classical_lot_calculator.dart` berechnet Glückspunkt und Geistpunkt ausschließlich aus tatsächlich vorhandenen Positionen von Sonne, Mond und Aszendent sowie vollständigen zwölf Hausspitzen.
+- Die Tag-/Nachtzuordnung wird anhand des Hauses der berechneten Sonne bestimmt: Häuser 7–12 gelten als oberhalb des Horizonts (Tag), Häuser 1–6 als unterhalb (Nacht). Ohne vollständige Hausdaten wird keine Sect geraten und es werden keine Lots ausgegeben.
+- Tagformel: Glückspunkt = ASC + Mond − Sonne; Geistpunkt = ASC + Sonne − Mond. Nachtformel: Glückspunkt = ASC + Sonne − Mond; Geistpunkt = ASC + Mond − Sonne. Ergebnisse werden auf 0–360° normalisiert und dem Haus zugeordnet.
+- Die Punkte erscheinen in der ausführlichen und professionellen Radix-Deutung mit Zeichen, Grad, Haus und verwendeter Tag-/Nachtformel. Kompakt bleibt bewusst kurz.
+- Tests decken Tag- und Nachtformel, Häuser, fehlende Hausdaten, fehlenden Aszendenten sowie fehlende Sonne/Mond ab.
+- Dies ist eine erste Implementierung der beiden Haupt-Lots. Weitere Lots (z. B. Geistpunkt-Varianten anderer Schulen, Eros, Notwendigkeit) sowie die genaue historische Schulkonfiguration bleiben getrennte spätere Erweiterungen.
