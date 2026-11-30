@@ -42,6 +42,17 @@ class RadixInterpreter {
     'mars', 'venus', 'mercury', 'moon', 'sun', 'mercury',
     'venus', 'mars', 'jupiter', 'saturn', 'saturn', 'jupiter',
   ];
+  // Traditional essential dignities for the seven classical planets:
+  // [domicile sign index, exaltation sign index, exact exaltation degree].
+  static const _essentialDignities = <String, List<int>>{
+    'sun': [4, 0, 19],
+    'moon': [3, 1, 3],
+    'mercury': [5, 5, 15],
+    'venus': [6, 11, 27],
+    'mars': [0, 9, 28],
+    'jupiter': [8, 3, 15],
+    'saturn': [9, 6, 21],
+  };
   static const _classicalBodies = {
     'sun','moon','mercury','venus','mars',
     'jupiter','saturn','uranus','neptune','pluto',
@@ -167,6 +178,31 @@ class RadixInterpreter {
           body: balanceBody,
         ));
       }
+      final dignityLines = <String>[];
+      for (final position in positions) {
+        final dignity = _essentialDignity(position);
+        if (dignity != null) {
+          dignityLines.add(_bodyName(position.bodyId) + ' im ' +
+              _sign(position.longitudeDegrees) + ': ' + dignity);
+        }
+      }
+      if (dignityLines.isNotEmpty) {
+        sections.add(InterpretationSection(
+          title: 'Wesentliche Würden und Schwächen',
+          subtitle: 'Traditionelle Domizile, Erhöhungen und Gegenzeichen',
+          body: dignityLines.join('\\n\\n') +
+              (depth == InterpretationDepth.professional
+                  ? '\\n\\nDiese erste Würdentabelle verwendet ausschließlich '
+                      'die sieben klassischen Planeten und traditionelle '
+                      'Zeichenwürden. Begriffe wie Domizil, Exil, Erhöhung und '
+                      'Fall beschreiben eine historische astrologische '
+                      'Bewertungstradition; sie sind keine Messung realer '
+                      'Stärke oder Schwäche. Weitere Würdensysteme wie Triplizität, '
+                      'Term und Dekanat sind hier noch nicht berücksichtigt.'
+                  : '\\n\\nDie Einordnung folgt den traditionellen '
+                      'Zeichenwürden der sieben klassischen Planeten.')
+        ));
+      }
       final rulershipLines = <String>[];
       for (final position in positions) {
         final chain = _dispositorChain(position, positions);
@@ -212,6 +248,28 @@ class RadixInterpreter {
     final i = _signIndex(p.longitudeDegrees);
     return name + ' im Zeichen ' + _signs[i] + ': In der astrologischen Symbolik verbindet diese Stellung ' + theme + ' mit einer Ausdrucksweise, die als ' + _qualities[i] + ' beschrieben wird.';
   }
+  String? _essentialDignity(CelestialPosition position) {
+    final data = _essentialDignities[position.bodyId];
+    if (data == null) return null;
+    final signIndex = _signIndex(position.longitudeDegrees);
+    final domicile = data[0];
+    final exaltation = data[1];
+    final detriment = (domicile + 6) % 12;
+    final fall = (exaltation + 6) % 12;
+    final localDegree = position.longitudeDegrees % 30;
+    final parts = <String>[];
+    if (signIndex == domicile) parts.add('im Domizil');
+    if (signIndex == detriment) parts.add('im Exil (Gegenzeichen des Domizils)');
+    if (signIndex == exaltation) {
+      parts.add('in Erhöhung' +
+          (localDegree - data[2]).abs() < 0.5
+              ? ' nahe dem exakten Erhöhungsgrad'
+              : '');
+    }
+    if (signIndex == fall) parts.add('im Fall (Gegenzeichen der Erhöhung)');
+    return parts.isEmpty ? null : parts.join(' und ');
+  }
+
   String _dispositorChain(
     CelestialPosition start,
     List<CelestialPosition> positions,
