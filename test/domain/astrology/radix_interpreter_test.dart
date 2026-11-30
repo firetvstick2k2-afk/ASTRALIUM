@@ -106,6 +106,16 @@ void main() {
     expect(figures.body, contains('Sonne, Mond, Mars'));
   });
 
+  test('detailed interpretation includes classical lots when sect is known', () {
+    final result = interpreter.interpret(chart);
+    final lots = result.sections.firstWhere(
+      (section) => section.title == 'Klassische Lots',
+    );
+    expect(lots.subtitle, contains('Nachthoroskop'));
+    expect(lots.body, contains('Glückspunkt: Fische bei 332.00° · Haus 12'));
+    expect(lots.body, contains('Geistpunkt: Stier bei 38.00° · Haus 2'));
+  });
+
   test('missing house data is not invented', () {
     final withoutHouses = ChartCalculationResult(
       positions: const [CelestialPosition(bodyId: 'sun', longitudeDegrees: 15)],
