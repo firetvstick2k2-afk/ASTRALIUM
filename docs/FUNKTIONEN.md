@@ -202,8 +202,12 @@ Asteroiden, Fixsterne, Gradbilder und Spezialpunkte benötigen eine belastbare D
 ## 6. Orts- und Ereignishoroskope
 
 - **Relokationshoroskop:** Radix für einen anderen geografischen Ort
-- **Astro*Carto*Graphy / Astrogeografie:** planetare Linien auf einer Weltkarte
-- **Local Space:** Richtungen der Planeten bezogen auf den Geburtsort
+- **Astro*Carto*Graphy / Astrokartografie / Astrogeografie:** globale Weltkarte mit den geografischen Linien, an denen die Geburtsplaneten zum Geburtszeitpunkt auf den vier Horoskopachsen standen (ASC, DSC, MC und IC).
+  - Linien einzeln nach Planet und Achse ein-/ausblendbar; Karte mit Zoom, Ortssuche und anklickbaren Linien.
+  - Thematische Orientierung z. B. Liebe/Partnerschaft (häufig Venus und DSC), Beruf/Sichtbarkeit (z. B. Sonne oder Jupiter am MC), Zuhause/Familie (IC/Mond) sowie Wachstum und persönliche Entwicklung.
+  - Ortsvergleich mit verständlicher Deutung der nahen Linien, Kreuzungen und möglichen Spannungs-/Ergänzungsthemen; keine pauschale Garantie, dass ein Ort Liebe, Erfolg oder Glück bringt.
+- **Relokationshoroskop:** vollständiges neues Horoskop für einen ausgewählten Zielort; zeigt, wie sich insbesondere Häuser und Achsen gegenüber dem Geburtsort verschieben. Als Ergänzung zur Linienkarte, nicht als Ersatz.
+- **Local Space:** eigene Richtungsdarstellung der Planeten vom Geburtsort aus; methodisch von Astro*Carto*Graphy unterscheiden und separat erklären.
 - **Ereignishoroskop / Inception:** Horoskop für Beginn eines Ereignisses oder Vorhabens
 - **Mundanastrologie:** Horoskope für Länder, Städte und kollektive Ereignisse
 - **Horary:** Fragehoroskop mit dokumentierter Fragestellung, Zeitpunkt und Ort
@@ -435,3 +439,16 @@ Die drei Deutungstiefen sind als auswählbares Konzept in der Radix-Ansicht bego
 - Die Texte sind symbolisch und nicht-deterministisch. Fehlende Faktoren werden ausgelassen.
 - Dies ist ein erster technischer und inhaltlicher Ausbau, noch keine vollständige astrologische Fachauswertung. Herrscher, Würden, Dispositoren, Element-/Modalitätsbilanz und komplexe Aspektfiguren sind noch nicht Bestandteil dieser ersten Stufe.
 
+
+
+### 16.10 Astrokartografie – Wohnorte und Lebensbereiche
+Vom Nutzer ausdrücklich gewünschte Erweiterung:
+- Interaktive Weltkarte mit den persönlichen Planetenlinien aus dem Geburtshoroskop.
+- Anzeige und Filter der vier Winkelachsen ASC, DSC, MC und IC je Planet.
+- Orts- und Städtevergleich: Welche Linien verlaufen in der Nähe eines gewünschten Ortes?
+- Thematische Auswertung für Liebe/Partnerschaft, Beruf/Karriere, Zuhause/Familie, Wachstum und persönliche Entwicklung.
+- Erklärung, warum eine Linie astrologisch einem Thema zugeordnet wird; auch mögliche Herausforderungen und nicht nur vermeintlich positive Wirkungen darstellen.
+- Relokationshoroskop für ausgewählte Städte ergänzend berechnen und mit dem ursprünglichen Radix vergleichen.
+- Local Space als eigenständige Methode separat halten.
+- Berechnungsgrundlage, Geburtszeitgenauigkeit, Koordinaten und verwendete Orben/Einflusszonen transparent anzeigen.
+- Keine Empfehlung als objektiv besten Wohnort und keine Erfolgsgarantie: Die Karte ist eine symbolische astrologische Orientierung, keine wissenschaftlich belegte Orts- oder Lebensberatung.
