@@ -42,6 +42,35 @@ void main() {
     expect(synthesis.body, contains('Der Aszendent im Widder ergänzt'));
   });
 
+  test('Ascendant ruler is interpreted from its actual sign and house', () {
+    final result = interpreter.interpret(chart);
+    final ruler = result.sections.firstWhere(
+      (section) => section.title == 'Herrscher des Aszendenten',
+    );
+    expect(ruler.body, contains('traditioneller Herrscher ist Mars'));
+    expect(ruler.body, contains('im Zeichen Waage'));
+    expect(ruler.body, contains('im 7. Haus'));
+  });
+
+  test('missing Ascendant ruler position is stated without guessing', () {
+    final chartWithoutVenus = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'sun', longitudeDegrees: 15),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+      ascendantLongitudeDegrees: 45,
+    );
+    final result = interpreter.interpret(chartWithoutVenus);
+    final ruler = result.sections.firstWhere(
+      (section) => section.title == 'Herrscher des Aszendenten',
+    );
+    expect(ruler.body, contains('traditioneller Herrscher ist Venus'));
+    expect(ruler.body, contains('Position ist im vorliegenden Berechnungsergebnis nicht enthalten'));
+    expect(ruler.body, isNot(contains('im Zeichen Widder')));
+  });
+
   test('compact interpretation is shorter and focuses on chart highlights', () {
     final compact = interpreter.interpret(chart, depth: InterpretationDepth.compact);
     final professional = interpreter.interpret(chart, depth: InterpretationDepth.professional);
