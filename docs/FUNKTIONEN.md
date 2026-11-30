@@ -209,7 +209,7 @@ Asteroiden, Fixsterne, Gradbilder und Spezialpunkte benötigen eine belastbare D
 - **Relokationshoroskop:** vollständiges neues Horoskop für einen ausgewählten Zielort; zeigt, wie sich insbesondere Häuser und Achsen gegenüber dem Geburtsort verschieben. Als Ergänzung zur Linienkarte, nicht als Ersatz.
 - **Local Space:** eigene Richtungsdarstellung der Planeten vom Geburtsort aus; methodisch von Astro*Carto*Graphy unterscheiden und separat erklären.
 - **Ereignishoroskop / Inception:** Horoskop für Beginn eines Ereignisses oder Vorhabens
-- **Mundanastrologie:** Horoskope für Länder, Städte und kollektive Ereignisse
+- **Mundanastrologie (eigene Kategorie):** eigener Bereich im Funktions-/Horoskopmenü für Horoskope von Ländern und Städten sowie kollektive Ereignisse und gesellschaftliche Entwicklungen. Mögliche Grundlagen sind klar definierte Gründungs-/Inaugurationsdaten, Ereigniszeitpunkte und astrologische Zyklen; verwendete Referenzdaten und Methoden müssen transparent sein. Zunächst als geplante Kategorie vormerken, nicht Teil des aktuellen Radix-Prioritätsschritts.
 - **Horary:** Fragehoroskop mit dokumentierter Fragestellung, Zeitpunkt und Ort
 - **Electional:** Auswahl eines Zeitpunkts für ein Vorhaben nach einer festgelegten astrologischen Methode
 
