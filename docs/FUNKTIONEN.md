@@ -502,3 +502,12 @@ Vom Nutzer ausdrücklich zur Aufnahme in den Funktionsumfang freigegeben; zunäc
 - Die Synthese verbindet die drei tatsächlich vorhandenen Zeichenpositionen und vergleicht ihre Elemente. Sie formuliert Gemeinsamkeiten bzw. unterschiedliche Erfahrungsweisen vorsichtig und nicht-deterministisch.
 - Fehlt Sonne, Mond oder Aszendent, wird keine vollständige Dreier-Synthese erzeugt. Häuser, Herrscher und Aspekte werden nicht vorgetäuscht, sondern als notwendige nächste Vertiefung benannt.
 - Integrationstest prüft die konkrete Verbindung der drei Grundfaktoren. Ephemeridenkern und Berechnungslogik unverändert.
+
+
+## Radix-Deutung – Herrscher des Aszendenten (30.11.2026)
+- Die ausführliche und professionelle Deutung enthält jetzt einen eigenen Abschnitt zum traditionellen Herrscher des Aszendenten.
+- Grundlage ist das tatsächliche Aszendentenzeichen und dessen klassischer Herrscher. Wenn dessen Position vorhanden ist, werden Zeichen, Haus (nur bei vollständigen Hausspitzen), vorhandene Hauptaspekte und Rückläufigkeitsmarkierung einbezogen.
+- Fehlt die Herrscherposition, wird dies ausdrücklich benannt; Zeichen-, Haus- und Aspektdeutung werden nicht erfunden.
+- Tests prüfen eine vorhandene Mars-Position im Zeichen Waage/Haus 7 sowie den fehlenden Venus-Datensatz.
+- Änderungen bleiben auf `development`; Ephemeriden-Engine, Lizenzsystem, TSL1, Licence Studio, Topf Secret und `main` bleiben unangetastet.
+- CI für diesen Schritt: nachfolgender Workflow-Lauf ist maßgeblich.
