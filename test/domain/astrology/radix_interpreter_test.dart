@@ -30,6 +30,18 @@ void main() {
     expect(result.sections.map((s) => s.body).join('\n'), contains('rückläufig'));
   });
 
+  test('detailed interpretation synthesizes Sun Moon and Ascendant together', () {
+    final result = interpreter.interpret(chart);
+    final synthesis = result.sections.firstWhere(
+      (section) => section.title == 'Das Zusammenspiel deiner Grundpfeiler',
+    );
+    expect(synthesis.body, contains('Sonne im Widder'));
+    expect(synthesis.body, contains('Mond im Stier'));
+    expect(synthesis.body, contains('Aszendent im Widder'));
+    expect(synthesis.body, contains('unterschiedlichen Elementen'));
+    expect(synthesis.body, contains('Der Aszendent bringt'));
+  });
+
   test('compact interpretation is shorter and focuses on chart highlights', () {
     final compact = interpreter.interpret(chart, depth: InterpretationDepth.compact);
     final professional = interpreter.interpret(chart, depth: InterpretationDepth.professional);
