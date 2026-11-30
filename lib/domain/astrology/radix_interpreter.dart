@@ -126,7 +126,7 @@ class RadixInterpreter {
           final rulerSection = _ascendantRulerInterpretation(chart, asc);
           if (rulerSection != null) sections.add(rulerSection);
         }
-        final synthesis = _coreSynthesis(sun, moon, asc, depth);
+        final synthesis = _coreSynthesis(chart, sun, moon, asc, depth);
         if (synthesis != null) {
           sections.add(InterpretationSection(
             title: 'Das Zusammenspiel deiner Grundpfeiler',
@@ -334,19 +334,22 @@ class RadixInterpreter {
   };
 
   String _positionMeaning(String id, String sign, String quality) {
-    if (id == 'lilith_mean' || id == 'lilith_osculating') {
-      final method = id == 'lilith_mean'
-          ? 'Die mittlere Mond-Lilith glättet die Bewegung des Mondapogäums.'
-          : 'Die wahre/osculierende Mond-Lilith folgt dem momentanen oskulierenden Mondapogäum und kann stärker schwanken.';
-      return method + ' In der astrologischen Symbolik steht Lilith für Autonomie, Grenzen, nicht angepasste Bedürfnisse und Themen, bei denen ein Mensch sich nicht vereinnahmen lassen möchte. Im Zeichen ' +
-          sign + ' kann sich dieses Motiv auf eine ' + quality +
-          ' Weise zeigen. Das ist eine Einladung zur Reflexion, keine Diagnose und kein Urteil über die Persönlichkeit. Schwarze Mond-Lilith ist kein Planet und nicht identisch mit dem Asteroiden 1181 Lilith.';
-    }
-    return 'Der ' + _bodyName(id) + ' steht astrologisch für ' + _roles[id]! +
-        '. Im Zeichen ' + sign + ' kann sich dieses Thema auf eine ' +
-        quality + ' Weise ausdrücken.';
+    final personalMeaning = switch (id) {
+      'mercury' => 'Du nimmst Informationen auf, ordnest Eindrücke und findest deinen eigenen Zugang, Gedanken auszudrücken. In manchen Situationen hilft es dir, erst zu sortieren und dann zu sprechen.',
+      'venus' => 'In Beziehungen und bei persönlichen Entscheidungen zeigt sich, was dir wirklich wertvoll ist. Du darfst darauf achten, ob du aus echter Zuneigung handelst oder eher versuchst, Erwartungen zu erfüllen.',
+      'mars' => 'Wenn dir etwas wichtig ist, brauchst du einen Weg, deinen Willen und deine Energie konstruktiv einzusetzen. Beobachte, wann Entschlossenheit dich voranbringt und wann aus Druck unnötige Reibung entsteht.',
+      'jupiter' => 'Du entwickelst dich besonders dort weiter, wo du deinen Horizont erweitern und einen Sinn in dem erkennen kannst, was du tust. Hilfreich ist, Zuversicht mit einem realistischen Blick zu verbinden.',
+      'saturn' => 'Bei diesem Thema wächst Vertrauen oft Schritt für Schritt. Du kannst lernen, Verantwortung zu übernehmen, ohne dir dabei mehr aufzubürden, als tatsächlich zu dir gehört.',
+      'uranus' => 'Du brauchst bei diesem Thema wahrscheinlich Freiraum, eigene Lösungen zu finden. Veränderung kann befreiend wirken, wenn sie nicht nur aus dem Wunsch entsteht, Einschränkungen möglichst schnell hinter dir zu lassen.',
+      'neptune' => 'Deine Vorstellungskraft und Empfänglichkeit können dir einen feinen Zugang zu diesem Lebensbereich geben. Gleichzeitig hilft es, Wünsche und tatsächliche Gegebenheiten immer wieder auseinanderzuhalten.',
+      'pluto' => 'In diesem Lebensbereich können Fragen von Vertrauen, Kontrolle und Veränderung eine größere Tiefe bekommen. Du musst nicht alles festhalten; manchmal entsteht Stärke gerade dadurch, dass du einen Wandel bewusst zulässt.',
+      'lilith_mean' || 'lilith_osculating' => 'Hier geht es um Bedürfnisse und Grenzen, die du möglicherweise nicht länger verleugnen möchtest. Du kannst erkunden, wo du dich zu sehr angepasst hast und wie du deine Eigenständigkeit leben kannst, ohne andere abzuwerten.',
+      _ => 'Dieses Thema kann auf eine sehr persönliche Weise Teil deiner Entwicklung werden.',
+    };
+    return personalMeaning + ' Im Zeichen ' + sign +
+        ' erhält dieses Thema eine ' + quality +
+        ' Grundfärbung. Welche Seite davon in deinem Leben sichtbar wird, hängt auch von Hausstellung, Aspekten und dem Zusammenspiel mit den übrigen Faktoren ab.';
   }
-
 
   InterpretationSection? _ascendantRulerInterpretation(
     ChartCalculationResult chart,
@@ -398,113 +401,86 @@ class RadixInterpreter {
   }
 
   String? _coreSynthesis(
+    ChartCalculationResult chart,
     CelestialPosition? sun,
     CelestialPosition? moon,
     double? ascendant,
     InterpretationDepth depth,
   ) {
     if (sun == null || moon == null || ascendant == null) return null;
+
     final sunIndex = _signIndex(sun.longitudeDegrees);
     final moonIndex = _signIndex(moon.longitudeDegrees);
     final ascIndex = _signIndex(ascendant);
     final sunElement = _elements[sunIndex];
     final moonElement = _elements[moonIndex];
     final ascElement = _elements[ascIndex];
-    final sameLuminaryElement = sunElement == moonElement;
-    final sameAscElement = ascElement == sunElement;
-    final opening = 'Im Zentrum dieses Radix stehen drei unterschiedliche, '
-        'aber miteinander verbundene Ebenen: Die Sonne im ${_signs[sunIndex]} '
-        'beschreibt die bewusste Ausrichtung und den Wunsch nach Selbstentfaltung. '
-        'Der Mond im ${_signs[moonIndex]} verweist auf emotionale Bedürfnisse '
-        'und darauf, was innerlich Sicherheit und Resonanz geben kann. '
-        'Der Aszendent im ${_signs[ascIndex]} ergänzt, wie ein Mensch '
-        'auf Neues zugeht und sich zunächst in seiner Umwelt orientiert.';
-    final relationship = sameLuminaryElement
-        ? 'Sonne und Mond stehen im selben Element ${sunElement.toLowerCase()}. '
-            'In der astrologischen Symbolik kann das eine gemeinsame Grundfärbung '
-            'zwischen bewusster Ausrichtung und emotionalem Erleben anzeigen: '
-            'Beide Ebenen sprechen eine verwandte symbolische Sprache.'
+    final sunHouse = _houseOf(sun.longitudeDegrees, chart.houseCuspsDegrees);
+    final moonHouse = _houseOf(moon.longitudeDegrees, chart.houseCuspsDegrees);
+
+    final opening = 'In deinem Horoskop erzählen Sonne, Mond und Aszendent '
+        'drei miteinander verbundene Seiten deiner Persönlichkeit. Die Sonne '
+        'im ${_signs[sunIndex]} beschreibt, worüber du Selbstvertrauen und '
+        'Lebenskraft entwickeln kannst. Der Mond im ${_signs[moonIndex]} '
+        'zeigt, was dich emotional nährt und wo du Geborgenheit suchst. '
+        'Dein Aszendent im ${_signs[ascIndex]} beschreibt, mit welcher '
+        'Grundhaltung du auf neue Menschen und Situationen zugehst.';
+
+    final relationship = sunElement == moonElement
+        ? 'Sonne und Mond gehören beide zum Element ${sunElement.toLowerCase()}. '
+            'Das kann dir helfen, bewusste Ziele und emotionale Bedürfnisse '
+            'aus einer ähnlichen inneren Richtung heraus zu erleben. '
+            'Du musst deshalb nicht immer im Einklang mit dir sein; aber '
+            'beide Ebenen können sich gegenseitig verständlicher machen.'
         : 'Sonne und Mond stehen in unterschiedlichen Elementen '
             '(${sunElement.toLowerCase()} und ${moonElement.toLowerCase()}). '
-            'Damit treffen zwei verschiedene Erfahrungsweisen aufeinander. '
-            'Das muss kein Widerspruch sein: Es kann vielmehr eine Aufgabe darin '
-            'liegen, bewusste Ziele und emotionale Bedürfnisse aufmerksam '
-            'aufeinander abzustimmen.';
-    final ascendantText = sameAscElement
-        ? 'Auch der Aszendent gehört zum Element ${ascElement.toLowerCase()}. '
-            'Damit erhält die äußere Herangehensweise eine ähnliche elementare '
-            'Färbung wie die Sonnenstellung.'
-        : 'Der Aszendent bringt mit dem Element ${ascElement.toLowerCase()} '
-            'eine weitere Ausdrucksfarbe ein. Wie diese nach außen sichtbar wird, '
-            'muss nicht identisch damit sein, was innerlich wichtig ist.';
+            'Hier treffen zwei verschiedene Bedürfnisse aufeinander: '
+            'Was dich bewusst antreibt, muss nicht automatisch das sein, '
+            'was dir emotional Sicherheit gibt. Du könntest manchmal merken, '
+            'dass du etwas erreichen möchtest und gleichzeitig mehr Ruhe, '
+            'Nähe oder Zeit brauchst, als du dir zunächst zugestehst. '
+            'Diese Spannung muss kein Widerspruch sein – sie kann dir helfen, '
+            'beide Seiten bewusster miteinander abzustimmen.';
+
+    final ascendantText = ascElement == sunElement
+        ? 'Dein Aszendent bringt ebenfalls das Element ${ascElement.toLowerCase()} '
+            'ein. Dadurch kann deine erste Reaktion auf Neues die bewusste '
+            'Ausrichtung deiner Sonne auf natürliche Weise unterstützen.'
+        : 'Dein Aszendent ergänzt das Bild durch das Element '
+            '${ascElement.toLowerCase()}. Was andere zuerst an dir wahrnehmen, '
+            'muss deshalb nicht immer zeigen, was dich innerlich bewegt. '
+            'Du darfst dir erlauben, nach außen anders aufzutreten, als du '
+            'dich in deinem Inneren gerade fühlst.';
+
+    final houseNotes = <String>[];
+    if (sunHouse != null) {
+      houseNotes.add('Deine Sonne steht im ${sunHouse}. Haus und lenkt den '
+          'Blick damit besonders auf ${_houses[sunHouse - 1]}.');
+    }
+    if (moonHouse != null) {
+      houseNotes.add('Dein Mond steht im ${moonHouse}. Haus. Emotionale '
+          'Sicherheit und persönliche Bedürfnisse sind dadurch besonders '
+          'mit dem Bereich ${_houses[moonHouse - 1]} verbunden.');
+    }
+    final houseText = houseNotes.isEmpty
+        ? ''
+        : '\\n\\nAuch die Häuser geben dieser Grundsignatur einen konkreten '
+            'Lebensbezug: ' + houseNotes.join(' ');
+
     final reflection = depth == InterpretationDepth.professional
-        ? 'Für eine belastbare Gesamtaussage müssen anschließend die Herrscher '
-            'des Aszendenten, die Häuserstellungen der Sonne und des Mondes sowie '
-            'ihre konkreten Aspekte einbezogen werden. Diese Synthese bleibt '
-            'deshalb bewusst bei den drei tatsächlich vorliegenden Grundfaktoren '
-            'und behauptet keine Eigenschaften, die aus ihnen allein nicht '
-            'abgeleitet werden können.'
-        : 'Die drei Faktoren sollten nicht getrennt voneinander gelesen werden. '
-            'Ihre Zeichen beschreiben unterschiedliche Blickwinkel; erst Häuser, '
-            'Herrscher und Aspekte zeigen genauer, in welchen Lebensbereichen '
-            'und auf welche Weise diese Themen miteinander verbunden sind.';
-    return opening + '\n\n' + relationship + ' ' + ascendantText +
-        '\n\n' + reflection;
-  }
+        ? 'Für eine vollständige astrologische Einordnung müssen zusätzlich '
+            'die Herrscher der Zeichen, die konkreten Aspekte und ihre '
+            'wechselseitigen Verbindungen betrachtet werden. Die hier '
+            'beschriebene Dynamik ist deshalb ein persönlicher Ausgangspunkt, '
+            'kein abschließendes Urteil über dich.'
+        : 'Entscheidend ist nicht, eine einzelne Stellung als gut oder '
+            'schwierig einzuordnen. Spannend wird dein Horoskop dort, wo '
+            'diese drei Seiten miteinander ins Gespräch kommen – und wo du '
+            'im Alltag erkennst, was dich stärkt und was du bewusster '
+            'ausbalancieren möchtest.';
 
-  String _luminary(String name, CelestialPosition p, String theme) {
-    final i = _signIndex(p.longitudeDegrees);
-    return name + ' im Zeichen ' + _signs[i] + ': In der astrologischen Symbolik verbindet diese Stellung ' + theme + ' mit einer Ausdrucksweise, die als ' + _qualities[i] + ' beschrieben wird.';
-  }
-  String? _essentialDignity(CelestialPosition position) {
-    final domiciles = _domicileSigns[position.bodyId];
-    final exaltation = _exaltations[position.bodyId];
-    if (domiciles == null || exaltation == null) return null;
-    final signIndex = _signIndex(position.longitudeDegrees);
-    final exaltationSign = exaltation[0];
-    final fall = (exaltationSign + 6) % 12;
-    final localDegree = position.longitudeDegrees % 30;
-    final parts = <String>[];
-    if (domiciles.contains(signIndex)) parts.add('im Domizil');
-    if (domiciles.any((domicile) => signIndex == (domicile + 6) % 12)) {
-      parts.add('im Exil (Gegenzeichen des Domizils)');
-    }
-    if (signIndex == exaltationSign) {
-      final nearExactDegree = (localDegree - exaltation[1]).abs() < 0.5;
-      parts.add('in Erhöhung' +
-          (nearExactDegree ? ' nahe dem exakten Erhöhungsgrad' : ''));
-    }
-    if (signIndex == fall) parts.add('im Fall (Gegenzeichen der Erhöhung)');
-    return parts.isEmpty ? null : parts.join(' und ');
-  }
-
-  String _dispositorChain(
-    CelestialPosition start,
-    List<CelestialPosition> positions,
-  ) {
-    final byId = <String, CelestialPosition>{
-      for (final position in positions) position.bodyId: position,
-    };
-    final visited = <String>{start.bodyId};
-    final parts = <String>[];
-    var current = start;
-    for (var depth = 0; depth < 6; depth++) {
-      final rulerId = _traditionalRulers[_signIndex(current.longitudeDegrees)];
-      final rulerPosition = byId[rulerId];
-      if (rulerPosition == null) {
-        parts.add('Herrscher ' + _bodyName(rulerId) +
-            ' (Position nicht im Ergebnis vorhanden)');
-        break;
-      }
-      parts.add('Herrscher ' + _bodyName(rulerId) +
-          ' im Zeichen ' + _sign(rulerPosition.longitudeDegrees));
-      if (!visited.add(rulerId)) {
-        parts.add('(Kreislauf schließt sich)');
-        break;
-      }
-      current = rulerPosition;
-    }
-    return parts.join(' → ');
+    return opening + '\\n\\n' + relationship + ' ' + ascendantText +
+        houseText + '\\n\\n' + reflection;
   }
 
   String _aspectText(CalculatedAspect a) {
