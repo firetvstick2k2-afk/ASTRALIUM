@@ -5,7 +5,7 @@ import 'package:horoskopium/domain/astrology/classical_lot_calculator.dart';
 
 void main() {
   const calculator = ClassicalLotCalculator();
-  const cusps = [5.0, 32, 61, 95, 126, 154, 185, 212, 241, 275, 306, 334];
+  const cusps = <double>[5, 32, 61, 95, 126, 154, 185, 212, 241, 275, 306, 334];
 
   ChartCalculationResult chart({
     required double sun,
@@ -49,7 +49,7 @@ void main() {
 
   test('missing house cusps do not guess sect', () {
     expect(
-      calculator.calculate(chart(sun: 15, moon: 48, houseCusps: const [])),
+      calculator.calculate(chart(sun: 15, moon: 48, houseCusps: const <double>[])),
       isNull,
     );
   });
