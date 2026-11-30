@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../domain/astrology/chart_calculation_result.dart';
+import '../domain/astrology/radix_interpreter.dart';
 import '../widgets/radix_preview.dart';
 
 class RadixScreen extends StatelessWidget {
@@ -159,6 +160,10 @@ class RadixScreen extends StatelessWidget {
                 ),
               ),
             ],
+            if (chart != null) ...[
+              const SizedBox(height: 12),
+              _RadixInterpretationPanel(chart: chart),
+            ],
             const SizedBox(height: 12),
             const Card(
               color: Color(0xFF17263D),
@@ -192,6 +197,67 @@ class RadixScreen extends StatelessWidget {
               textAlign: TextAlign.center,
               style: const TextStyle(color: Color(0xFFB8B0A2), height: 1.45, fontSize: 12),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+class _RadixInterpretationPanel extends StatefulWidget {
+  const _RadixInterpretationPanel({required this.chart});
+  final ChartCalculationResult chart;
+  @override
+  State<_RadixInterpretationPanel> createState() => _RadixInterpretationPanelState();
+}
+
+class _RadixInterpretationPanelState extends State<_RadixInterpretationPanel> {
+  InterpretationDepth _depth = InterpretationDepth.detailed;
+  final RadixInterpreter _interpreter = const RadixInterpreter();
+
+  @override
+  Widget build(BuildContext context) {
+    final interpretation = _interpreter.interpret(widget.chart, depth: _depth);
+    return Card(
+      color: const Color(0xFF17263D),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Deine persönliche Deutung', style: TextStyle(color: Color(0xFFE5C98F), fontSize: 19, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 6),
+            const Text('Wähle, wie tief du in dein Radix eintauchen möchtest.', style: TextStyle(color: Color(0xFFD5CCBD), height: 1.4)),
+            const SizedBox(height: 12),
+            DropdownButtonFormField<InterpretationDepth>(
+              value: _depth,
+              dropdownColor: const Color(0xFF243650),
+              decoration: const InputDecoration(
+                labelText: 'Deutungstiefe',
+                labelStyle: TextStyle(color: Color(0xFFE5C98F)),
+                enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: Color(0xFF526078))),
+                focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: Color(0xFFE5C98F))),
+              ),
+              style: const TextStyle(color: Color(0xFFF2E7D2)),
+              items: const [
+                DropdownMenuItem(value: InterpretationDepth.compact, child: Text('Kompakt')),
+                DropdownMenuItem(value: InterpretationDepth.detailed, child: Text('Ausführlich')),
+                DropdownMenuItem(value: InterpretationDepth.professional, child: Text('Professionell')),
+              ],
+              onChanged: (value) { if (value != null) setState(() => _depth = value); },
+            ),
+            const SizedBox(height: 14),
+            for (var i = 0; i < interpretation.sections.length; i++) ...[
+              if (i > 0) const Divider(color: Color(0xFF526078), height: 24),
+              Text(interpretation.sections[i].title, style: const TextStyle(color: Color(0xFFE5C98F), fontSize: 16, fontWeight: FontWeight.w600)),
+              if (interpretation.sections[i].subtitle != null) ...[
+                const SizedBox(height: 3),
+                Text(interpretation.sections[i].subtitle!, style: const TextStyle(color: Color(0xFFB8B0A2), fontSize: 12)),
+              ],
+              const SizedBox(height: 8),
+              Text(interpretation.sections[i].body, style: const TextStyle(color: Color(0xFFD5CCBD), height: 1.55, fontSize: 14)),
+            ],
           ],
         ),
       ),
