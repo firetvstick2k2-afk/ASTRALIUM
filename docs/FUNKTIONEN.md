@@ -483,6 +483,12 @@ Vom Nutzer ausdrücklich zur Aufnahme in den Funktionsumfang freigegeben; zunäc
 
 
 ## Umsetzungsstand – klassische Lots (Glücks- und Geistpunkt)
+
+## Umsetzungsstand – Mondknotenachse und Schwarze Mond-Lilith
+- Die ausführliche und professionelle Radix-Deutung fasst den tatsächlich gelieferten nördlichen Mondknoten mit dem geometrisch gegenüberliegenden südlichen Knoten als gemeinsame Achse zusammen. Mittlere und wahre Berechnungsvariante werden kenntlich gemacht.
+- Mean Lilith und True/Osculating Lilith erhalten getrennte Bezeichnungen und Erklärungen; die Auswertung verwechselt die Schwarze Mond-Lilith nicht mit Asteroid 1181 Lilith.
+- Die Deutung beschreibt symbolische Themen und vermeidet deterministische Aussagen. Fehlende Positionen werden nicht ergänzt.
+- Chiron bleibt ausdrücklich offen, bis die Ephemeriden-Engine ihn tatsächlich als berechnete Position bereitstellt; der Ephemeridenkern wurde in diesem Schritt nicht verändert.
 - Neu: `lib/domain/astrology/classical_lot_calculator.dart` berechnet Glückspunkt und Geistpunkt ausschließlich aus tatsächlich vorhandenen Positionen von Sonne, Mond und Aszendent sowie vollständigen zwölf Hausspitzen.
 - Die Tag-/Nachtzuordnung wird anhand des Hauses der berechneten Sonne bestimmt: Häuser 7–12 gelten als oberhalb des Horizonts (Tag), Häuser 1–6 als unterhalb (Nacht). Ohne vollständige Hausdaten wird keine Sect geraten und es werden keine Lots ausgegeben.
 - Tagformel: Glückspunkt = ASC + Mond − Sonne; Geistpunkt = ASC + Sonne − Mond. Nachtformel: Glückspunkt = ASC + Sonne − Mond; Geistpunkt = ASC + Mond − Sonne. Ergebnisse werden auf 0–360° normalisiert und dem Haus zugeordnet.
