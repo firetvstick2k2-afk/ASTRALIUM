@@ -12,6 +12,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   file_picker: ^13.4.1
+  saf_stream: ^4.0.3
   shared_preferences: ^2.5.3
   hevelius_ephemeris: ^0.1.2
   crypto: ^3.0.8
