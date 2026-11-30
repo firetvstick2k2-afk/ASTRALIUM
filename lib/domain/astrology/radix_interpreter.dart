@@ -182,8 +182,8 @@ class RadixInterpreter {
       for (final position in positions) {
         final dignity = _essentialDignity(position);
         if (dignity != null) {
-          dignityLines.add(_bodyName(position.bodyId) + ' im ' +
-              _sign(position.longitudeDegrees) + ': ' + dignity);
+          dignityLines.add(_bodyName(position.bodyId) + ' (' +
+              _sign(position.longitudeDegrees) + '): ' + dignity);
         }
       }
       if (dignityLines.isNotEmpty) {
