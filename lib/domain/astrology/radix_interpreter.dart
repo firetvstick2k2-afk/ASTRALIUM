@@ -2,6 +2,7 @@ import 'aspect_calculator.dart';
 import 'chart_calculation_result.dart';
 import 'celestial_position.dart';
 import 'aspect_pattern_detector.dart';
+import 'classical_lot_calculator.dart';
 
 /// Deutungstiefe verändert nur Umfang und Sprache, niemals die Berechnung.
 enum InterpretationDepth { compact, detailed, professional }
@@ -256,6 +257,25 @@ class RadixInterpreter {
           subtitle: patterns.length.toString() + ' geometrisch erkannte Figuren',
           body: patternLines +
               '\n\nDie Erkennung verwendet enge Standardorbes und tatsächliche ekliptikale Positionen. Aspektfiguren sind symbolische Deutungsmuster; sie sind keine objektiven Aussagen oder Vorhersagen.',
+        ));
+      }
+      final lots = const ClassicalLotCalculator().calculate(chart);
+      if (lots != null) {
+        String lotText(ClassicalLot lot) =>
+            lot.name + ': ' + _sign(lot.longitudeDegrees) +
+            ' bei ' + lot.longitudeDegrees.toStringAsFixed(2) +
+            '° · Haus ' + lot.house.toString();
+        final sectText = lots.sect == Sect.day ? 'Taghoroskop' : 'Nachthoroskop';
+        sections.add(InterpretationSection(
+          title: 'Klassische Lots',
+          subtitle: sectText + ' · Sonne in Haus ' + lots.sunHouse.toString(),
+          body: lotText(lots.fortune) + '\n\n' +
+              lotText(lots.spirit) +
+              '\n\nDie Tag-/Nachtzuordnung erfolgt anhand der berechneten Sonnenposition und der gelieferten Hausspitzen. ' +
+              (lots.sect == Sect.day
+                  ? 'Beim Taghoroskop wird der Glückspunkt aus Aszendent + Mond − Sonne und der Geistpunkt aus Aszendent + Sonne − Mond berechnet.'
+                  : 'Beim Nachthoroskop wird der Glückspunkt aus Aszendent + Sonne − Mond und der Geistpunkt aus Aszendent + Mond − Sonne berechnet.') +
+              ' Die Lots sind traditionelle symbolische Punkte, keine Himmelskörper und keine wissenschaftlichen Messgrößen.',
         ));
       }
     }
