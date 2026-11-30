@@ -24,6 +24,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   String? _downloading;
   int _received = 0;
   int _total = 0;
+  String _progressVerb = 'geladen';
   String? _error;
 
   @override
@@ -45,6 +46,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _downloading = kernel.id;
       _received = 0;
       _total = 0;
+      _progressVerb = 'geladen';
       _error = null;
     });
     try {
@@ -82,6 +84,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _downloading = kernel.id;
         _received = 0;
         _total = total;
+        _progressVerb = 'importiert';
         _error = null;
       });
       final path = await widget.runtime.importKernel(
@@ -100,6 +103,41 @@ class _SettingsScreenState extends State<SettingsScreen> {
       setState(() => _installed[kernel.id] = path);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('${kernel.title} wurde offline importiert und geprüft.')),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _error = error.toString());
+    } finally {
+      if (mounted) setState(() => _downloading = null);
+    }
+  }
+
+  Future<void> _export(EphemerisKernel kernel) async {
+    try {
+      final directory = await FilePicker.pickDirectory();
+      if (directory == null) return;
+      if (!mounted) return;
+      setState(() {
+        _downloading = kernel.id;
+        _received = 0;
+        _total = 0;
+        _progressVerb = 'exportiert';
+        _error = null;
+      });
+      await widget.runtime.exportKernel(
+        kernel,
+        directory.toString(),
+        onProgress: (copied, total) {
+          if (!mounted) return;
+          setState(() {
+            _received = copied;
+            _total = total;
+          });
+        },
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${kernel.fileName} wurde vollständig exportiert.')),
       );
     } catch (error) {
       if (!mounted) return;
@@ -200,8 +238,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const SizedBox(height: 6),
             Text(
               _total > 0
-                  ? '${_bytes(_received)} von ${_bytes(_total)} geladen'
-                  : '${_bytes(_received)} geladen',
+                  ? '${_bytes(_received)} von ${_bytes(_total)} $_progressVerb'
+                  : '${_bytes(_received)} $_progressVerb',
               textAlign: TextAlign.center,
               style: const TextStyle(color: Color(0xFFF1F4FA), shadows: [Shadow(color: Colors.black87, blurRadius: 5)]),
             ),
@@ -306,6 +344,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 onPressed: isBusy ? null : () => _import(kernel),
                 icon: const Icon(Icons.folder_open),
                 label: const Text('Datei offline importieren'),
+              ),
+            ],
+            if (path != null && Platform.isAndroid) ...[
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: isBusy ? null : () => _export(kernel),
+                icon: const Icon(Icons.save_alt),
+                label: const Text('Datei speichern unter …'),
               ),
             ],
           ],
