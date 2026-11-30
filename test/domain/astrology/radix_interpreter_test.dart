@@ -57,6 +57,25 @@ void main() {
     expect(dignities.body, contains('Mars (Waage): im Exil'));
   });
 
+  test('Mercury can be both in domicile and exaltation in Virgo', () {
+    final mercuryChart = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'mercury', longitudeDegrees: 165),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+    );
+    final result = interpreter.interpret(mercuryChart);
+    final dignities = result.sections.firstWhere(
+      (section) => section.title == 'Wesentliche Würden und Schwächen',
+    );
+    expect(
+      dignities.body,
+      contains('Merkur (Jungfrau): im Domizil und in Erhöhung nahe dem exakten Erhöhungsgrad'),
+    );
+  });
+
   test('detailed interpretation summarizes elements and modalities', () {
     final result = interpreter.interpret(chart);
     final balance = result.sections.firstWhere(
