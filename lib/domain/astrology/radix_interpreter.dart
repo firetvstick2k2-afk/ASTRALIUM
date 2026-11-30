@@ -464,7 +464,7 @@ class RadixInterpreter {
     }
     final houseText = houseNotes.isEmpty
         ? ''
-        : '\\n\\nAuch die Häuser geben dieser Grundsignatur einen konkreten '
+        : '\n\nAuch die Häuser geben dieser Grundsignatur einen konkreten '
             'Lebensbezug: ' + houseNotes.join(' ');
 
     final reflection = depth == InterpretationDepth.professional
@@ -479,8 +479,8 @@ class RadixInterpreter {
             'im Alltag erkennst, was dich stärkt und was du bewusster '
             'ausbalancieren möchtest.';
 
-    return opening + '\\n\\n' + relationship + ' ' + ascendantText +
-        houseText + '\\n\\n' + reflection;
+    return opening + '\n\n' + relationship + ' ' + ascendantText +
+        houseText + '\n\n' + reflection;
   }
 
   String _aspectText(CalculatedAspect a) {
