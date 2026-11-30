@@ -8,7 +8,8 @@ void main() {
     positions: const [
       CelestialPosition(bodyId: 'sun', longitudeDegrees: 15),
       CelestialPosition(bodyId: 'moon', longitudeDegrees: 48),
-      CelestialPosition(bodyId: 'mercury', longitudeDegrees: 17, isRetrograde: true),\n      CelestialPosition(bodyId: 'mars', longitudeDegrees: 200),
+      CelestialPosition(bodyId: 'mercury', longitudeDegrees: 17, isRetrograde: true),
+      CelestialPosition(bodyId: 'mars', longitudeDegrees: 200),
     ],
     engineId: 'test-engine',
     engineVersion: '1.0',
