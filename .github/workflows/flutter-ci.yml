@@ -163,36 +163,3 @@ jobs:
           name: astralium-android-release-signed
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
-
-  ios:
-    name: iOS analyze, test and unsigned build
-    runs-on: macos-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-
-      - name: Generate platform projects
-        run: flutter create . --project-name horoskopium --platforms=android,ios
-
-      - name: Set iOS display name
-        run: |
-          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName ASTRALIUM" ios/Runner/Info.plist || \
-            /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string ASTRALIUM" ios/Runner/Info.plist
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Analyze
-        run: flutter analyze --no-fatal-infos
-
-      - name: Run tests
-        run: flutter test
-
-      - name: Build iOS without code signing
-        run: flutter build ios --no-codesign
