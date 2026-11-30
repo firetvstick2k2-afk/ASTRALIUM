@@ -261,10 +261,9 @@ class RadixInterpreter {
     if (signIndex == domicile) parts.add('im Domizil');
     if (signIndex == detriment) parts.add('im Exil (Gegenzeichen des Domizils)');
     if (signIndex == exaltation) {
+      final nearExactDegree = (localDegree - data[2]).abs() < 0.5;
       parts.add('in Erhöhung' +
-          (localDegree - data[2]).abs() < 0.5
-              ? ' nahe dem exakten Erhöhungsgrad'
-              : '');
+          (nearExactDegree ? ' nahe dem exakten Erhöhungsgrad' : ''));
     }
     if (signIndex == fall) parts.add('im Fall (Gegenzeichen der Erhöhung)');
     return parts.isEmpty ? null : parts.join(' und ');
