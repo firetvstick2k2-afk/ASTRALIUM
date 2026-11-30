@@ -74,3 +74,9 @@
 - CI/Flutter-Analyse, vollständige Tests und Android-/iOS-Builds sind für diesen neuen Stand noch offen. Vor APK-Bau erst CI prüfen.
 - Nächster Schritt: CI ausführen/prüfen, Compiler- und Testfehler beheben; danach Deutung fachlich ausbauen (Herrscher, Würden, Element-/Modalitätsbilanz, Aspektmuster) und Geräteansicht prüfen.
 
+## Neuer Nutzerwunsch – Astrokartografie / persönliche Planetenlinien
+- Nutzer möchte eine interaktive Weltkarte mit persönlichen Astro*Carto*Graphy-Linien aus dem Geburtshoroskop.
+- Ziel: Städte/Regionen nach astrologischen Themen wie Liebe/Partnerschaft, Beruf/Karriere, Zuhause/Familie und persönlicher Entwicklung vergleichen.
+- Fachliche Umsetzungsidee: Planetenlinien getrennt nach ASC, DSC, MC und IC, Filter nach Planet/Achse, Ortssuche, Zoom und Deutung der nahegelegenen Linien.
+- Relokationshoroskop für gewählte Orte ergänzend; Local Space als eigenständige Methode getrennt halten.
+- In docs/FUNKTIONEN.md ergänzt (Abschnitt 6 und 16.10). Nur vorgemerkt, noch nicht implementiert. Deutung symbolisch und nicht als wissenschaftliche Wohnortempfehlung/Erfolgsgarantie formulieren.
