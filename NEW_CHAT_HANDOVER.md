@@ -146,3 +146,12 @@
 - Nutzerwunsch aufgenommen: **Mundanastrologie** soll in ASTRALIUM eine eigene Kategorie/einen eigenen Bereich erhalten, nicht nur als einzelner Horoskoptyp in einer allgemeinen Liste stehen.
 - Inhaltliche Richtung: Horoskope für Länder und Städte sowie kollektive Ereignisse und gesellschaftliche Entwicklungen. Referenzdaten und astrologische Methode müssen später transparent festgelegt werden.
 - Als geplante Funktion dokumentiert; aktuell keine Umsetzung und keine Änderung an Berechnung oder Radix-Priorität. Zuerst bleibt die professionelle, zusammenhängende Radix-Textdeutung vorrangig.
+
+
+## Radix-Deutung – Herrscher des Aszendenten (30.11.2026)
+- Die ausführliche und professionelle Deutung enthält jetzt einen eigenen Abschnitt zum traditionellen Herrscher des Aszendenten.
+- Grundlage ist das tatsächliche Aszendentenzeichen und dessen klassischer Herrscher. Wenn dessen Position vorhanden ist, werden Zeichen, Haus (nur bei vollständigen Hausspitzen), vorhandene Hauptaspekte und Rückläufigkeitsmarkierung einbezogen.
+- Fehlt die Herrscherposition, wird dies ausdrücklich benannt; Zeichen-, Haus- und Aspektdeutung werden nicht erfunden.
+- Tests prüfen eine vorhandene Mars-Position im Zeichen Waage/Haus 7 sowie den fehlenden Venus-Datensatz.
+- Änderungen bleiben auf `development`; Ephemeriden-Engine, Lizenzsystem, TSL1, Licence Studio, Topf Secret und `main` bleiben unangetastet.
+- CI für diesen Schritt: nachfolgender Workflow-Lauf ist maßgeblich.
