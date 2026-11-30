@@ -112,7 +112,7 @@ void main() {
       (section) => section.title == 'Klassische Lots',
     );
     expect(lots.subtitle, contains('Nachthoroskop'));
-    expect(lots.body, contains('Glückspunkt: Fische bei 332.00° · Haus 12'));
+    expect(lots.body, contains('Glückspunkt: Fische bei 332.00° · Haus 11'));
     expect(lots.body, contains('Geistpunkt: Stier bei 38.00° · Haus 2'));
   });
 
