@@ -464,7 +464,7 @@ class RadixInterpreter {
     }
     final houseText = houseNotes.isEmpty
         ? ''
-        : '\n\nAuch die Häuser geben dieser Grundsignatur einen konkreten '
+        : '\\n\\nAuch die Häuser geben dieser Grundsignatur einen konkreten '
             'Lebensbezug: ' + houseNotes.join(' ');
 
     final reflection = depth == InterpretationDepth.professional
@@ -479,8 +479,81 @@ class RadixInterpreter {
             'im Alltag erkennst, was dich stärkt und was du bewusster '
             'ausbalancieren möchtest.';
 
-    return opening + '\n\n' + relationship + ' ' + ascendantText +
-        houseText + '\n\n' + reflection;
+    return opening + '\\n\\n' + relationship + ' ' + ascendantText +
+        houseText + '\\n\\n' + reflection;
+  }
+
+  String _luminary(String name, CelestialPosition p, String theme) {
+    final i = _signIndex(p.longitudeDegrees);
+    final element = _elements[i];
+    final personalNote = name == 'Sonne'
+        ? switch (element) {
+            'Feuer' => 'Du schöpfst häufig Kraft daraus, selbst Initiative zu ergreifen und deinem Leben eine eigene Richtung zu geben.',
+            'Erde' => 'Du kannst besonders dann Vertrauen in deinen Weg entwickeln, wenn aus deinen Vorhaben etwas Verlässliches und Greifbares entsteht.',
+            'Luft' => 'Austausch, neue Gedanken und die Möglichkeit, Zusammenhänge zu verstehen, können wesentlich dazu beitragen, dass du dich lebendig und wirksam fühlst.',
+            _ => 'Du orientierst dich stark daran, ob dein Weg innerlich stimmig ist und ob das, was du tust, eine persönliche Bedeutung für dich hat.',
+          }
+        : switch (element) {
+            'Feuer' => 'Emotional kann es dir guttun, Bedürfnisse unmittelbar auszudrücken und nicht zu lange zurückzuhalten, was dich bewegt.',
+            'Erde' => 'Sicherheit entsteht für dich möglicherweise besonders durch Verlässlichkeit, vertraute Abläufe und Menschen, auf deren Wort du bauen kannst.',
+            'Luft' => 'Du verarbeitest Gefühle womöglich leichter, wenn du sie in Worte fassen, einordnen und mit jemandem offen besprechen kannst.',
+            _ => 'Du nimmst Stimmungen und Zwischentöne möglicherweise sehr fein wahr; deshalb sind emotionale Klarheit und geschützte Rückzugsräume wichtig.',
+          };
+    return name + ' im Zeichen ' + _signs[i] +
+        ': Diese Stellung verbindet ' + theme + ' mit einer Ausdrucksweise, die als ' +
+        _qualities[i] + ' beschrieben wird. ' + personalNote +
+        ' Das ist eine mögliche Lesart deiner Anlage, keine Festlegung darauf, wie du sein musst.';
+  }
+
+  String? _essentialDignity(CelestialPosition position) {
+    final domiciles = _domicileSigns[position.bodyId];
+    final exaltation = _exaltations[position.bodyId];
+    if (domiciles == null || exaltation == null) return null;
+    final signIndex = _signIndex(position.longitudeDegrees);
+    final exaltationSign = exaltation[0];
+    final fall = (exaltationSign + 6) % 12;
+    final localDegree = position.longitudeDegrees % 30;
+    final parts = <String>[];
+    if (domiciles.contains(signIndex)) parts.add('im Domizil');
+    if (domiciles.any((domicile) => signIndex == (domicile + 6) % 12)) {
+      parts.add('im Exil (Gegenzeichen des Domizils)');
+    }
+    if (signIndex == exaltationSign) {
+      final nearExactDegree = (localDegree - exaltation[1]).abs() < 0.5;
+      parts.add('in Erhöhung' +
+          (nearExactDegree ? ' nahe dem exakten Erhöhungsgrad' : ''));
+    }
+    if (signIndex == fall) parts.add('im Fall (Gegenzeichen der Erhöhung)');
+    return parts.isEmpty ? null : parts.join(' und ');
+  }
+
+  String _dispositorChain(
+    CelestialPosition start,
+    List<CelestialPosition> positions,
+  ) {
+    final byId = <String, CelestialPosition>{
+      for (final position in positions) position.bodyId: position,
+    };
+    final visited = <String>{start.bodyId};
+    final parts = <String>[];
+    var current = start;
+    for (var depth = 0; depth < 6; depth++) {
+      final rulerId = _traditionalRulers[_signIndex(current.longitudeDegrees)];
+      final rulerPosition = byId[rulerId];
+      if (rulerPosition == null) {
+        parts.add('Herrscher ' + _bodyName(rulerId) +
+            ' (Position nicht im Ergebnis vorhanden)');
+        break;
+      }
+      parts.add('Herrscher ' + _bodyName(rulerId) +
+          ' im Zeichen ' + _sign(rulerPosition.longitudeDegrees));
+      if (!visited.add(rulerId)) {
+        parts.add('(Kreislauf schließt sich)');
+        break;
+      }
+      current = rulerPosition;
+    }
+    return parts.join(' → ');
   }
 
   String _aspectText(CalculatedAspect a) {
