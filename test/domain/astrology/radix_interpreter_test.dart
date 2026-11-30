@@ -53,7 +53,7 @@ void main() {
     );
     expect(dignities.body, contains('Sonne im Widder: in Erhöhung'));
     expect(dignities.body, contains('Mond im Stier: in Erhöhung'));
-    expect(dignities.body, contains('Mars im Waage: im Exil'));
+    expect(dignities.body, contains('Mars (Waage): im Exil'));
   });
 
   test('detailed interpretation summarizes elements and modalities', () {
