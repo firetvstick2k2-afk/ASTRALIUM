@@ -116,6 +116,43 @@ void main() {
     expect(lots.body, contains('Geistpunkt: Stier bei 38.00° · Haus 2'));
   });
 
+  test('detailed interpretation presents the lunar nodes as one axis', () {
+    final nodeChart = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'north_node_mean', longitudeDegrees: 45),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+      houseCuspsDegrees: const [5, 32, 61, 95, 126, 154, 185, 212, 241, 275, 306, 334],
+      requestedHouseSystem: 'Placidus',
+      effectiveHouseSystem: 'Placidus',
+    );
+    final result = interpreter.interpret(nodeChart);
+    final axis = result.sections.firstWhere((section) => section.title == 'Mondknotenachse');
+    expect(axis.body, contains('Mittlerer nördlicher Mondknoten: Stier'));
+    expect(axis.body, contains('Südlicher Mondknoten: Skorpion'));
+    expect(result.sections.where((section) => section.title.startsWith('Mondknoten im')).isEmpty, isTrue);
+  });
+
+  test('Lilith interpretation distinguishes mean and osculating definitions', () {
+    final lilithChart = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'lilith_mean', longitudeDegrees: 45),
+        CelestialPosition(bodyId: 'lilith_osculating', longitudeDegrees: 75),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+    );
+    final result = interpreter.interpret(lilithChart);
+    final mean = result.sections.firstWhere((section) => section.title.startsWith('Schwarze Mond-Lilith (mittlere)'));
+    final trueLilith = result.sections.firstWhere((section) => section.title.startsWith('Schwarze Mond-Lilith (wahre/osculierende)'));
+    expect(mean.body, contains('glättet die Bewegung'));
+    expect(trueLilith.body, contains('momentanen oskulierenden Mondapogäum'));
+    expect(mean.body, contains('Asteroiden 1181 Lilith'));
+  });
+
   test('missing house data is not invented', () {
     final withoutHouses = ChartCalculationResult(
       positions: const [CelestialPosition(bodyId: 'sun', longitudeDegrees: 15)],
