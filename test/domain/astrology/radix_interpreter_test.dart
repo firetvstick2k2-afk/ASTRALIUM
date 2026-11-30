@@ -87,6 +87,25 @@ void main() {
     expect(balance.body, contains('Erde: 1'));
   });
 
+  test('detailed interpretation includes detected aspect figures', () {
+    final figureChart = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'sun', longitudeDegrees: 0),
+        CelestialPosition(bodyId: 'moon', longitudeDegrees: 120),
+        CelestialPosition(bodyId: 'mars', longitudeDegrees: 240),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+    );
+    final result = interpreter.interpret(figureChart);
+    final figures = result.sections.firstWhere(
+      (section) => section.title == 'Aspektfiguren',
+    );
+    expect(figures.body, contains('Großes Trigon'));
+    expect(figures.body, contains('Sonne, Mond, Mars'));
+  });
+
   test('missing house data is not invented', () {
     final withoutHouses = ChartCalculationResult(
       positions: const [CelestialPosition(bodyId: 'sun', longitudeDegrees: 15)],
