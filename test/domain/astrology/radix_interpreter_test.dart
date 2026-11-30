@@ -26,7 +26,7 @@ void main() {
     expect(result.sections.any((s) => s.title == 'Persönliche Grundsignatur'), isTrue);
     expect(result.sections.any((s) => s.title.contains('Sonne im Widder · Haus 1')), isTrue);
     expect(result.sections.any((s) => s.title.contains('Merkur im Widder')), isTrue);
-    expect(result.sections.join('\n'), contains('rückläufig'));
+    expect(result.sections.map((s) => s.body).join('\n'), contains('rückläufig'));
   });
 
   test('compact interpretation is shorter and focuses on chart highlights', () {
