@@ -80,3 +80,14 @@
 4. Native sichere Speicherung auf echten Android-/iOS-Geräten prüfen.
 5. Open-Meteo-Nutzungsbedingungen/Attribution für kommerzielle Nutzung klären; ebenso Rechte an Fixstern-Daten vor kommerziellem Einsatz.
 6. Funktionskatalog gemeinsam priorisieren.
+
+## Neuester Entwicklungsstand – Radix-Interpretation begonnen
+- Neue Domain-Datei `lib/domain/astrology/radix_interpreter.dart`: reine Interpretationsschicht, getrennt von Ephemeriden- und Aspektberechnung.
+- Drei auswählbare Tiefen: Kompakt, Ausführlich und Professionell. Die Auswahl sitzt in einer eigenen Deutungskarte in `RadixScreen`.
+- Erste Inhalte: Sonne, Mond, Aszendent, bekannte Planetenfaktoren, Zeichenqualitäten, Hauszuordnung nur bei zwölf gelieferten Hausspitzen sowie die bereits berechneten Hauptaspekte.
+- Nicht vorhandene Daten werden nicht ergänzt. Rückläufigkeit wird nur erwähnt, wenn sie im Positionsdatensatz markiert ist. Es werden keine Aussagen zu applying/separating erzeugt.
+- Symbolische, nicht-deterministische Einordnung ist Teil der Texte.
+- Regressionstests neu: `test/domain/astrology/radix_interpreter_test.dart` (Zeichen/Hauszuordnung, Deutungstiefen, fehlende Häuser, ungültiges Ergebnis).
+- **Noch nicht verifiziert:** Flutter Analyze, vollständige Test-Suite, Android-/iOS-Build und Geräteansicht. Erst nach CI-Erfolg als abgeschlossen markieren.
+- Bewusste Begrenzung des ersten Ausbaus: noch keine Herrscher-/Dispositorenketten, Würden, Element-/Modalitätsbilanz oder komplexen Aspektfiguren.
+
