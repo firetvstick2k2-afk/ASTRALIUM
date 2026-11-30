@@ -1,11 +1,22 @@
 # ASTRALIUM – Chat-Handover
 
-**Stand:** 29.11.2026  
+**Stand:** 30.11.2026  
 **Repository:** https://github.com/firetvstick2k2-afk/ASTRALIUM  
 **Branch:** `development`  
-**Letzter Funktionscommit:** `c63a594c5b4f8dfc25918036a0fe89f6c9dcea16`  
-**Letzter bestätigter CI-Lauf:** #169 (Run `46306718429`) – vollständig erfolgreich auf Branch `development`. Neuere Änderungen sind in CI #184 (Run `46312441095`) auf dem aktuellen Branch-HEAD `c63a594c5b4f8dfc25918036a0fe89f6c9dcea16` eingereiht; Ergebnis steht noch aus.  
+**Letzter dokumentierter Code-Commit:** `7378d69165299c4ff048f4b57b7eee93a598763b`  
+**Dokumentationscommit:** wird durch diese Aktualisierung erzeugt.  
+**Geräteprüfung:** Nutzer bestätigt, dass der Release-Download nach dem Manifest-Fix funktioniert. DE442 wurde über „Datei speichern unter …“ erfolgreich exportiert. Aktueller grüner CI-Lauf für den letzten Code-Commit ist noch nicht verifiziert.  
 **Main:** unverändert lassen.
+
+## Neuester Stand – 30.11.2026: Release-Download und Offline-Export
+- Debug lud die JPL-Dateien, Release zuvor nicht. Im CI-Workflow wird nach `flutter create .` jetzt ausdrücklich `android.permission.INTERNET` in `android/app/src/main/AndroidManifest.xml` ergänzt und geprüft.
+- Nutzer bestätigt: Der Fix hat geholfen; Release-Download funktioniert wieder.
+- Exportknopf **„Datei speichern unter …“** wurde in den Ephemeriden-Karten ergänzt.
+- Export über Android-Ordnerauswahl / SAF, blockweises Kopieren (kein vollständiges Einlesen der ca. 115 MB in RAM), SHA-256-Prüfung der lokalen Quelldatei vor Export.
+- Nutzer bestätigt erfolgreichen vollständigen Export von `de442.bsp`; Erfolgsmeldung in ASTRALIUM sichtbar.
+- DE440s-Export separat noch nicht getestet. Aktueller CI-Lauf zum letzten Commit ebenfalls noch nicht verifiziert.
+- Geänderte Dateien: `.github/workflows/flutter-ci.yml`, `pubspec.yaml`, `lib/screens/settings_screen.dart`, `lib/infrastructure/ephemeris/ephemeris_runtime.dart`, `lib/services/ephemeris_download_service.dart`.
+- Lizenzsystem, TSL1-Schlüssel, Licence Studio und Topf Secret Admin-Aktivierung nicht verändert. `main` bleibt unangetastet.
 
 ## Aktueller Stand
 - Globale Lizenzsperre in `MaterialApp.builder`: Ohne wiederhergestellte und aktive TSL1-Lizenz wird die Lizenzseite über sämtliche App-Routen gelegt. Ungültige Lizenz, fehlende Lizenz und Speicherfehler sperren den Zugang (fail closed). Bei Deaktivierung wird der App-Inhalt ebenfalls sofort verdeckt. Verifier, privater Schlüssel, Licence Studio und Produkt-Claim blieben unverändert.
@@ -30,7 +41,8 @@
 - `docs/HANDOFF.md` ist die ausführlichere technische Übergabe.
 
 ## Nächste Schritte
-1. Radix-Kreis fachlich/visuell prüfen: Orientierung, Häuser, Glyphen-Kollisionen und Aspektlinien. Die Quellcode-Prüfung bestätigt aktuell ASC links und die Zuordnung der Längengrade relativ zum ASC; die tatsächliche optische Wirkung und Kollisionen müssen noch anhand einer Geräteansicht geprüft werden.
+1. **Als nächstes gemeinsam priorisieren, welches App-Modul umgesetzt wird.** Den Funktionskatalog `docs/FUNKTIONEN.md` als Grundlage verwenden und einen klar abgegrenzten nächsten Arbeitsschritt festlegen.
+2. Radix-Kreis fachlich/visuell prüfen: Orientierung, Häuser, Glyphen-Kollisionen und Aspektlinien. Die Quellcode-Prüfung bestätigt aktuell ASC links und die Zuordnung der Längengrade relativ zum ASC; die tatsächliche optische Wirkung und Kollisionen müssen noch anhand einer Geräteansicht geprüft werden.
 2. Gezielte Tests für Aspektdarstellung und Geometrie ergänzen.
 3. Ephemeriden- und Häusersystem-Referenztests vervollständigen.
 4. Native `flutter_secure_storage`-Funktion auf echten Android-/iOS-Geräten prüfen.
