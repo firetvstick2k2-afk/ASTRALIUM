@@ -39,7 +39,7 @@ void main() {
     expect(synthesis.body, contains('Mond im Stier'));
     expect(synthesis.body, contains('Aszendent im Widder'));
     expect(synthesis.body, contains('unterschiedlichen Elementen'));
-    expect(synthesis.body, contains('Der Aszendent bringt'));
+    expect(synthesis.body, contains('Der Aszendent im Widder ergänzt'));
   });
 
   test('compact interpretation is shorter and focuses on chart highlights', () {
