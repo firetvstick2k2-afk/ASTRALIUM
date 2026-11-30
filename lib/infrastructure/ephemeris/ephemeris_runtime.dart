@@ -140,6 +140,30 @@ class EphemerisRuntime {
     }
   }
 
+  /// Exports an installed kernel without changing or replacing its source.
+  Future<void> exportKernel(
+    EphemerisKernel kernel,
+    String directoryUri, {
+    required void Function(int copied, int total) onProgress,
+  }) async {
+    final catalogKernel = _catalogKernel(kernel);
+    if (_activationKernelId == kernel.id) {
+      throw StateError('Diese Ephemeride wird gerade aktiviert.');
+    }
+    if (!_mutatingKernelIds.add(kernel.id)) {
+      throw StateError('Für diese Ephemeride läuft bereits eine Dateiaktion.');
+    }
+    try {
+      await _downloads.exportToSafDirectory(
+        catalogKernel,
+        directoryUri,
+        onProgress: onProgress,
+      );
+    } finally {
+      _mutatingKernelIds.remove(kernel.id);
+    }
+  }
+
   EphemerisKernel _catalogKernel(EphemerisKernel kernel) {
     final matches = _kernels.where((item) =>
         item.id == kernel.id && item.fileName == kernel.fileName);
