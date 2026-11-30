@@ -48,7 +48,7 @@ jobs:
           if "android.permission.INTERNET" not in content:
               if "<application" not in content:
                   raise SystemExit("AndroidManifest.xml enthält kein application-Element.")
-              content = content.replace("<application", permission + "\\n\\n    <application", 1)
+              content = content.replace("<application", permission + "\n\n    <application", 1)
               manifest.write_text(content)
           print("INTERNET-Berechtigung ist im Haupt-Manifest vorhanden.")
           PY
