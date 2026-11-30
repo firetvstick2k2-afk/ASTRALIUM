@@ -97,3 +97,11 @@
 - Relokationshoroskop für ausgewählte Zielorte als ergänzende Methode; Local Space bleibt davon und von Astro*Carto*Graphy methodisch getrennt.
 - Fachliche Einordnung: z. B. Venus-/DSC-Linien für Beziehungsthemen, Sonne-/Jupiter-/MC-Linien für Sichtbarkeit bzw. Wachstum, Mond-/IC-Linien für Zuhause/Familie. Das sind astrologische Deutungstraditionen, keine wissenschaftlichen Orts-Empfehlungen oder Erfolgsgarantien.
 - In docs/FUNKTIONEN.md unter Abschnitt 6 sowie als eigener Nutzerwunsch 16.10 ergänzt. Noch reine Planung, keine Implementierung.
+
+
+## Radix-Textdeutung – nächster Ausbau
+- Element- und Modalitätsbilanz ergänzt: gezählt werden ausschließlich vorhandene Positionen der zehn klassischen Planeten; Mondknoten und Lilith bleiben außen vor.
+- Traditionelle Zeichenherrscher und Dispositorenketten ergänzt. Die Zuordnung nutzt die klassischen Herrscher der zwölf Zeichen; moderne Mitherrscher werden bewusst nicht vermischt.
+- Dispositorenketten werden nur aus tatsächlich vorhandenen Planetenpositionen gebildet, bei fehlenden Herrscherpositionen transparent beendet und bei Zirkelschluss gekennzeichnet.
+- Neue Regressionstests prüfen Element-/Modalitätsbilanz und eine konkrete Herrscherkette.
+- Weiterhin offen: CI/Flutter Analyze und vollständige Tests für den aktuellen Stand; noch nicht als erfolgreich verifiziert.
