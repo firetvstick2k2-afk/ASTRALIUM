@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:saf_stream/saf_stream.dart';
 
 /// JPL planetary kernels available for local, offline use.
 class EphemerisKernel {
@@ -208,6 +209,48 @@ class EphemerisDownloadService {
     } catch (_) {
       if (await temporary.exists()) await temporary.delete();
       rethrow;
+    }
+  }
+
+  /// Exports a verified installed kernel to an Android SAF directory.
+  /// The file is copied in chunks so large kernels never need to fit in RAM.
+  Future<void> exportToSafDirectory(
+    EphemerisKernel kernel,
+    String directoryUri, {
+    required void Function(int copied, int total) onProgress,
+  }) async {
+    final installed = await installedPath(kernel);
+    if (installed == null) {
+      throw StateError('${kernel.title} ist nicht lokal vorhanden oder die Prüfsumme ist ungültig.');
+    }
+
+    final source = File(installed);
+    final total = await source.length();
+    final saf = SafStream();
+    final output = await saf.startWriteStream(
+      directoryUri,
+      kernel.fileName,
+      'application/octet-stream',
+      overwrite: true,
+    );
+
+    var copied = 0;
+    var closed = false;
+    try {
+      await for (final chunk in source.openRead()) {
+        await saf.writeChunk(output.session, chunk);
+        copied += chunk.length;
+        onProgress(copied, total);
+      }
+      await saf.endWriteStream(output.session);
+      closed = true;
+      if (copied != total) {
+        throw const FormatException('Der Export ist unvollständig.');
+      }
+    } finally {
+      if (!closed) {
+        await saf.endWriteStream(output.session);
+      }
     }
   }
 
