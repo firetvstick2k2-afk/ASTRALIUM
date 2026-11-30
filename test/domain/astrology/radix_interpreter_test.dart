@@ -46,6 +46,16 @@ void main() {
     expect(rulers.body, contains('Herrscher Venus (Position nicht im Ergebnis vorhanden)'));
   });
 
+  test('detailed interpretation identifies traditional essential dignities', () {
+    final result = interpreter.interpret(chart);
+    final dignities = result.sections.firstWhere(
+      (section) => section.title == 'Wesentliche Würden und Schwächen',
+    );
+    expect(dignities.body, contains('Sonne im Widder: in Erhöhung'));
+    expect(dignities.body, contains('Mond im Stier: in Erhöhung'));
+    expect(dignities.body, contains('Mars im Waage: im Exil'));
+  });
+
   test('detailed interpretation summarizes elements and modalities', () {
     final result = interpreter.interpret(chart);
     final balance = result.sections.firstWhere(
