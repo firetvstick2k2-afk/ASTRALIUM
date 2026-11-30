@@ -122,6 +122,10 @@ class RadixInterpreter {
           parts.add(text);
         }
         sections.add(InterpretationSection(title: 'Persönliche Grundsignatur', subtitle: 'Sonne, Mond und Aszendent', body: parts.join('\n\n')));
+        if (asc != null) {
+          final rulerSection = _ascendantRulerInterpretation(chart, asc);
+          if (rulerSection != null) sections.add(rulerSection);
+        }
         final synthesis = _coreSynthesis(sun, moon, asc, depth);
         if (synthesis != null) {
           sections.add(InterpretationSection(
@@ -343,6 +347,55 @@ class RadixInterpreter {
         quality + ' Weise ausdrücken.';
   }
 
+
+  InterpretationSection? _ascendantRulerInterpretation(
+    ChartCalculationResult chart,
+    double ascendant,
+  ) {
+    final ascSignIndex = _signIndex(ascendant);
+    final rulerId = _traditionalRulers[ascSignIndex];
+    final ruler = _find(chart, rulerId);
+    final rulerName = _bodyName(rulerId);
+    final ascSign = _signs[ascSignIndex];
+    if (ruler == null) {
+      return InterpretationSection(
+        title: 'Herrscher des Aszendenten',
+        subtitle: 'Traditioneller Herrscher von ' + ascSign,
+        body: 'Der Aszendent steht im Zeichen ' + ascSign +
+            '. Sein traditioneller Herrscher ist ' + rulerName +
+            '. Dessen Position ist im vorliegenden Berechnungsergebnis nicht enthalten; '
+            'deshalb werden Zeichen, Hausstellung und Aspekte des Herrschers '
+            'hier nicht ergänzt oder vermutet.',
+      );
+    }
+    final rulerSign = _sign(ruler.longitudeDegrees);
+    final house = _houseOf(ruler.longitudeDegrees, chart.houseCuspsDegrees);
+    final rulerAspects = chart.aspects.where((aspect) =>
+        aspect.firstBodyId == rulerId || aspect.secondBodyId == rulerId).toList();
+    final aspectText = rulerAspects.isEmpty
+        ? 'Im gelieferten Aspektbestand ist kein Hauptaspekt dieses Herrschers ausgewiesen.'
+        : 'Zu den berechneten Hauptaspekten gehören: ' +
+            rulerAspects.map(_aspectText).join(' ');
+    var body = 'Der Aszendent steht im Zeichen ' + ascSign +
+        '. Sein traditioneller Herrscher ist ' + rulerName +
+        ', der im Zeichen ' + rulerSign +
+        (house == null ? '' : ' und im ' + house.toString() + '. Haus') +
+        ' steht. In der astrologischen Deutung wird dieser Planet als wichtiger '
+        'Schlüssel dafür betrachtet, wie sich die Themen des Aszendenten entfalten. ' +
+        'Sein Zeichen beschreibt die symbolische Ausdrucksweise';
+    if (house != null) body += ', sein Haus den Lebensbereich, in dem diese Themen besonders sichtbar werden können';
+    body += '. ' + aspectText;
+    if (ruler.isRetrograde) {
+      body += ' Der Herrscher ist rückläufig markiert; traditionell-symbolisch '
+          'kann dies als stärker prüfende oder nach innen gerichtete Verarbeitung gelesen werden.';
+    }
+    body += ' Diese Zuordnung ist ein Deutungsansatz und keine feste Aussage über Persönlichkeit oder Lebensweg.';
+    return InterpretationSection(
+      title: 'Herrscher des Aszendenten',
+      subtitle: rulerName + ' · ' + ascSign,
+      body: body,
+    );
+  }
 
   String? _coreSynthesis(
     CelestialPosition? sun,
