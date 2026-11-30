@@ -176,14 +176,14 @@ class RadixInterpreter {
         }
       }
       if (rulershipLines.isNotEmpty) {
-        final body = rulershipLines.join('\\n\\n') +
+        final body = rulershipLines.join('\n\n') +
             (depth == InterpretationDepth.professional
-                ? '\\n\\nDie Zuordnung folgt den traditionellen Zeichenherrschern. '
+                ? '\n\nDie Zuordnung folgt den traditionellen Zeichenherrschern. '
                     'Moderne Mitherrscher der äußeren Planeten werden hier bewusst '
                     'nicht mit den klassischen Herrschern vermischt. Eine '
                     'Dispositorenkette ist eine symbolische Verknüpfung, '
                     'keine objektive Kausalität oder Rangordnung.'
-                : '\\n\\nDie Zeichenherrscher sind nach traditioneller Zuordnung '
+                : '\n\nDie Zeichenherrscher sind nach traditioneller Zuordnung '
                     'angegeben. Die Ketten sind symbolische Verknüpfungen.');
         sections.add(InterpretationSection(
           title: 'Zeichenherrscher und Dispositoren',
