@@ -105,3 +105,14 @@
 - Dispositorenketten werden nur aus tatsächlich vorhandenen Planetenpositionen gebildet, bei fehlenden Herrscherpositionen transparent beendet und bei Zirkelschluss gekennzeichnet.
 - Neue Regressionstests prüfen Element-/Modalitätsbilanz und eine konkrete Herrscherkette.
 - Weiterhin offen: CI/Flutter Analyze und vollständige Tests für den aktuellen Stand; noch nicht als erfolgreich verifiziert.
+
+
+## Radix-Deutung – traditionelle wesentliche Würden (30.11.2026)
+- Erste Zeichenwürden für Sonne, Mond, Merkur, Venus, Mars, Jupiter und Saturn in `lib/domain/astrology/radix_interpreter.dart`: Domizil, Exil, Erhöhung und Fall.
+- Exakte traditionelle Erhöhungsgrade sind hinterlegt; Positionen nahe dem jeweiligen Grad werden gesondert benannt.
+- Die Zuordnung wird ausschließlich für vorhandene Positionen der sieben klassischen Planeten ausgegeben. Es werden keine fehlenden Faktoren ergänzt.
+- Triplizitäts-, Term- und Dekanwürden sowie ein numerisches Würden-Punktesystem sind noch nicht umgesetzt.
+- Regressionstest für Sonne in Erhöhung, Mond in Erhöhung und Mars im Exil ergänzt.
+- Zusätzlich wurde ein fehlerhaft escapeter Zeilenumbruch im bestehenden Radix-Regressionstest korrigiert.
+- Änderungen ausschließlich auf `development`; Berechnungs-Engine, Ephemeriden, Lizenzsystem, TSL1, Licence Studio, Topf Secret und `main` blieben unangetastet.
+- **Noch offen:** Flutter Analyze, vollständige Tests, Android-/iOS-Build und Geräteansicht für diesen aktuellen Stand sind nicht verifiziert.
