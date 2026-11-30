@@ -139,6 +139,13 @@
 
 
 ## Radix-Deutung – klassische Lots (30.11.2026)
+
+## Radix-Deutung – Mondknotenachse und Lilith
+- `radix_interpreter.dart` gruppiert den tatsächlich vorhandenen nördlichen Mondknoten mit dem geometrisch gegenüberliegenden südlichen Knoten. Mean/True-Berechnungsvariante wird ausgewiesen.
+- Mean Lilith und True/Osculating Lilith werden getrennt benannt und inhaltlich unterschieden; Asteroid 1181 wird ausdrücklich abgegrenzt.
+- Tests decken Achsendarstellung und Lilith-Definitionen ab.
+- Chiron ist weiterhin nicht implementiert, da er laut Architekturstand noch nicht aus der Ephemeriden-Engine geliefert wird. Ephemeridenkern unverändert.
+- CI für diesen Schritt: Run #275 wurde für den Interpreter-Commit gestartet; der Test-Commit folgte unmittelbar und benötigt einen eigenen vollständigen CI-Nachweis.
 - Neu: `lib/domain/astrology/classical_lot_calculator.dart` berechnet Glückspunkt und Geistpunkt aus ASC, Sonne und Mond.
 - Sect wird aus der tatsächlichen Sonnen-Hausposition abgeleitet: Häuser 7–12 = Tag, Häuser 1–6 = Nacht. Ohne zwölf gültige Hausspitzen oder ohne Sonne/Mond/ASC liefert der Rechner bewusst kein Ergebnis.
 - Tag: Glückspunkt ASC + Mond − Sonne; Geistpunkt ASC + Sonne − Mond. Nacht: Formeln umgekehrt. Längen werden normalisiert und die Punkte den vorhandenen Häusern zugeordnet.
