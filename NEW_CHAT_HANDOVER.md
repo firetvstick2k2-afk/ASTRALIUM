@@ -63,3 +63,14 @@
 - Keine privaten Signierschlüssel oder Kundendaten committen.
 - Licence Studio, TSL1-Generator, gemeinsamer Produkt-Claim `topf_secret` und Topf Secret Admin-Aktivierung unverändert lassen.
 - Keine CI-/Geräteerfolge behaupten, bevor sie verifiziert sind.
+
+## Neuester Schritt – Radix-Interpretation (30.11.2026)
+- Nutzer hat den Start der Radix-Textdeutung mit drei Stufen bestätigt.
+- Implementierungsbeginn auf `development`: `lib/domain/astrology/radix_interpreter.dart` als eigenständige, Flutter-freie Domain-Schicht.
+- `RadixScreen` zeigt bei gültigem Ergebnis eine Deutungskarte mit Auswahl **Kompakt / Ausführlich / Professionell**.
+- Erste Deutungsbausteine nutzen tatsächlich vorhandene Sonne, Mond, Aszendent, bekannte Planetenpositionen, berechnete Hauptaspekte und Hausspitzen (Hauszuordnung nur bei vollständigen zwölf Spitzen).
+- Tests hinzugefügt: `test/domain/astrology/radix_interpreter_test.dart`.
+- Keine Änderungen an Berechnungs-Engine, Ephemeriden, Lizenzsystem, TSL1, Licence Studio, Topf Secret oder `main`.
+- CI/Flutter-Analyse, vollständige Tests und Android-/iOS-Builds sind für diesen neuen Stand noch offen. Vor APK-Bau erst CI prüfen.
+- Nächster Schritt: CI ausführen/prüfen, Compiler- und Testfehler beheben; danach Deutung fachlich ausbauen (Herrscher, Würden, Element-/Modalitätsbilanz, Aspektmuster) und Geräteansicht prüfen.
+
