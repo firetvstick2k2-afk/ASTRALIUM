@@ -80,3 +80,11 @@
 - Fachliche Umsetzungsidee: Planetenlinien getrennt nach ASC, DSC, MC und IC, Filter nach Planet/Achse, Ortssuche, Zoom und Deutung der nahegelegenen Linien.
 - Relokationshoroskop für gewählte Orte ergänzend; Local Space als eigenständige Methode getrennt halten.
 - In docs/FUNKTIONEN.md ergänzt (Abschnitt 6 und 16.10). Nur vorgemerkt, noch nicht implementiert. Deutung symbolisch und nicht als wissenschaftliche Wohnortempfehlung/Erfolgsgarantie formulieren.
+
+
+## Radix-Textdeutung – Ausbau am 30.11.2026
+- Element- und Modalitätsbilanz aus vorhandenen Positionen der zehn klassischen Planeten ergänzt.
+- Traditionelle Zeichenherrscher und Dispositorenketten ergänzt. Moderne Mitherrscher werden methodisch nicht mit traditionellen Herrschern vermischt.
+- Fehlende Herrscherpositionen werden ausgewiesen; Zirkelschlüsse in Ketten werden erkannt.
+- Regressionstests für die Element-/Modalitätsbilanz und die Herrscherkette ergänzt.
+- CI und Flutter-Analyse für diesen Stand noch nicht bestätigt.
