@@ -1,6 +1,7 @@
 import 'aspect_calculator.dart';
 import 'chart_calculation_result.dart';
 import 'celestial_position.dart';
+import 'aspect_pattern_detector.dart';
 
 /// Deutungstiefe verändert nur Umfang und Sprache, niemals die Berechnung.
 enum InterpretationDepth { compact, detailed, professional }
@@ -242,6 +243,19 @@ class RadixInterpreter {
           title: 'Aspekte und innere Dynamik',
           subtitle: chart.aspects.length.toString() + ' berechnete Hauptaspekte',
           body: chart.aspects.map((a) => _aspectText(a) + (depth == InterpretationDepth.professional ? '\n\nDer Winkel beschreibt eine symbolische Beziehung zwischen den Themen beider Faktoren. Seine Bedeutung entsteht erst im Zusammenspiel mit dem gesamten Horoskop; aus einem Einzelaspekt folgt keine feste Aussage.' : '')).join('\n\n'),
+        ));
+      }
+      final patterns = const AspectPatternDetector().detect(chart.positions);
+      if (patterns.isNotEmpty) {
+        final patternLines = patterns.map((pattern) {
+          final names = pattern.bodyIds.map(_bodyName).join(', ');
+          return pattern.name + ' (' + names + '): ' + pattern.description;
+        }).join('\n\n');
+        sections.add(InterpretationSection(
+          title: 'Aspektfiguren',
+          subtitle: patterns.length.toString() + ' geometrisch erkannte Figuren',
+          body: patternLines +
+              '\n\nDie Erkennung verwendet enge Standardorbes und tatsächliche ekliptikale Positionen. Aspektfiguren sind symbolische Deutungsmuster; sie sind keine objektiven Aussagen oder Vorhersagen.',
         ));
       }
     }
