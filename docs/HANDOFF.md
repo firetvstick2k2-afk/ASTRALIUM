@@ -160,3 +160,9 @@
 - Die Synthese verbindet die drei tatsächlich vorhandenen Zeichenpositionen und vergleicht ihre Elemente. Sie formuliert Gemeinsamkeiten bzw. unterschiedliche Erfahrungsweisen vorsichtig und nicht-deterministisch.
 - Fehlt Sonne, Mond oder Aszendent, wird keine vollständige Dreier-Synthese erzeugt. Häuser, Herrscher und Aspekte werden nicht vorgetäuscht, sondern als notwendige nächste Vertiefung benannt.
 - Integrationstest prüft die konkrete Verbindung der drei Grundfaktoren. Ephemeridenkern und Berechnungslogik unverändert.
+
+
+## Neuer Wunsch – Mundanastrologie als eigene Kategorie
+- Nutzerwunsch aufgenommen: **Mundanastrologie** soll in ASTRALIUM eine eigene Kategorie/einen eigenen Bereich erhalten, nicht nur als einzelner Horoskoptyp in einer allgemeinen Liste stehen.
+- Inhaltliche Richtung: Horoskope für Länder und Städte sowie kollektive Ereignisse und gesellschaftliche Entwicklungen. Referenzdaten und astrologische Methode müssen später transparent festgelegt werden.
+- Als geplante Funktion dokumentiert; aktuell keine Umsetzung und keine Änderung an Berechnung oder Radix-Priorität. Zuerst bleibt die professionelle, zusammenhängende Radix-Textdeutung vorrangig.
