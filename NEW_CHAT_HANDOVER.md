@@ -97,3 +97,13 @@
 - Triplizität, Term, Dekanat und numerische Würden-Punktesysteme sind noch offen.
 - Regressionstest für Sonne/Mond in Erhöhung und Mars im Exil ergänzt. Fehlerhaft escapeter Zeilenumbruch in der bestehenden Testdatei ebenfalls korrigiert.
 - CI/Flutter Analyze, vollständige Tests und Android-/iOS-Builds für den aktuellen Stand noch nicht bestätigt.
+
+## Neuer Nutzerwunsch – zusätzliche Horoskopfaktoren (30.11.2026)
+- Nutzer und Ehefrau finden Lilith, nördlichen/südlichen Mondknoten und Chiron besonders interessant; die Aufnahme in den ASTRALIUM-Funktionsumfang wurde ausdrücklich bestätigt.
+- Geplant: eigener Bereich für zusätzliche Horoskopfaktoren mit Zeichen, Haus (nur bei vollständigen Hausdaten), real berechneter Position, vorhandener Rückläufigkeitsinformation, Aspekten und verständlicher Interpretation in Kompakt / Ausführlich / Professionell.
+- Schwarze Mond-Lilith: Mean und True/Osculating klar unterscheiden; Asteroid 1181 Lilith ist ein anderes Objekt. Vorhandene Modellfaktoren `lilith_mean` und `lilith_osculating` vor Implementierung prüfen.
+- Nördlichen und südlichen Mondknoten als zusammengehörige gegenüberliegende Achse deuten.
+- Chiron als eigenständigen astronomischen Körper (Zentaur/Kleinplanet) behandeln.
+- Gemeinsame Synthese der Faktoren und spätere Wiederverwendung der Interpretationsdaten im PDF vorsehen.
+- **Noch nicht implementiert:** zunächst Datenmodell und tatsächliche Ephemeriden-Verfügbarkeit prüfen. Keine erfundenen Positionen; Berechnung und Interpretation getrennt halten.
+- Symbolische astrologische Deutung, keine wissenschaftlich belegte Diagnose oder Vorhersage.
