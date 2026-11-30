@@ -122,6 +122,14 @@ class RadixInterpreter {
           parts.add(text);
         }
         sections.add(InterpretationSection(title: 'Persönliche Grundsignatur', subtitle: 'Sonne, Mond und Aszendent', body: parts.join('\n\n')));
+        final synthesis = _coreSynthesis(sun, moon, asc, depth);
+        if (synthesis != null) {
+          sections.add(InterpretationSection(
+            title: 'Das Zusammenspiel deiner Grundpfeiler',
+            subtitle: 'Eine zusammenhängende Deutung von Sonne, Mond und Aszendent',
+            body: synthesis,
+          ));
+        }
       }
 
       final positions = chart.positions.where((p) =>
@@ -333,6 +341,62 @@ class RadixInterpreter {
     return 'Der ' + _bodyName(id) + ' steht astrologisch für ' + _roles[id]! +
         '. Im Zeichen ' + sign + ' kann sich dieses Thema auf eine ' +
         quality + ' Weise ausdrücken.';
+  }
+
+
+  String? _coreSynthesis(
+    CelestialPosition? sun,
+    CelestialPosition? moon,
+    double? ascendant,
+    InterpretationDepth depth,
+  ) {
+    if (sun == null || moon == null || ascendant == null) return null;
+    final sunIndex = _signIndex(sun.longitudeDegrees);
+    final moonIndex = _signIndex(moon.longitudeDegrees);
+    final ascIndex = _signIndex(ascendant);
+    final sunElement = _elements[sunIndex];
+    final moonElement = _elements[moonIndex];
+    final ascElement = _elements[ascIndex];
+    final sameLuminaryElement = sunElement == moonElement;
+    final sameAscElement = ascElement == sunElement;
+    final opening = 'Im Zentrum dieses Radix stehen drei unterschiedliche, '
+        'aber miteinander verbundene Ebenen: Die Sonne im ${_signs[sunIndex]} '
+        'beschreibt die bewusste Ausrichtung und den Wunsch nach Selbstentfaltung. '
+        'Der Mond im ${_signs[moonIndex]} verweist auf emotionale Bedürfnisse '
+        'und darauf, was innerlich Sicherheit und Resonanz geben kann. '
+        'Der Aszendent im ${_signs[ascIndex]} ergänzt, wie ein Mensch '
+        'auf Neues zugeht und sich zunächst in seiner Umwelt orientiert.';
+    final relationship = sameLuminaryElement
+        ? 'Sonne und Mond stehen im selben Element ${sunElement.toLowerCase()}. '
+            'In der astrologischen Symbolik kann das eine gemeinsame Grundfärbung '
+            'zwischen bewusster Ausrichtung und emotionalem Erleben anzeigen: '
+            'Beide Ebenen sprechen eine verwandte symbolische Sprache.'
+        : 'Sonne und Mond stehen in unterschiedlichen Elementen '
+            '(${sunElement.toLowerCase()} und ${moonElement.toLowerCase()}). '
+            'Damit treffen zwei verschiedene Erfahrungsweisen aufeinander. '
+            'Das muss kein Widerspruch sein: Es kann vielmehr eine Aufgabe darin '
+            'liegen, bewusste Ziele und emotionale Bedürfnisse aufmerksam '
+            'aufeinander abzustimmen.';
+    final ascendantText = sameAscElement
+        ? 'Auch der Aszendent gehört zum Element ${ascElement.toLowerCase()}. '
+            'Damit erhält die äußere Herangehensweise eine ähnliche elementare '
+            'Färbung wie die Sonnenstellung.'
+        : 'Der Aszendent bringt mit dem Element ${ascElement.toLowerCase()} '
+            'eine weitere Ausdrucksfarbe ein. Wie diese nach außen sichtbar wird, '
+            'muss nicht identisch damit sein, was innerlich wichtig ist.';
+    final reflection = depth == InterpretationDepth.professional
+        ? 'Für eine belastbare Gesamtaussage müssen anschließend die Herrscher '
+            'des Aszendenten, die Häuserstellungen der Sonne und des Mondes sowie '
+            'ihre konkreten Aspekte einbezogen werden. Diese Synthese bleibt '
+            'deshalb bewusst bei den drei tatsächlich vorliegenden Grundfaktoren '
+            'und behauptet keine Eigenschaften, die aus ihnen allein nicht '
+            'abgeleitet werden können.'
+        : 'Die drei Faktoren sollten nicht getrennt voneinander gelesen werden. '
+            'Ihre Zeichen beschreiben unterschiedliche Blickwinkel; erst Häuser, '
+            'Herrscher und Aspekte zeigen genauer, in welchen Lebensbereichen '
+            'und auf welche Weise diese Themen miteinander verbunden sind.';
+    return opening + '\n\n' + relationship + ' ' + ascendantText +
+        '\n\n' + reflection;
   }
 
   String _luminary(String name, CelestialPosition p, String theme) {
