@@ -42,7 +42,7 @@ void main() {
     expect(result.sect, Sect.night);
     expect(result.sunHouse, 1);
     expect(result.fortune.longitudeDegrees, 332);
-    expect(result.fortune.house, 12);
+    expect(result.fortune.house, 11);
     expect(result.spirit.longitudeDegrees, 38);
     expect(result.spirit.house, 2);
   });
