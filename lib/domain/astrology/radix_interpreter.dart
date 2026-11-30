@@ -168,10 +168,10 @@ class RadixInterpreter {
         sections.add(InterpretationSection(
           title: 'Mondknotenachse',
           subtitle: 'Gegenüberliegende Punkte · ' + (northNode.bodyId == 'north_node_mean' ? 'mittlere' : 'wahre') + ' Berechnung',
-          body: northLine + '\\n' + southLine +
-              '\\n\\nDie Mondknoten sind die Schnittpunkte der Mondbahn mit der Ekliptik. In der astrologischen Symbolik wird der nördliche Knoten oft mit neuen Erfahrungen und Entwicklungsschritten verbunden, der südliche mit vertrauten Mustern und bereits verfügbaren Fähigkeiten. Beide Pole gehören zusammen: Es geht nicht darum, eine Seite abzuwerten, sondern um ein bewusstes Gleichgewicht. Diese Deutung beschreibt keine festgelegte Lebensaufgabe und kein Schicksal.' +
+          body: northLine + '\n' + southLine +
+              '\n\nDie Mondknoten sind die Schnittpunkte der Mondbahn mit der Ekliptik. In der astrologischen Symbolik wird der nördliche Knoten oft mit neuen Erfahrungen und Entwicklungsschritten verbunden, der südliche mit vertrauten Mustern und bereits verfügbaren Fähigkeiten. Beide Pole gehören zusammen: Es geht nicht darum, eine Seite abzuwerten, sondern um ein bewusstes Gleichgewicht. Diese Deutung beschreibt keine festgelegte Lebensaufgabe und kein Schicksal.' +
               (depth == InterpretationDepth.professional
-                  ? '\\n\\nDie Achse wird aus dem tatsächlich gelieferten nördlichen Knoten und seinem geometrisch gegenüberliegenden Punkt gebildet. Ein südlicher Knoten wird nicht als unabhängige Ephemeridenposition vorausgesetzt.'
+                  ? '\n\nDie Achse wird aus dem tatsächlich gelieferten nördlichen Knoten und seinem geometrisch gegenüberliegenden Punkt gebildet. Ein südlicher Knoten wird nicht als unabhängige Ephemeridenposition vorausgesetzt.'
                   : ''),
         ));
       }
@@ -334,6 +334,14 @@ class RadixInterpreter {
   };
 
   String _positionMeaning(String id, String sign, String quality) {
+    if (id == 'lilith_mean' || id == 'lilith_osculating') {
+      final method = id == 'lilith_mean'
+          ? 'Die mittlere Mond-Lilith glättet die Bewegung des Mondapogäums.'
+          : 'Die wahre/osculierende Mond-Lilith folgt dem momentanen oskulierenden Mondapogäum und kann stärker schwanken.';
+      return method + ' In der astrologischen Symbolik steht Lilith für Autonomie, Grenzen, nicht angepasste Bedürfnisse und Themen, bei denen ein Mensch sich nicht vereinnahmen lassen möchte. Im Zeichen ' +
+          sign + ' kann sich dieses Motiv auf eine ' + quality +
+          ' Weise zeigen. Das ist eine Einladung zur Reflexion, keine Diagnose und kein Urteil über die Persönlichkeit. Schwarze Mond-Lilith ist kein Planet und nicht identisch mit dem Asteroiden 1181 Lilith.';
+    }
     final personalMeaning = switch (id) {
       'mercury' => 'Du nimmst Informationen auf, ordnest Eindrücke und findest deinen eigenen Zugang, Gedanken auszudrücken. In manchen Situationen hilft es dir, erst zu sortieren und dann zu sprechen.',
       'venus' => 'In Beziehungen und bei persönlichen Entscheidungen zeigt sich, was dir wirklich wertvoll ist. Du darfst darauf achten, ob du aus echter Zuneigung handelst oder eher versuchst, Erwartungen zu erfüllen.',
@@ -343,7 +351,6 @@ class RadixInterpreter {
       'uranus' => 'Du brauchst bei diesem Thema wahrscheinlich Freiraum, eigene Lösungen zu finden. Veränderung kann befreiend wirken, wenn sie nicht nur aus dem Wunsch entsteht, Einschränkungen möglichst schnell hinter dir zu lassen.',
       'neptune' => 'Deine Vorstellungskraft und Empfänglichkeit können dir einen feinen Zugang zu diesem Lebensbereich geben. Gleichzeitig hilft es, Wünsche und tatsächliche Gegebenheiten immer wieder auseinanderzuhalten.',
       'pluto' => 'In diesem Lebensbereich können Fragen von Vertrauen, Kontrolle und Veränderung eine größere Tiefe bekommen. Du musst nicht alles festhalten; manchmal entsteht Stärke gerade dadurch, dass du einen Wandel bewusst zulässt.',
-      'lilith_mean' || 'lilith_osculating' => 'Hier geht es um Bedürfnisse und Grenzen, die du möglicherweise nicht länger verleugnen möchtest. Du kannst erkunden, wo du dich zu sehr angepasst hast und wie du deine Eigenständigkeit leben kannst, ohne andere abzuwerten.',
       _ => 'Dieses Thema kann auf eine sehr persönliche Weise Teil deiner Entwicklung werden.',
     };
     return personalMeaning + ' Im Zeichen ' + sign +
@@ -464,7 +471,7 @@ class RadixInterpreter {
     }
     final houseText = houseNotes.isEmpty
         ? ''
-        : '\\n\\nAuch die Häuser geben dieser Grundsignatur einen konkreten '
+        : '\n\nAuch die Häuser geben dieser Grundsignatur einen konkreten '
             'Lebensbezug: ' + houseNotes.join(' ');
 
     final reflection = depth == InterpretationDepth.professional
@@ -479,8 +486,8 @@ class RadixInterpreter {
             'im Alltag erkennst, was dich stärkt und was du bewusster '
             'ausbalancieren möchtest.';
 
-    return opening + '\\n\\n' + relationship + ' ' + ascendantText +
-        houseText + '\\n\\n' + reflection;
+    return opening + '\n\n' + relationship + ' ' + ascendantText +
+        houseText + '\n\n' + reflection;
   }
 
   String _luminary(String name, CelestialPosition p, String theme) {
