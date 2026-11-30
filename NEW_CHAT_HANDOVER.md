@@ -88,3 +88,12 @@
 - Fehlende Herrscherpositionen werden ausgewiesen; Zirkelschlüsse in Ketten werden erkannt.
 - Regressionstests für die Element-/Modalitätsbilanz und die Herrscherkette ergänzt.
 - CI und Flutter-Analyse für diesen Stand noch nicht bestätigt.
+
+
+## Radix-Deutung – traditionelle wesentliche Würden (30.11.2026)
+- Erste Zeichenwürden für die sieben klassischen Planeten ergänzt: Domizil, Exil, Erhöhung und Fall.
+- Die traditionellen exakten Erhöhungsgrade sind hinterlegt; Nähe zum exakten Grad wird gekennzeichnet.
+- Nur tatsächlich vorhandene Positionen von Sonne, Mond, Merkur, Venus, Mars, Jupiter und Saturn werden bewertet. Moderne Planeten und zusätzliche Punkte erhalten keine erfundene klassische Würdenzuordnung.
+- Triplizität, Term, Dekanat und numerische Würden-Punktesysteme sind noch offen.
+- Regressionstest für Sonne/Mond in Erhöhung und Mars im Exil ergänzt. Fehlerhaft escapeter Zeilenumbruch in der bestehenden Testdatei ebenfalls korrigiert.
+- CI/Flutter Analyze, vollständige Tests und Android-/iOS-Builds für den aktuellen Stand noch nicht bestätigt.
