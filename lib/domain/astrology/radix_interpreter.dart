@@ -1,0 +1,158 @@
+import 'aspect_calculator.dart';
+import 'chart_calculation_result.dart';
+import 'celestial_position.dart';
+
+/// Deutungstiefe verändert nur Umfang und Sprache, niemals die Berechnung.
+enum InterpretationDepth { compact, detailed, professional }
+
+class InterpretationSection {
+  const InterpretationSection({required this.title, required this.body, this.subtitle});
+  final String title;
+  final String body;
+  final String? subtitle;
+}
+
+class RadixInterpretation {
+  RadixInterpretation({required this.depth, required List<InterpretationSection> sections})
+      : sections = List.unmodifiable(sections);
+  final InterpretationDepth depth;
+  final List<InterpretationSection> sections;
+}
+
+/// Reine Domain-Logik: interpretiert ausschließlich bereits berechnete Daten.
+class RadixInterpreter {
+  const RadixInterpreter();
+
+  static const _signs = ['Widder','Stier','Zwillinge','Krebs','Löwe','Jungfrau','Waage','Skorpion','Schütze','Steinbock','Wassermann','Fische'];
+  static const _qualities = [
+    'initiativ, direkt und auf Aufbruch ausgerichtet','beständig, sinnlich und sicherheitsorientiert',
+    'beweglich, neugierig und kommunikativ','empfindsam, beschützend und verwurzelnd',
+    'warmherzig, schöpferisch und ausdrucksstark','analytisch, sorgfältig und praktisch',
+    'ausgleichend, verbindend und begegnungsorientiert','intensiv, forschend und wandlungsorientiert',
+    'offen, suchend und auf Erweiterung bedacht','zielorientiert, verantwortungsbewusst und strukturiert',
+    'eigenständig, ideenreich und zukunftsorientiert','intuitiv, mitfühlend und empfänglich',
+  ];
+  static const _elements = ['Feuer','Erde','Luft','Wasser','Feuer','Erde','Luft','Wasser','Feuer','Erde','Luft','Wasser'];
+  static const _houses = [
+    'Auftreten und persönliche Anfänge','Werte, Besitz und Selbstwert','Denken, Lernen und Austausch',
+    'Wurzeln, Herkunft und Zuhause','Kreativität, Freude und Selbstausdruck','Alltag, Routinen und Arbeit',
+    'Partnerschaft und Begegnung','Vertrauen, geteilte Ressourcen und Wandlung',
+    'Horizonterweiterung und Sinnsuche','Berufung und öffentliche Rolle','Freundschaften und Zukunftsideen',
+    'Rückzug und innere Prozesse',
+  ];
+  static const _roles = <String,String>{
+    'sun':'Identität, Lebenskraft und bewusste Selbstentfaltung',
+    'moon':'Gefühlswelt, Bedürfnisse und Geborgenheit',
+    'mercury':'Denken, Lernen, Sprache und Austausch',
+    'venus':'Zuneigung, Werte, Genuss und Beziehungsgestaltung',
+    'mars':'Antrieb, Durchsetzung, Mut und Konfliktverhalten',
+    'jupiter':'Wachstum, Sinnsuche und Weltanschauung',
+    'saturn':'Verantwortung, Grenzen, Ausdauer und Reifung',
+    'uranus':'Freiheit, Erneuerung und Unabhängigkeit',
+    'neptune':'Vorstellungskraft, Sehnsucht und Sensibilität',
+    'pluto':'Tiefe, Kontrollthemen und innere Wandlung',
+    'north_node_mean':'Entwicklungsrichtung und neue Erfahrungen',
+    'north_node_true':'Entwicklungsrichtung und neue Erfahrungen',
+    'lilith_mean':'Unangepasste Bedürfnisse und Autonomie',
+    'lilith_osculating':'Unangepasste Bedürfnisse und Autonomie',
+  };
+
+  RadixInterpretation interpret(ChartCalculationResult chart, {InterpretationDepth depth = InterpretationDepth.detailed}) {
+    if (!chart.isValid) return RadixInterpretation(depth: depth, sections: const []);
+    final sections = <InterpretationSection>[];
+    final sun = _find(chart, 'sun');
+    final moon = _find(chart, 'moon');
+    final asc = chart.ascendantLongitudeDegrees;
+
+    if (depth == InterpretationDepth.compact) {
+      final lines = <String>[];
+      if (sun != null) lines.add('Die Sonne im ' + _sign(sun.longitudeDegrees) + ' beleuchtet symbolisch Identität, Lebenskraft und bewusste Selbstentfaltung.');
+      if (moon != null) lines.add('Der Mond im ' + _sign(moon.longitudeDegrees) + ' lenkt den Blick auf Gefühlswelt, Bedürfnisse und Geborgenheit.');
+      if (asc != null) lines.add('Der Aszendent im ' + _sign(asc) + ' ergänzt das Bild um Auftreten und den ersten Zugang zu neuen Situationen.');
+      if (lines.isNotEmpty) sections.add(InterpretationSection(title: 'Dein erster Überblick', subtitle: 'Sonne, Mond und Aszendent', body: lines.join('\n\n')));
+      if (chart.aspects.isNotEmpty) {
+        sections.add(InterpretationSection(title: 'Auffällige Verbindungen', subtitle: 'Berechnete Hauptaspekte', body: chart.aspects.take(3).map(_aspectText).join('\n\n')));
+      }
+    } else {
+      if (sun != null || moon != null || asc != null) {
+        final parts = <String>[];
+        if (sun != null) parts.add(_luminary('Sonne', sun, 'Identität, Lebenskraft und bewusste Selbstentfaltung'));
+        if (moon != null) parts.add(_luminary('Mond', moon, 'Gefühlswelt, Bedürfnisse und Geborgenheit'));
+        if (asc != null) {
+          final i = _signIndex(asc);
+          var text = 'Der Aszendent im Zeichen ' + _signs[i] + ' beschreibt symbolisch, wie ein Mensch auf neue Situationen zugeht und zunächst auf andere wirken kann. Das Zeichen wird mit einer ' + _qualities[i] + ' Grundhaltung verbunden.';
+          if (depth == InterpretationDepth.professional) text += ' Für eine vertiefte Einordnung müssen zusätzlich Herrscherplanet, dessen Zeichen- und Hausstellung sowie die übrigen Faktoren betrachtet werden.';
+          parts.add(text);
+        }
+        sections.add(InterpretationSection(title: 'Persönliche Grundsignatur', subtitle: 'Sonne, Mond und Aszendent', body: parts.join('\n\n')));
+      }
+
+      final positions = chart.positions.where((p) => _roles.containsKey(p.bodyId)).toList()
+        ..sort((a,b) => _order(a.bodyId).compareTo(_order(b.bodyId)));
+      for (final p in positions) {
+        final i = _signIndex(p.longitudeDegrees);
+        final house = _houseOf(p.longitudeDegrees, chart.houseCuspsDegrees);
+        final title = _bodyName(p.bodyId) + ' im ' + _signs[i] + (house == null ? '' : ' · Haus ' + house.toString());
+        var body = 'Der ' + _bodyName(p.bodyId) + ' steht astrologisch für ' + _roles[p.bodyId]! + '. Im Zeichen ' + _signs[i] + ' kann sich dieses Thema auf eine ' + _qualities[i] + ' Weise ausdrücken. Das Element ' + _elements[i] + ' gibt der Symbolik eine zusätzliche Färbung.';
+        if (house != null) body += ' Im ' + house.toString() + '. Haus richtet sich dieser Themenbereich besonders auf ' + _houses[house - 1] + '.';
+        if (p.isRetrograde) body += ' Die Position ist als rückläufig markiert; astrologisch wird dies häufig als stärker nach innen gerichtete oder überprüfende Ausdrucksweise gelesen.';
+        if (depth == InterpretationDepth.professional) body += '\n\nEine hilfreiche Reflexionsfrage lautet: Wie zeigt sich dieses Thema im Alltag, wo unterstützt es dich und wo eröffnet es neue Entwicklungsmöglichkeiten? Die Stellung allein legt keine feste Verhaltensweise fest.';
+        sections.add(InterpretationSection(title: title, subtitle: _roles[p.bodyId], body: body));
+      }
+      if (chart.aspects.isNotEmpty) {
+        sections.add(InterpretationSection(
+          title: 'Aspekte und innere Dynamik',
+          subtitle: chart.aspects.length.toString() + ' berechnete Hauptaspekte',
+          body: chart.aspects.map((a) => _aspectText(a) + (depth == InterpretationDepth.professional ? '\n\nDer Winkel beschreibt eine symbolische Beziehung zwischen den Themen beider Faktoren. Seine Bedeutung entsteht erst im Zusammenspiel mit dem gesamten Horoskop; aus einem Einzelaspekt folgt keine feste Aussage.' : '')).join('\n\n'),
+        ));
+      }
+    }
+    sections.add(InterpretationSection(
+      title: 'Einordnung',
+      body: depth == InterpretationDepth.professional
+          ? 'Diese Auswertung verwendet ausschließlich die im Radix-Ergebnis vorhandenen Positionen, den Aszendenten, gelieferte Hausspitzen und berechnete Hauptaspekte. Nicht vorhandene Faktoren werden nicht ergänzt. Astrologie ist eine symbolische Deutungstradition und keine wissenschaftlich gesicherte Persönlichkeitsdiagnose oder Vorhersage. Einzelne Konstellationen sind stets im Gesamtzusammenhang zu lesen.'
+          : 'Astrologische Deutungen sind symbolische Anregungen zur Selbstreflexion, keine wissenschaftlich gesicherten Aussagen oder festen Vorhersagen. Nicht berechnete Faktoren werden bewusst ausgelassen.',
+    ));
+    return RadixInterpretation(depth: depth, sections: sections);
+  }
+
+  String _luminary(String name, CelestialPosition p, String theme) {
+    final i = _signIndex(p.longitudeDegrees);
+    return name + ' im Zeichen ' + _signs[i] + ': In der astrologischen Symbolik verbindet diese Stellung ' + theme + ' mit einer Ausdrucksweise, die als ' + _qualities[i] + ' beschrieben wird.';
+  }
+  String _aspectText(CalculatedAspect a) {
+    final names = _bodyName(a.firstBodyId) + ' und ' + _bodyName(a.secondBodyId);
+    final meaning = switch (a.aspect) {
+      MajorAspect.conjunction => 'führt die Themen oft eng zusammen und kann sie gegenseitig verstärken',
+      MajorAspect.sextile => 'kann einen kooperativen Zugang und nutzbare Entwicklungsmöglichkeiten symbolisieren',
+      MajorAspect.square => 'kann Spannung zwischen unterschiedlichen Bedürfnissen sichtbar machen',
+      MajorAspect.trine => 'wird häufig als harmonischer Fluss oder leichter zugängliche Verbindung gedeutet',
+      MajorAspect.opposition => 'stellt zwei Pole einander gegenüber und lädt zum Ausgleich ein',
+    };
+    return names + ' bilden eine ' + a.aspect.displayName + ' (' + a.orbDegrees.toStringAsFixed(2) + '° Orb). Diese Verbindung ' + meaning + '.';
+  }
+  int? _houseOf(double longitude, List<double> cusps) {
+    if (cusps.length != 12) return null;
+    for (var i = 0; i < 12; i++) {
+      final span = (cusps[(i + 1) % 12] - cusps[i] + 360) % 360;
+      final offset = (longitude - cusps[i] + 360) % 360;
+      if (span > 0 && offset < span) return i + 1;
+    }
+    return null;
+  }
+  CelestialPosition? _find(ChartCalculationResult c, String id) {
+    for (final p in c.positions) { if (p.bodyId == id) return p; }
+    return null;
+  }
+  int _signIndex(double longitude) => (longitude / 30).floor() % 12;
+  String _sign(double longitude) => _signs[_signIndex(longitude)];
+  int _order(String id) {
+    const ids = ['sun','moon','mercury','venus','mars','jupiter','saturn','uranus','neptune','pluto','north_node_mean','north_node_true','lilith_mean','lilith_osculating'];
+    final i = ids.indexOf(id); return i < 0 ? 999 : i;
+  }
+  String _bodyName(String id) => switch (id) {
+    'sun'=>'Sonne','moon'=>'Mond','mercury'=>'Merkur','venus'=>'Venus','mars'=>'Mars',
+    'jupiter'=>'Jupiter','saturn'=>'Saturn','uranus'=>'Uranus','neptune'=>'Neptun','pluto'=>'Pluto',
+    'north_node_mean' || 'north_node_true'=>'Mondknoten','lilith_mean' || 'lilith_osculating'=>'Lilith', _=>id,
+  };
+}
