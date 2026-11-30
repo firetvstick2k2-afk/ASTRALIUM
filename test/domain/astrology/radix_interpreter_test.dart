@@ -52,8 +52,8 @@ void main() {
     final dignities = result.sections.firstWhere(
       (section) => section.title == 'Wesentliche Würden und Schwächen',
     );
-    expect(dignities.body, contains('Sonne im Widder: in Erhöhung'));
-    expect(dignities.body, contains('Mond im Stier: in Erhöhung'));
+    expect(dignities.body, contains('Sonne (Widder): in Erhöhung'));
+    expect(dignities.body, contains('Mond (Stier): in Erhöhung'));
     expect(dignities.body, contains('Mars (Waage): im Exil'));
   });
 
