@@ -120,6 +120,13 @@
 
 
 ## Radix-Deutung – klassische Lots (30.11.2026)
+
+## Radix-Deutung – Mondknotenachse und Lilith
+- Mondknoten werden als Achse dargestellt: vorhandener nördlicher Knoten plus mathematisch gegenüberliegender südlicher Knoten. Mittlere/wahre Variante wird benannt.
+- Schwarze Mond-Lilith: Mean und True/Osculating sind separat erklärt; nicht mit Asteroid 1181 Lilith verwechseln.
+- Regressionstests für Knotenachse und beide Lilith-Definitionen ergänzt.
+- Chiron bleibt offen, da die aktuelle Ephemeriden-Engine ihn noch nicht liefert. Keine Änderung am Ephemeridenkern.
+- CI für den letzten Test-Commit noch ausstehend.
 - Implementiert: Glückspunkt und Geistpunkt in `lib/domain/astrology/classical_lot_calculator.dart`.
 - Tag-/Nachtzuordnung aus der Sonnenposition in den tatsächlichen Hausspitzen; Häuser 7–12 Tag, 1–6 Nacht. Fehlen vollständige Hausspitzen oder Sonne/Mond/ASC, wird nichts berechnet.
 - Tagformeln: Glückspunkt ASC + Mond − Sonne; Geistpunkt ASC + Sonne − Mond. Nachtformeln umgekehrt.
