@@ -437,8 +437,8 @@ Die drei Deutungstiefen sind als auswählbares Konzept in der Radix-Ansicht bego
 - **Professionell:** ausführlichere Einordnung, zusätzliche Reflexionsfragen und methodische Hinweise.
 - Die Deutung liegt getrennt von Ephemeriden- und Aspektberechnung in `lib/domain/astrology/radix_interpreter.dart`.
 - Die Texte sind symbolisch und nicht-deterministisch. Fehlende Faktoren werden ausgelassen.
-- Dies ist ein erster technischer und inhaltlicher Ausbau, noch keine vollständige astrologische Fachauswertung. Herrscher, Würden, Dispositoren und komplexe Aspektfiguren sind noch nicht Bestandteil dieser Stufe.
-- Ergänzt wurde eine erste Element- und Modalitätsbilanz aus den tatsächlich vorhandenen Positionen der zehn klassischen Planeten. Mondknoten und Lilith werden bewusst nicht mitgezählt; eine fehlende Position wird nicht ergänzt. Bei Gleichstand wird keine künstliche Dominanz behauptet.
+- Dies ist ein erster technischer und inhaltlicher Ausbau, noch keine vollständige astrologische Fachauswertung. Würden und komplexe Aspektfiguren sind noch nicht Bestandteil dieser Stufe. Eine erste traditionelle Zeichenherrscher- und Dispositorenkette ist ergänzt.
+- Ergänzt wurden eine erste Element- und Modalitätsbilanz aus den tatsächlich vorhandenen Positionen der zehn klassischen Planeten sowie traditionelle Zeichenherrscher-/Dispositorenketten. Mondknoten und Lilith werden bewusst nicht mitgezählt; eine fehlende Position wird nicht ergänzt. Bei Gleichstand wird keine künstliche Dominanz behauptet.
 
 
 
