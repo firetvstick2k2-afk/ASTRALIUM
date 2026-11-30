@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:path_provider/path_provider.dart';
@@ -238,7 +239,7 @@ class EphemerisDownloadService {
     var closed = false;
     try {
       await for (final chunk in source.openRead()) {
-        await saf.writeChunk(output.session, chunk);
+        await saf.writeChunk(output.session, Uint8List.fromList(chunk));
         copied += chunk.length;
         onProgress(copied, total);
       }
