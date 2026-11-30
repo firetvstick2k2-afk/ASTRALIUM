@@ -39,7 +39,7 @@ void main() {
     expect(synthesis.body, contains('Mond im Stier'));
     expect(synthesis.body, contains('Aszendent im Widder'));
     expect(synthesis.body, contains('unterschiedlichen Elementen'));
-    expect(synthesis.body, contains('Der Aszendent im Widder ergänzt'));
+    expect(synthesis.body, contains('Dein Aszendent ergänzt das Bild'));
     expect(synthesis.body, contains('Du könntest manchmal merken'));
     expect(synthesis.body, contains('im 1. Haus'));
   });
