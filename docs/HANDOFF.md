@@ -126,3 +126,13 @@
 - Eine gemeinsame Synthese und spätere Wiederverwendung derselben Interpretationsdaten im PDF sind vorgesehen.
 - **Status: reine Funktionsplanung, noch keine Code-Implementierung.** Vor Umsetzung Datenmodell, Ephemeriden-Verfügbarkeit und vorhandene Lilith-Berechnung prüfen; keine fehlenden Positionen erfinden und die Ephemeriden-Engine nicht ungeprüft verändern.
 - Deutungen bleiben astrologische Symbolik und werden nicht als wissenschaftlich belegte Aussagen oder sichere Vorhersagen dargestellt.
+
+
+## Radix-Deutung – erste komplexe Aspektfiguren (30.11.2026)
+- Neu: `lib/domain/astrology/aspect_pattern_detector.dart` erkennt geometrisch T-Quadrat, Großes Trigon, Yod und Drachenfigur aus den tatsächlichen ekliptikalen Positionen.
+- Enge Standardorbes: Trigon 5°, Opposition 6°, Quadrat 5°, Sextil 4°, Quinkunx 3°. Der Quinkunx wird für das Yod separat aus den Positionen geprüft; er ist noch kein regulärer Hauptaspekt des bestehenden AspectCalculator.
+- Erkannte Muster werden als eigener Abschnitt in der ausführlichen und professionellen Radix-Deutung ausgegeben. Keine Figur wird ergänzt, wenn die nötigen Winkelbeziehungen fehlen.
+- Neue Tests: `test/domain/astrology/aspect_pattern_detector_test.dart`; zusätzlich Integrationstest in `radix_interpreter_test.dart`.
+- Interpretationen bleiben symbolisch und nicht-deterministisch. Die Orben sind zunächst feste, konservative Standardwerte; unterschiedliche astrologische Schulen und individuelle Orben sind noch nicht konfigurierbar.
+- Änderungen ausschließlich auf `development`. Berechnungs-Engine, Ephemeriden, Lizenzsystem, TSL1, Licence Studio, Topf Secret und `main` bleiben unangetastet.
+- **CI für diesen neuen Stand: noch ausstehend / nicht verifiziert.** Erst nach erfolgreichem Run als grün markieren.
