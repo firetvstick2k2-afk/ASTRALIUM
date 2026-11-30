@@ -37,6 +37,17 @@ void main() {
     expect(professional.sections.length, greaterThan(compact.sections.length));
   });
 
+  test('detailed interpretation summarizes elements and modalities', () {
+    final result = interpreter.interpret(chart);
+    final balance = result.sections.firstWhere(
+      (section) => section.title == 'Elemente und Modalitäten',
+    );
+    expect(balance.body, contains('Elementverteilung'));
+    expect(balance.body, contains('Modalitäten'));
+    expect(balance.body, contains('Feuer: 2'));
+    expect(balance.body, contains('Erde: 1'));
+  });
+
   test('missing house data is not invented', () {
     final withoutHouses = ChartCalculationResult(
       positions: const [CelestialPosition(bodyId: 'sun', longitudeDegrees: 15)],
