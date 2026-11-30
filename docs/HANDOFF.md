@@ -1,10 +1,21 @@
 # ASTRALIUM – Handoff
 
-**Stand:** 29.11.2026  
+**Stand:** 30.11.2026  
 **Repository:** firetvstick2k2-afk/ASTRALIUM  
 **Arbeitsbranch:** `development`  
-**Letzter Funktionscommit:** `c63a594c5b4f8dfc25918036a0fe89f6c9dcea16`  
-**Letzter bestätigter CI-Lauf:** CI #169, Run `46306718429`, vollständig erfolgreich. Neuere Änderungen laufen in CI #184, Run `46312441095`, auf Branch `development`, HEAD `c63a594c5b4f8dfc25918036a0fe89f6c9dcea16`; Ergebnis steht noch aus. Das Android-Artefakt `astralium-android-debug` wurde hochgeladen.
+**Letzter dokumentierter Commit:** `7378d69165299c4ff048f4b57b7eee93a598763b`  
+**Geräteprüfung:** Nutzer bestätigt, dass der Release-Download nach dem Manifest-Fix funktioniert. Der DE442-Export über „Datei speichern unter …“ wurde auf dem Android-Gerät erfolgreich abgeschlossen. Ein aktueller grüner CI-Lauf für den letzten Commit ist noch nicht verifiziert.  
+**Main:** unverändert lassen.
+
+## Neuester Stand – Ephemeriden-Download und Export (30.11.2026)
+- Debug-APK lud die JPL-Ephemeriden, Release-APK zuvor nicht. Der Workflow erzeugt die Android-Plattformprojekte dynamisch mit `flutter create .`.
+- `.github/workflows/flutter-ci.yml` ergänzt nach der Projekterzeugung ausdrücklich `android.permission.INTERNET` im Hauptmanifest, prüft das Vorhandensein und gibt das Manifest im CI-Log aus. Der Nutzer bestätigte anschließend, dass der Release-Download-Fix geholfen hat.
+- Neue Android-Funktion in den Ephemeriden-Einstellungen: **„Datei speichern unter …“**. Nutzer bestätigte den vollständigen Export von `de442.bsp`.
+- Export wird blockweise ausgeführt, damit die ca. 115-MB-Datei nicht vollständig in den Arbeitsspeicher geladen werden muss. Vor dem Export wird die lokal installierte Quelldatei über den bestehenden SHA-256-Check validiert.
+- Export verwendet Android Storage Access Framework / Ordnerauswahl; die UI zeigt Fortschritt und eine Erfolgsmeldung.
+- Relevante Dateien: `lib/screens/settings_screen.dart`, `lib/infrastructure/ephemeris/ephemeris_runtime.dart`, `lib/services/ephemeris_download_service.dart`, `pubspec.yaml`, `.github/workflows/flutter-ci.yml`.
+- Wichtige Abgrenzung: Release-Download-Fix und DE442-Export wurden vom Nutzer auf dem Gerät bestätigt. Ein separater DE440s-Exporttest und der aktuelle CI-Status des letzten Commits sind noch offen.
+- Ephemeriden-URLs, Prüfsummen und bestehende Download-/Importvalidierung wurden nicht absichtlich geändert. Lizenzsystem, Schlüssel und Licence Studio blieben unangetastet.
 
 ## Aktueller technischer Stand
 
