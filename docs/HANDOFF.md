@@ -116,3 +116,13 @@
 - Zusätzlich wurde ein fehlerhaft escapeter Zeilenumbruch im bestehenden Radix-Regressionstest korrigiert.
 - Änderungen ausschließlich auf `development`; Berechnungs-Engine, Ephemeriden, Lizenzsystem, TSL1, Licence Studio, Topf Secret und `main` blieben unangetastet.
 - **Noch offen:** Flutter Analyze, vollständige Tests, Android-/iOS-Build und Geräteansicht für diesen aktuellen Stand sind nicht verifiziert.
+
+## Neuer Nutzerwunsch – zusätzliche Horoskopfaktoren (30.11.2026)
+- Nutzer und Ehefrau interessieren sich ausdrücklich für Lilith, nördlichen/südlichen Mondknoten und Chiron; Aufnahme in den ASTRALIUM-Funktionsumfang wurde bestätigt.
+- Geplant ist ein eigener Bereich für zusätzliche Horoskopfaktoren mit Zeichen, Haus (nur bei vollständigen Hausdaten), tatsächlich berechneten Positionen, vorhandenen Rückläufigkeitsdaten, Aspekten und verständlichen Deutungen in drei Tiefen.
+- Schwarze Mond-Lilith: Mean und True/Osculating unterscheiden; Asteroid 1181 Lilith nicht damit verwechseln. Im bestehenden Positionsmodell sind `lilith_mean` und `lilith_osculating` bereits bekannt und vor einer Implementierung zu prüfen.
+- Nördlicher und südlicher Mondknoten werden als gegenüberliegende Achse gemeinsam dargestellt und interpretiert.
+- Chiron ist als eigenständiger astronomischer Körper (Zentaur/Kleinplanet) zu behandeln.
+- Eine gemeinsame Synthese und spätere Wiederverwendung derselben Interpretationsdaten im PDF sind vorgesehen.
+- **Status: reine Funktionsplanung, noch keine Code-Implementierung.** Vor Umsetzung Datenmodell, Ephemeriden-Verfügbarkeit und vorhandene Lilith-Berechnung prüfen; keine fehlenden Positionen erfinden und die Ephemeriden-Engine nicht ungeprüft verändern.
+- Deutungen bleiben astrologische Symbolik und werden nicht als wissenschaftlich belegte Aussagen oder sichere Vorhersagen dargestellt.
