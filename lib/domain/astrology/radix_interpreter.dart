@@ -33,6 +33,14 @@ class RadixInterpreter {
     'eigenständig, ideenreich und zukunftsorientiert','intuitiv, mitfühlend und empfänglich',
   ];
   static const _elements = ['Feuer','Erde','Luft','Wasser','Feuer','Erde','Luft','Wasser','Feuer','Erde','Luft','Wasser'];
+  static const _modalities = [
+    'kardinal','fix','beweglich','kardinal','fix','beweglich',
+    'kardinal','fix','beweglich','kardinal','fix','beweglich',
+  ];
+  static const _classicalBodies = {
+    'sun','moon','mercury','venus','mars',
+    'jupiter','saturn','uranus','neptune','pluto',
+  };
   static const _houses = [
     'Auftreten und persönliche Anfänge','Werte, Besitz und Selbstwert','Denken, Lernen und Austausch',
     'Wurzeln, Herkunft und Zuhause','Kreativität, Freude und Selbstausdruck','Alltag, Routinen und Arbeit',
@@ -70,6 +78,61 @@ class RadixInterpreter {
       if (moon != null) lines.add('Der Mond im ' + _sign(moon.longitudeDegrees) + ' lenkt den Blick auf Gefühlswelt, Bedürfnisse und Geborgenheit.');
       if (asc != null) lines.add('Der Aszendent im ' + _sign(asc) + ' ergänzt das Bild um Auftreten und den ersten Zugang zu neuen Situationen.');
       if (lines.isNotEmpty) sections.add(InterpretationSection(title: 'Dein erster Überblick', subtitle: 'Sonne, Mond und Aszendent', body: lines.join('\n\n')));
+
+      final balancePositions = positions
+          .where((position) => _classicalBodies.contains(position.bodyId))
+          .toList();
+      if (balancePositions.isNotEmpty) {
+        final elementCounts = <String, int>{
+          'Feuer': 0, 'Erde': 0, 'Luft': 0, 'Wasser': 0,
+        };
+        final modalityCounts = <String, int>{
+          'kardinal': 0, 'fix': 0, 'beweglich': 0,
+        };
+        for (final position in balancePositions) {
+          final signIndex = _signIndex(position.longitudeDegrees);
+          elementCounts[_elements[signIndex]] =
+              elementCounts[_elements[signIndex]]! + 1;
+          modalityCounts[_modalities[signIndex]] =
+              modalityCounts[_modalities[signIndex]]! + 1;
+        }
+        final elementText = elementCounts.entries
+            .map((entry) => entry.key + ': ' + entry.value.toString())
+            .join(' · ');
+        final modalityText = modalityCounts.entries
+            .map((entry) => entry.key + ': ' + entry.value.toString())
+            .join(' · ');
+        final maxElement = elementCounts.values.reduce((a, b) => a > b ? a : b);
+        final leadingElements = elementCounts.entries
+            .where((entry) => entry.value == maxElement && maxElement > 0)
+            .map((entry) => entry.key)
+            .toList();
+        final emphasis = leadingElements.length == 1
+            ? ' Am stärksten vertreten ist das Element ' +
+                leadingElements.single +
+                '.'
+            : ' Es zeigt sich keine eindeutige Elementdominanz.';
+        var balanceBody = 'Für diese Übersicht werden nur die vorhandenen '
+            'Positionen der zehn klassischen Planeten berücksichtigt; '
+            'Mondknoten und Lilith fließen nicht in die Zählung ein. '
+            'Elementverteilung: ' + elementText +
+            '. Modalitäten: ' + modalityText + '.' + emphasis +
+            ' Die Verteilung beschreibt astrologische Symbolschwerpunkte, '
+            'keine messbaren Eigenschaften oder festen Persönlichkeitsmerkmale.';
+        if (depth == InterpretationDepth.professional) {
+          balanceBody += '\\n\\nDie Elementebene wird traditionell mit '
+              'Ausdrucks- und Erfahrungsweisen verbunden; die Modalität '
+              'beschreibt eher, wie ein Impuls beginnt, stabilisiert oder '
+              'verändert wird. Aussagekräftig wird diese Betrachtung erst '
+              'im Zusammenspiel mit Zeichen, Häusern, Herrschern und Aspekten.';
+        }
+        sections.add(InterpretationSection(
+          title: 'Elemente und Modalitäten',
+          subtitle: balancePositions.length.toString() +
+              ' berücksichtigte Planetenpositionen',
+          body: balanceBody,
+        ));
+      }
       if (chart.aspects.isNotEmpty) {
         sections.add(InterpretationSection(title: 'Auffällige Verbindungen', subtitle: 'Berechnete Hauptaspekte', body: chart.aspects.take(3).map(_aspectText).join('\n\n')));
       }
