@@ -9,6 +9,7 @@ import '../models/birth_profile.dart';
 import '../services/profile_store.dart';
 import 'radix_screen.dart';
 import '../widgets/cosmic_background.dart';
+import '../widgets/birth_time_input_formatter.dart';
 import '../infrastructure/location/open_meteo_birth_place_geocoder.dart';
 
 class ProfilesScreen extends StatefulWidget {
@@ -408,7 +409,8 @@ class _ProfileDialogState extends State<_ProfileDialog> {
                         : 'Geburtszeit',
                     hintText: 'z. B. 14:00',
                   ),
-                  keyboardType: TextInputType.datetime,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: const [BirthTimeInputFormatter()],
                   validator: (value) {
                     final text = value?.trim() ?? '';
                     if (text.isEmpty) return 'Bitte eine Uhrzeit eingeben';
