@@ -37,6 +37,11 @@ class RadixInterpreter {
     'kardinal','fix','beweglich','kardinal','fix','beweglich',
     'kardinal','fix','beweglich','kardinal','fix','beweglich',
   ];
+  // Traditional domicile rulers; modern co-rulers are intentionally excluded.
+  static const _traditionalRulers = [
+    'mars', 'venus', 'mercury', 'moon', 'sun', 'mercury',
+    'venus', 'mars', 'jupiter', 'saturn', 'saturn', 'jupiter',
+  ];
   static const _classicalBodies = {
     'sun','moon','mercury','venus','mars',
     'jupiter','saturn','uranus','neptune','pluto',
@@ -162,6 +167,30 @@ class RadixInterpreter {
           body: balanceBody,
         ));
       }
+      final rulershipLines = <String>[];
+      for (final position in positions) {
+        final chain = _dispositorChain(position, positions);
+        if (chain.isNotEmpty) {
+          rulershipLines.add(_bodyName(position.bodyId) + ' im Zeichen ' +
+              _sign(position.longitudeDegrees) + ': ' + chain);
+        }
+      }
+      if (rulershipLines.isNotEmpty) {
+        final body = rulershipLines.join('\\n\\n') +
+            (depth == InterpretationDepth.professional
+                ? '\\n\\nDie Zuordnung folgt den traditionellen Zeichenherrschern. '
+                    'Moderne Mitherrscher der äußeren Planeten werden hier bewusst '
+                    'nicht mit den klassischen Herrschern vermischt. Eine '
+                    'Dispositorenkette ist eine symbolische Verknüpfung, '
+                    'keine objektive Kausalität oder Rangordnung.'
+                : '\\n\\nDie Zeichenherrscher sind nach traditioneller Zuordnung '
+                    'angegeben. Die Ketten sind symbolische Verknüpfungen.');
+        sections.add(InterpretationSection(
+          title: 'Zeichenherrscher und Dispositoren',
+          subtitle: 'Traditionelle Herrscherzuordnung',
+          body: body,
+        ));
+      }
       if (chart.aspects.isNotEmpty) {
         sections.add(InterpretationSection(
           title: 'Aspekte und innere Dynamik',
@@ -183,6 +212,35 @@ class RadixInterpreter {
     final i = _signIndex(p.longitudeDegrees);
     return name + ' im Zeichen ' + _signs[i] + ': In der astrologischen Symbolik verbindet diese Stellung ' + theme + ' mit einer Ausdrucksweise, die als ' + _qualities[i] + ' beschrieben wird.';
   }
+  String _dispositorChain(
+    CelestialPosition start,
+    List<CelestialPosition> positions,
+  ) {
+    final byId = <String, CelestialPosition>{
+      for (final position in positions) position.bodyId: position,
+    };
+    final visited = <String>{start.bodyId};
+    final parts = <String>[];
+    var current = start;
+    for (var depth = 0; depth < 6; depth++) {
+      final rulerId = _traditionalRulers[_signIndex(current.longitudeDegrees)];
+      final rulerPosition = byId[rulerId];
+      if (rulerPosition == null) {
+        parts.add('Herrscher ' + _bodyName(rulerId) +
+            ' (Position nicht im Ergebnis vorhanden)');
+        break;
+      }
+      parts.add('Herrscher ' + _bodyName(rulerId) +
+          ' im Zeichen ' + _sign(rulerPosition.longitudeDegrees));
+      if (!visited.add(rulerId)) {
+        parts.add('(Kreislauf schließt sich)');
+        break;
+      }
+      current = rulerPosition;
+    }
+    return parts.join(' → ');
+  }
+
   String _aspectText(CalculatedAspect a) {
     final names = _bodyName(a.firstBodyId) + ' und ' + _bodyName(a.secondBodyId);
     final meaning = switch (a.aspect) {
