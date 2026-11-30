@@ -564,7 +564,10 @@ class RadixInterpreter {
   }
 
   String _aspectText(CalculatedAspect a) {
-    final names = _bodyName(a.firstBodyId) + ' und ' + _bodyName(a.secondBodyId);
+    final firstName = _bodyName(a.firstBodyId);
+    final secondName = _bodyName(a.secondBodyId);
+    final firstTheme = _roles[a.firstBodyId] ?? firstName;
+    final secondTheme = _roles[a.secondBodyId] ?? secondName;
     final meaning = switch (a.aspect) {
       MajorAspect.conjunction => 'führt die Themen oft eng zusammen und kann sie gegenseitig verstärken',
       MajorAspect.sextile => 'kann einen kooperativen Zugang und nutzbare Entwicklungsmöglichkeiten symbolisieren',
@@ -572,7 +575,22 @@ class RadixInterpreter {
       MajorAspect.trine => 'wird häufig als harmonischer Fluss oder leichter zugängliche Verbindung gedeutet',
       MajorAspect.opposition => 'stellt zwei Pole einander gegenüber und lädt zum Ausgleich ein',
     };
-    return names + ' bilden eine ' + a.aspect.displayName + ' (' + a.orbDegrees.toStringAsFixed(2) + '° Orb). Diese Verbindung ' + meaning + '.';
+    final interaction = switch (a.aspect) {
+      MajorAspect.conjunction => 'Die Themen von ' + firstName + ' und ' + secondName +
+          ' wirken in dieser Deutung besonders eng ineinander: ' + firstTheme +
+          ' begegnet dabei ' + secondTheme + '.',
+      MajorAspect.sextile => 'Ein möglicher Ansatzpunkt liegt darin, ' + firstTheme +
+          ' bewusst mit ' + secondTheme + ' zu verbinden und daraus konkrete Handlungsmöglichkeiten zu entwickeln.',
+      MajorAspect.square => 'Die Herausforderung kann darin liegen, ' + firstTheme +
+          ' und ' + secondTheme + ' nicht gegeneinander auszuspielen, sondern beiden Themen einen angemessenen Platz zu geben.',
+      MajorAspect.trine => 'Diese Verbindung kann es erleichtern, ' + firstTheme +
+          ' und ' + secondTheme + ' miteinander in Einklang zu bringen; leicht verfügbare Ressourcen sollten dennoch bewusst genutzt werden.',
+      MajorAspect.opposition => 'Hier lohnt es sich, ' + firstTheme +
+          ' und ' + secondTheme + ' als zwei Pole einer gemeinsamen Aufgabe wahrzunehmen und einen tragfähigen Ausgleich zu suchen.',
+    };
+    return firstName + ' und ' + secondName + ' bilden eine ' +
+        a.aspect.displayName + ' (' + a.orbDegrees.toStringAsFixed(2) +
+        '° Orb). Diese Verbindung ' + meaning + '. ' + interaction;
   }
   int? _houseOf(double longitude, List<double> cusps) {
     if (cusps.length != 12) return null;
