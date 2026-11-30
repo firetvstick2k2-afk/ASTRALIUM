@@ -461,3 +461,15 @@ Vom Nutzer ausdrücklich gewünschte Erweiterung:
 - Die Würdentabelle wird nur für tatsächlich vorhandene Positionen der sieben klassischen Planeten erzeugt; Uranus, Neptun, Pluto, Mondknoten und Lilith erhalten keine klassische Würdenzuordnung.
 - Triplizitäts-, Term- und Dekanwürden sowie Punktesysteme sind ausdrücklich noch nicht enthalten.
 - Die Deutung bleibt symbolisch und beschreibt eine historische astrologische Bewertungstradition, keine messbare Stärke oder Schwäche.
+
+### 16.11 Zusätzliche Horoskopfaktoren – Lilith, Mondknoten und Chiron
+Vom Nutzer ausdrücklich zur Aufnahme in den Funktionsumfang freigegeben; zunächst Planung, noch keine Implementierung:
+- **Schwarze Mond-Lilith:** Mean Lilith und True/Osculating Lilith methodisch unterscheiden und die gewählte Berechnungsart transparent anzeigen. Asteroid 1181 Lilith ist ein eigenständiger Himmelskörper und darf nicht mit der Schwarzen Mond-Lilith verwechselt werden.
+- **Nördlicher und südlicher Mondknoten:** als zusammengehörige, gegenüberliegende Mondknotenachse darstellen und interpretieren. Entwicklungsrichtung und vertraute Muster sind astrologische Symboldeutungen, keine festgelegten Lebensschicksale.
+- **Chiron:** als eigenständigen astronomischen Körper (Zentaur/Kleinplanet) mit Zeichen, Haus (nur bei vollständigen Hausdaten) und Aspekten berücksichtigen.
+- Für jeden Faktor: tatsächliche berechnete Position, Zeichen, gegebenenfalls Haus, Rückläufigkeit soweit im Datensatz vorhanden, relevante Aspekte und nachvollziehbare Deutung.
+- Eigene Erklärungen für Einsteiger sowie drei Deutungstiefen (Kompakt, Ausführlich, Professionell); optional einzeln ein-/ausblendbar.
+- Gemeinsame Synthese der Faktoren, insbesondere der Mondknotenachse, ohne fehlende Berechnungsdaten zu erfinden.
+- In späteren PDF-Berichten denselben Interpretationsinhalt wiederverwenden.
+- Berechnung, Faktor-Datenmodell und Interpretation sauber trennen. Bestehende Ephemeriden-Engine und vorhandene Lilith-Daten (`lilith_mean`, `lilith_osculating`) vor einer Implementierung prüfen; keine Doppelberechnung oder Vermischung verschiedener Lilith-Definitionen.
+- Alle Aussagen ausdrücklich als astrologische Symbolik kennzeichnen, nicht als wissenschaftlich belegte Persönlichkeitsdiagnose oder Vorhersage.
