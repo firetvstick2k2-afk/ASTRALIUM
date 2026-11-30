@@ -79,6 +79,35 @@ class RadixInterpreter {
       if (asc != null) lines.add('Der Aszendent im ' + _sign(asc) + ' ergänzt das Bild um Auftreten und den ersten Zugang zu neuen Situationen.');
       if (lines.isNotEmpty) sections.add(InterpretationSection(title: 'Dein erster Überblick', subtitle: 'Sonne, Mond und Aszendent', body: lines.join('\n\n')));
 
+      if (chart.aspects.isNotEmpty) {
+        sections.add(InterpretationSection(title: 'Auffällige Verbindungen', subtitle: 'Berechnete Hauptaspekte', body: chart.aspects.take(3).map(_aspectText).join('\n\n')));
+      }
+    } else {
+      if (sun != null || moon != null || asc != null) {
+        final parts = <String>[];
+        if (sun != null) parts.add(_luminary('Sonne', sun, 'Identität, Lebenskraft und bewusste Selbstentfaltung'));
+        if (moon != null) parts.add(_luminary('Mond', moon, 'Gefühlswelt, Bedürfnisse und Geborgenheit'));
+        if (asc != null) {
+          final i = _signIndex(asc);
+          var text = 'Der Aszendent im Zeichen ' + _signs[i] + ' beschreibt symbolisch, wie ein Mensch auf neue Situationen zugeht und zunächst auf andere wirken kann. Das Zeichen wird mit einer ' + _qualities[i] + ' Grundhaltung verbunden.';
+          if (depth == InterpretationDepth.professional) text += ' Für eine vertiefte Einordnung müssen zusätzlich Herrscherplanet, dessen Zeichen- und Hausstellung sowie die übrigen Faktoren betrachtet werden.';
+          parts.add(text);
+        }
+        sections.add(InterpretationSection(title: 'Persönliche Grundsignatur', subtitle: 'Sonne, Mond und Aszendent', body: parts.join('\n\n')));
+      }
+
+      final positions = chart.positions.where((p) => _roles.containsKey(p.bodyId)).toList()
+        ..sort((a,b) => _order(a.bodyId).compareTo(_order(b.bodyId)));
+      for (final p in positions) {
+        final i = _signIndex(p.longitudeDegrees);
+        final house = _houseOf(p.longitudeDegrees, chart.houseCuspsDegrees);
+        final title = _bodyName(p.bodyId) + ' im ' + _signs[i] + (house == null ? '' : ' · Haus ' + house.toString());
+        var body = 'Der ' + _bodyName(p.bodyId) + ' steht astrologisch für ' + _roles[p.bodyId]! + '. Im Zeichen ' + _signs[i] + ' kann sich dieses Thema auf eine ' + _qualities[i] + ' Weise ausdrücken. Das Element ' + _elements[i] + ' gibt der Symbolik eine zusätzliche Färbung.';
+        if (house != null) body += ' Im ' + house.toString() + '. Haus richtet sich dieser Themenbereich besonders auf ' + _houses[house - 1] + '.';
+        if (p.isRetrograde) body += ' Die Position ist als rückläufig markiert; astrologisch wird dies häufig als stärker nach innen gerichtete oder überprüfende Ausdrucksweise gelesen.';
+        if (depth == InterpretationDepth.professional) body += '\n\nEine hilfreiche Reflexionsfrage lautet: Wie zeigt sich dieses Thema im Alltag, wo unterstützt es dich und wo eröffnet es neue Entwicklungsmöglichkeiten? Die Stellung allein legt keine feste Verhaltensweise fest.';
+        sections.add(InterpretationSection(title: title, subtitle: _roles[p.bodyId], body: body));
+      }
       final balancePositions = positions
           .where((position) => _classicalBodies.contains(position.bodyId))
           .toList();
@@ -120,7 +149,7 @@ class RadixInterpreter {
             ' Die Verteilung beschreibt astrologische Symbolschwerpunkte, '
             'keine messbaren Eigenschaften oder festen Persönlichkeitsmerkmale.';
         if (depth == InterpretationDepth.professional) {
-          balanceBody += '\\n\\nDie Elementebene wird traditionell mit '
+          balanceBody += '\n\nDie Elementebene wird traditionell mit '
               'Ausdrucks- und Erfahrungsweisen verbunden; die Modalität '
               'beschreibt eher, wie ein Impuls beginnt, stabilisiert oder '
               'verändert wird. Aussagekräftig wird diese Betrachtung erst '
@@ -132,35 +161,6 @@ class RadixInterpreter {
               ' berücksichtigte Planetenpositionen',
           body: balanceBody,
         ));
-      }
-      if (chart.aspects.isNotEmpty) {
-        sections.add(InterpretationSection(title: 'Auffällige Verbindungen', subtitle: 'Berechnete Hauptaspekte', body: chart.aspects.take(3).map(_aspectText).join('\n\n')));
-      }
-    } else {
-      if (sun != null || moon != null || asc != null) {
-        final parts = <String>[];
-        if (sun != null) parts.add(_luminary('Sonne', sun, 'Identität, Lebenskraft und bewusste Selbstentfaltung'));
-        if (moon != null) parts.add(_luminary('Mond', moon, 'Gefühlswelt, Bedürfnisse und Geborgenheit'));
-        if (asc != null) {
-          final i = _signIndex(asc);
-          var text = 'Der Aszendent im Zeichen ' + _signs[i] + ' beschreibt symbolisch, wie ein Mensch auf neue Situationen zugeht und zunächst auf andere wirken kann. Das Zeichen wird mit einer ' + _qualities[i] + ' Grundhaltung verbunden.';
-          if (depth == InterpretationDepth.professional) text += ' Für eine vertiefte Einordnung müssen zusätzlich Herrscherplanet, dessen Zeichen- und Hausstellung sowie die übrigen Faktoren betrachtet werden.';
-          parts.add(text);
-        }
-        sections.add(InterpretationSection(title: 'Persönliche Grundsignatur', subtitle: 'Sonne, Mond und Aszendent', body: parts.join('\n\n')));
-      }
-
-      final positions = chart.positions.where((p) => _roles.containsKey(p.bodyId)).toList()
-        ..sort((a,b) => _order(a.bodyId).compareTo(_order(b.bodyId)));
-      for (final p in positions) {
-        final i = _signIndex(p.longitudeDegrees);
-        final house = _houseOf(p.longitudeDegrees, chart.houseCuspsDegrees);
-        final title = _bodyName(p.bodyId) + ' im ' + _signs[i] + (house == null ? '' : ' · Haus ' + house.toString());
-        var body = 'Der ' + _bodyName(p.bodyId) + ' steht astrologisch für ' + _roles[p.bodyId]! + '. Im Zeichen ' + _signs[i] + ' kann sich dieses Thema auf eine ' + _qualities[i] + ' Weise ausdrücken. Das Element ' + _elements[i] + ' gibt der Symbolik eine zusätzliche Färbung.';
-        if (house != null) body += ' Im ' + house.toString() + '. Haus richtet sich dieser Themenbereich besonders auf ' + _houses[house - 1] + '.';
-        if (p.isRetrograde) body += ' Die Position ist als rückläufig markiert; astrologisch wird dies häufig als stärker nach innen gerichtete oder überprüfende Ausdrucksweise gelesen.';
-        if (depth == InterpretationDepth.professional) body += '\n\nEine hilfreiche Reflexionsfrage lautet: Wie zeigt sich dieses Thema im Alltag, wo unterstützt es dich und wo eröffnet es neue Entwicklungsmöglichkeiten? Die Stellung allein legt keine feste Verhaltensweise fest.';
-        sections.add(InterpretationSection(title: title, subtitle: _roles[p.bodyId], body: body));
       }
       if (chart.aspects.isNotEmpty) {
         sections.add(InterpretationSection(
