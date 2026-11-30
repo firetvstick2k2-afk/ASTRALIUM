@@ -91,3 +91,9 @@
 - **Noch nicht verifiziert:** Flutter Analyze, vollständige Test-Suite, Android-/iOS-Build und Geräteansicht. Erst nach CI-Erfolg als abgeschlossen markieren.
 - Bewusste Begrenzung des ersten Ausbaus: noch keine Herrscher-/Dispositorenketten, Würden, Element-/Modalitätsbilanz oder komplexen Aspektfiguren.
 
+## Neuer Nutzerwunsch – Astrokartografie / Wohnort-Linien (30.11.2026)
+- Nutzer möchte eine Weltkarten-Funktion, die astrologische Planetenlinien zeigt und hilft, Orte im Hinblick auf Liebe/Partnerschaft, Karriere, Zuhause/Familie und persönliche Entwicklung symbolisch zu vergleichen.
+- Fachbegriff: Astro*Carto*Graphy / Astrokartografie / Astrogeografie. Geplant sind die persönlichen Linien der Planeten an ASC, DSC, MC und IC, mit Filter nach Planet/Achse, Kartenzoom, Ortssuche und Anzeige nahegelegener Linien.
+- Relokationshoroskop für ausgewählte Zielorte als ergänzende Methode; Local Space bleibt davon und von Astro*Carto*Graphy methodisch getrennt.
+- Fachliche Einordnung: z. B. Venus-/DSC-Linien für Beziehungsthemen, Sonne-/Jupiter-/MC-Linien für Sichtbarkeit bzw. Wachstum, Mond-/IC-Linien für Zuhause/Familie. Das sind astrologische Deutungstraditionen, keine wissenschaftlichen Orts-Empfehlungen oder Erfolgsgarantien.
+- In docs/FUNKTIONEN.md unter Abschnitt 6 sowie als eigener Nutzerwunsch 16.10 ergänzt. Noch reine Planung, keine Implementierung.
