@@ -425,3 +425,13 @@ Die drei Stufen sollen keine unterschiedlichen Berechnungsergebnisse erzeugen. S
 
 ---
 **Arbeitsprinzip:** Erst fachlich sauber definieren, dann Berechnung testen, anschließend Interpretation und Bericht gestalten. Neue Methoden werden einzeln ergänzt und nicht ungeprüft in bestehende Berechnungswege gemischt.
+
+## Umsetzungsstand – erste Radix-Deutung
+Die drei Deutungstiefen sind als auswählbares Konzept in der Radix-Ansicht begonnen:
+- **Kompakt:** Sonne, Mond, Aszendent und bis zu drei berechnete Hauptaspekte.
+- **Ausführlich:** persönliche Grundsignatur sowie erkannte Planeten-/Faktorstellungen mit Zeichen und – nur bei vorhandenen zwölf Hausspitzen – Hauszuordnung; dazu berechnete Hauptaspekte.
+- **Professionell:** ausführlichere Einordnung, zusätzliche Reflexionsfragen und methodische Hinweise.
+- Die Deutung liegt getrennt von Ephemeriden- und Aspektberechnung in `lib/domain/astrology/radix_interpreter.dart`.
+- Die Texte sind symbolisch und nicht-deterministisch. Fehlende Faktoren werden ausgelassen.
+- Dies ist ein erster technischer und inhaltlicher Ausbau, noch keine vollständige astrologische Fachauswertung. Herrscher, Würden, Dispositoren, Element-/Modalitätsbilanz und komplexe Aspektfiguren sind noch nicht Bestandteil dieser ersten Stufe.
+
