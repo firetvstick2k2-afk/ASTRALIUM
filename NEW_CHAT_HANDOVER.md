@@ -117,3 +117,12 @@
 - Interpretationen bleiben symbolisch und nicht-deterministisch. Die Orben sind zunächst feste, konservative Standardwerte; unterschiedliche astrologische Schulen und individuelle Orben sind noch nicht konfigurierbar.
 - Änderungen ausschließlich auf `development`. Berechnungs-Engine, Ephemeriden, Lizenzsystem, TSL1, Licence Studio, Topf Secret und `main` bleiben unangetastet.
 - **CI für diesen neuen Stand: noch ausstehend / nicht verifiziert.** Erst nach erfolgreichem Run als grün markieren.
+
+
+## Radix-Deutung – klassische Lots (30.11.2026)
+- Implementiert: Glückspunkt und Geistpunkt in `lib/domain/astrology/classical_lot_calculator.dart`.
+- Tag-/Nachtzuordnung aus der Sonnenposition in den tatsächlichen Hausspitzen; Häuser 7–12 Tag, 1–6 Nacht. Fehlen vollständige Hausspitzen oder Sonne/Mond/ASC, wird nichts berechnet.
+- Tagformeln: Glückspunkt ASC + Mond − Sonne; Geistpunkt ASC + Sonne − Mond. Nachtformeln umgekehrt.
+- Die ausführliche und professionelle Radix-Deutung zeigt Zeichen, Grad, Haus, Tag-/Nachtstatus und Formelhinweis im Abschnitt „Klassische Lots“.
+- Neue Tests für Tag/Nacht, Formelwerte, Hauszuordnung und fehlende Daten; Integrationstest ergänzt.
+- CI für den aktuellen Commit-Stand noch ausstehend.
