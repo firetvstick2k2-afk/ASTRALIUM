@@ -5,6 +5,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
 import '../domain/astrology/chart_calculation_result.dart';
+import '../domain/astrology/radix_visual_style.dart';
 import '../domain/astrology/radix_interpreter.dart';
 import '../domain/astrology/celestial_position.dart';
 
