@@ -34,17 +34,12 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _loading = true;
 
   static const _greetings = <_Greeting>[
-    _Greeting('Sternenwanderin ✨', 'Der Mond bewahrt die Geheimnisse der Nacht – und die Sterne laden dich ein, deine eigene Geschichte zu entdecken.'),
-    _Greeting('Seelenleserin ✨', 'Manchmal findest du die wichtigste Antwort nicht am Himmel, sondern in dir selbst.'),
-    _Greeting('Himmelsdeuterin ✨', 'Jeder neue Tag öffnet ein kleines Fenster zu neuen Möglichkeiten.'),
-    _Greeting('Hüterin der Sterne ✨', 'Auch in stillen Nächten leuchten Wege, die du gestern noch nicht sehen konntest.'),
-    _Greeting('Sternensucherin ✨', 'Deine Geschichte ist einzigartig – und jeder Abschnitt darf neu beginnen.'),
-    _Greeting('Sternenwanderer ✨', 'Der Himmel verändert sich. Und auch du darfst immer wieder neue Wege entdecken.'),
-    _Greeting('Seelenleser ✨', 'Manchmal beginnt Klarheit mit einem einzigen ehrlichen Blick nach innen.'),
-    _Greeting('Himmelsdeuter ✨', 'Die Sterne geben keine fertigen Antworten – sie laden dich ein, Fragen neu zu betrachten.'),
-    _Greeting('Hüter der Sterne ✨', 'Vertraue darauf, dass auch kleine Schritte dich weiterbringen.'),
-    _Greeting('Sternensucher ✨', 'Jeder Blick nach oben kann dich daran erinnern, wie viel noch vor dir liegt.'),
-    _Greeting('Sternenwesen ✨', 'Du musst nicht alles wissen. Es reicht, wenn du neugierig bleibst.'),
+    _Greeting('Sternenwanderin ✨', 'Sternenwanderer ✨', 'Der Mond bewahrt die Geheimnisse der Nacht – und die Sterne laden dich ein, deine eigene Geschichte zu entdecken.'),
+    _Greeting('Seelenleserin ✨', 'Seelenleser ✨', 'Manchmal findest du die wichtigste Antwort nicht am Himmel, sondern in dir selbst.'),
+    _Greeting('Himmelsdeuterin ✨', 'Himmelsdeuter ✨', 'Jeder neue Tag öffnet ein kleines Fenster zu neuen Möglichkeiten.'),
+    _Greeting('Hüterin der Sterne ✨', 'Hüter der Sterne ✨', 'Auch in stillen Nächten leuchten Wege, die du gestern noch nicht sehen konntest.'),
+    _Greeting('Sternensucherin ✨', 'Sternensucher ✨', 'Deine Geschichte ist einzigartig – und jeder Abschnitt darf neu beginnen.'),
+    _Greeting('Kosmische Reisende ✨', 'Kosmischer Reisender ✨', 'Die Sterne geben keine fertigen Antworten – sie laden dich ein, Fragen neu zu betrachten.'),
   ];
 
   @override
@@ -161,21 +156,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   _Greeting get _currentGreeting {
     final greeting = _greetings[_greetingIndex];
-    if (_addressForm == 'neutral') {
-      return _Greeting(
-        'Sternenwesen ✨',
-        greeting.quote,
-      );
-    }
-    final feminine = _addressForm == 'feminine';
-    final title = greeting.title;
-    final neutralTitle = title
-        .replaceAll('Sternenwanderin', feminine ? 'Sternenwanderin' : 'Sternenwanderer')
-        .replaceAll('Seelenleserin', feminine ? 'Seelenleserin' : 'Seelenleser')
-        .replaceAll('Himmelsdeuterin', feminine ? 'Himmelsdeuterin' : 'Himmelsdeuter')
-        .replaceAll('Hüterin der Sterne', feminine ? 'Hüterin der Sterne' : 'Hüter der Sterne')
-        .replaceAll('Sternensucherin', feminine ? 'Sternensucherin' : 'Sternensucher');
-    return _Greeting(neutralTitle, greeting.quote);
+    final title = switch (_addressForm) {
+      'feminine' => greeting.feminineTitle,
+      'masculine' => greeting.masculineTitle,
+      _ => 'Sternenwesen ✨',
+    };
+    return _Greeting(title, title, greeting.quote);
   }
 
   Future<void> _editWelcome() async {
@@ -351,8 +337,9 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 class _Greeting {
-  const _Greeting(this.title, this.quote);
-  final String title;
+  const _Greeting(this.feminineTitle, this.masculineTitle, this.quote);
+  final String feminineTitle;
+  final String masculineTitle;
   final String quote;
 }
 
