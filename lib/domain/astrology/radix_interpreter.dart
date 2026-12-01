@@ -124,7 +124,7 @@ class RadixInterpreter {
       }
 
       if (chart.aspects.isNotEmpty) {
-        sections.add(InterpretationSection(title: 'Auffällige Verbindungen', subtitle: 'Berechnete Hauptaspekte', body: chart.aspects.take(3).map(_aspectText).join('\n\n')));
+        sections.add(InterpretationSection(title: 'Auffällige Verbindungen', subtitle: 'Berechnete Hauptaspekte', body: chart.aspects.take(3).map((aspect) => _aspectText(aspect, chart)).join('\n\n')));
       }
       final outlook = _personalClosing(chart, sun, moon, asc);
       if (outlook != null) sections.add(outlook);
@@ -403,7 +403,7 @@ class RadixInterpreter {
     final aspectText = rulerAspects.isEmpty
         ? 'Im gelieferten Aspektbestand ist kein Hauptaspekt dieses Herrschers ausgewiesen.'
         : 'Zu den berechneten Hauptaspekten gehören: ' +
-            rulerAspects.map(_aspectText).join(' ');
+            rulerAspects.map((aspect) => _aspectText(aspect, chart)).join(' ');
     var body = 'Der Aszendent steht im Zeichen ' + ascSign +
         '. Sein traditioneller Herrscher ist ' + rulerName +
         ', der im Zeichen ' + rulerSign +
@@ -466,7 +466,7 @@ class RadixInterpreter {
           aspect.firstBodyId == 'moon' || aspect.secondBodyId == 'moon');
       if (luminaryAspects.isNotEmpty) {
         technical.add('Relevante Aspekte zu den Lichtern:\n' +
-            luminaryAspects.map(_aspectText).join('\n'));
+            luminaryAspects.map((aspect) => _aspectText(aspect, chart)).join('\n'));
       }
       if (depth == InterpretationDepth.professional) {
         technical.add('Fachliche Einordnung: Die Aussagen beschreiben symbolische Zuordnungen. Ihre Gewichtung ergibt sich erst aus Zeichen, Häusern, Herrscherstellungen und Aspektverbindungen im Gesamtradix; einzelne Faktoren sind nicht isoliert als Persönlichkeitsurteil zu lesen.');
@@ -845,35 +845,49 @@ class RadixInterpreter {
     return parts.join(' → ');
   }
 
-  String _aspectText(CalculatedAspect a) {
-    final firstName = _bodyName(a.firstBodyId);
-    final secondName = _bodyName(a.secondBodyId);
-    final firstTheme = _roles[a.firstBodyId] ?? firstName;
-    final secondTheme = _roles[a.secondBodyId] ?? secondName;
-    final meaning = switch (a.aspect) {
-      MajorAspect.conjunction => 'führt die Themen oft eng zusammen und kann sie gegenseitig verstärken',
-      MajorAspect.sextile => 'kann einen kooperativen Zugang und nutzbare Entwicklungsmöglichkeiten symbolisieren',
-      MajorAspect.square => 'kann Spannung zwischen unterschiedlichen Bedürfnissen sichtbar machen',
-      MajorAspect.trine => 'wird häufig als harmonischer Fluss oder leichter zugängliche Verbindung gedeutet',
-      MajorAspect.opposition => 'stellt zwei Pole einander gegenüber und lädt zum Ausgleich ein',
+  String _aspectText(CalculatedAspect aspect, ChartCalculationResult chart) {
+    final firstName = _bodyName(aspect.firstBodyId);
+    final secondName = _bodyName(aspect.secondBodyId);
+    final firstTheme = _roles[aspect.firstBodyId] ?? firstName;
+    final secondTheme = _roles[aspect.secondBodyId] ?? secondName;
+
+    String placement(String bodyId) {
+      final position = _find(chart, bodyId);
+      if (position == null) return '';
+      final sign = _sign(position.longitudeDegrees);
+      final house = _houseOf(position.longitudeDegrees, chart.houseCuspsDegrees);
+      return ' im Zeichen ' + sign +
+          (house == null ? '' : ' und im ' + house.toString() + '. Haus');
+    }
+
+    final firstPlacement = placement(aspect.firstBodyId);
+    final secondPlacement = placement(aspect.secondBodyId);
+    final relationship = switch (aspect.aspect) {
+      MajorAspect.conjunction =>
+        'Beide Funktionen treten eng miteinander auf. ' + firstTheme +
+            ' und ' + secondTheme +
+            ' können sich deshalb im Erleben gegenseitig färben: Was in einem Bereich geschieht, berührt häufig auch den anderen. Die genaue Wirkung hängt davon ab, wie diese beiden Themen in deinem Leben gelebt werden.',
+      MajorAspect.sextile =>
+        'Zwischen ' + firstTheme + ' und ' + secondTheme +
+            ' lässt sich eine unterstützende Verbindung herstellen. Sie wirkt weniger automatisch als eine Konjunktion: Oft braucht es eine bewusste Entscheidung oder Gelegenheit, damit aus dem Potenzial eine konkrete Stärke wird.',
+      MajorAspect.square =>
+        'Hier können ' + firstTheme + ' und ' + secondTheme +
+            ' unterschiedliche Anforderungen stellen. Wenn du dich stark auf das eine konzentrierst, kann das andere zu kurz kommen. Die Spannung wird besonders hilfreich, wenn du erkennst, welche Bedürfnisse hinter beiden Seiten stehen und einen Umgang findest, der keine davon dauerhaft verdrängt.',
+      MajorAspect.trine =>
+        'Zwischen ' + firstTheme + ' und ' + secondTheme +
+            ' kann ein vergleichsweise natürlicher Zugang entstehen. Das Zusammenspiel fällt möglicherweise leichter und bietet eine Ressource, auf die du zurückgreifen kannst. Gerade das Vertraute verdient Aufmerksamkeit, damit eine Begabung nicht unbewusst ungenutzt bleibt.',
+      MajorAspect.opposition =>
+        ' ' + firstTheme + ' und ' + secondTheme +
+            ' machen zwei unterschiedliche Pole sichtbar. Je nach Situation kann einmal die eine, dann die andere Seite mehr Raum beanspruchen. Entwicklung entsteht hier nicht dadurch, einen Pol zu besiegen, sondern beide Bedürfnisse wahrzunehmen und einen tragfähigen Ausgleich zu gestalten.',
     };
-    final interaction = switch (a.aspect) {
-      MajorAspect.conjunction => 'Die Themen von ' + firstName + ' und ' + secondName +
-          ' wirken in dieser Deutung besonders eng ineinander: ' + firstTheme +
-          ' begegnet dabei ' + secondTheme + '.',
-      MajorAspect.sextile => 'Ein möglicher Ansatzpunkt liegt darin, ' + firstTheme +
-          ' bewusst mit ' + secondTheme + ' zu verbinden und daraus konkrete Handlungsmöglichkeiten zu entwickeln.',
-      MajorAspect.square => 'Die Herausforderung kann darin liegen, ' + firstTheme +
-          ' und ' + secondTheme + ' nicht gegeneinander auszuspielen, sondern beiden Themen einen angemessenen Platz zu geben.',
-      MajorAspect.trine => 'Diese Verbindung kann es erleichtern, ' + firstTheme +
-          ' und ' + secondTheme + ' miteinander in Einklang zu bringen; leicht verfügbare Ressourcen sollten dennoch bewusst genutzt werden.',
-      MajorAspect.opposition => 'Hier lohnt es sich, ' + firstTheme +
-          ' und ' + secondTheme + ' als zwei Pole einer gemeinsamen Aufgabe wahrzunehmen und einen tragfähigen Ausgleich zu suchen.',
-    };
-    return firstName + ' und ' + secondName + ' bilden ' +
-        _aspectArticle(a.aspect) + ' ' + a.aspect.displayName + ' (' + a.orbDegrees.toStringAsFixed(2) +
-        '° Orb). Diese Verbindung ' + meaning + '. ' + interaction;
+
+    return firstName + firstPlacement + ' bilden ' +
+        _aspectArticle(aspect.aspect) + ' ' + aspect.aspect.displayName +
+        ' zu ' + secondName + secondPlacement + ' (' +
+        aspect.orbDegrees.toStringAsFixed(2) + '° Orb). ' +
+        relationship;
   }
+
   int? _houseOf(double longitude, List<double> cusps) {
     if (cusps.length != 12) return null;
     for (var i = 0; i < 12; i++) {
@@ -919,6 +933,6 @@ class RadixInterpreter {
   String _bodyName(String id) => switch (id) {
     'sun'=>'Sonne','moon'=>'Mond','mercury'=>'Merkur','venus'=>'Venus','mars'=>'Mars',
     'jupiter'=>'Jupiter','saturn'=>'Saturn','uranus'=>'Uranus','neptune'=>'Neptun','pluto'=>'Pluto',
-    'north_node_mean' || 'north_node_true'=>'Mondknoten','lilith_mean' || 'lilith_osculating'=>'Lilith', _=>id,
+    'north_node_mean'=>'Nördlicher Mondknoten (mittel)',\n    'north_node_true'=>'Nördlicher Mondknoten (wahr)',\n    'lilith_mean'=>'Schwarze Mond-Lilith (mittel)',\n    'lilith_osculating'=>'Schwarze Mond-Lilith (osculierend)', _=>id,
   };
 }
