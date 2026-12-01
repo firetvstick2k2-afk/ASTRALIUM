@@ -88,6 +88,27 @@ void main() {
       );
     });
 
+    test('does not calculate aspects between alternative versions of the same factor', () {
+      final nodeVariants = calculator.calculate([
+        body('north_node_mean', 10),
+        body('north_node_true', 10.5),
+        body('sun', 70),
+      ]);
+      final lilithVariants = calculator.calculate([
+        body('lilith_mean', 120),
+        body('lilith_osculating', 120.5),
+      ]);
+
+      expect(
+        nodeVariants.where((aspect) =>
+            {aspect.firstBodyId, aspect.secondBodyId}.containsAll(
+              ['north_node_mean', 'north_node_true'],
+            )),
+        isEmpty,
+      );
+      expect(lilithVariants, isEmpty);
+    });
+
     test('does not invent an aspect when outside every configured orb', () {
       final result = calculator.calculate([
         body('first', 0),
