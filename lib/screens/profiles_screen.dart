@@ -88,6 +88,7 @@ class _ProfilesScreenState extends State<ProfilesScreen> {
         MaterialPageRoute(
           builder: (_) => RadixScreen(
             result: result,
+            profile: profile,
             isApproximateBirthTime:
                 profile.birthTimeAccuracy == BirthTimeAccuracy.approximate,
           ),
