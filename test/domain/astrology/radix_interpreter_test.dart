@@ -36,13 +36,13 @@ void main() {
     final synthesis = result.sections.firstWhere(
       (section) => section.title == 'Das Zusammenspiel deiner Grundpfeiler',
     );
-    expect(synthesis.body, contains('Sonne im Widder'));
-    expect(synthesis.body, contains('Mond im Stier'));
-    expect(synthesis.body, contains('Aszendent im Widder'));
+    expect(synthesis.body, contains('Sonne steht im Zeichen Widder'));
+    expect(synthesis.body, contains('Mond steht im Zeichen Stier'));
+    expect(synthesis.body, contains('Aszendent liegt im Zeichen Widder'));
     expect(synthesis.body, contains('unterschiedlichen Elementen'));
-    expect(synthesis.body, contains('Dein Aszendent bringt ebenfalls das Element feuer'));
-    expect(synthesis.body, contains('Du könntest manchmal merken'));
-    expect(synthesis.body, contains('im 1. Haus'));
+    expect(synthesis.body, contains('dreiteilige Grundstruktur'));
+    expect(synthesis.body, contains('Sonne in Haus 1'));
+    expect(synthesis.body, isNot(contains('Du könntest manchmal merken')));
   });
 
   test('Ascendant ruler is interpreted from its actual sign and house', () {
