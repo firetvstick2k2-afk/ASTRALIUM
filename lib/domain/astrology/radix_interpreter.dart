@@ -105,7 +105,21 @@ class RadixInterpreter {
       if (sun != null) lines.add('Die Sonne im ' + _sign(sun.longitudeDegrees) + ' beleuchtet symbolisch Identität, Lebenskraft und bewusste Selbstentfaltung.');
       if (moon != null) lines.add('Der Mond im ' + _sign(moon.longitudeDegrees) + ' lenkt den Blick auf Gefühlswelt, Bedürfnisse und Geborgenheit.');
       if (asc != null) lines.add('Der Aszendent im ' + _sign(asc) + ' ergänzt das Bild um Auftreten und den ersten Zugang zu neuen Situationen.');
-      if (lines.isNotEmpty) sections.add(InterpretationSection(title: 'Dein erster Überblick', subtitle: 'Sonne, Mond und Aszendent', body: lines.join('\n\n')));
+      if (lines.isNotEmpty) {
+        sections.add(InterpretationSection(
+          title: 'Dein erster Überblick',
+          subtitle: 'Die drei persönlichen Grundpfeiler',
+          body: lines.join('\n\n'),
+        ));
+      }
+      final compactSynthesis = _coreSynthesis(chart, sun, moon, asc, depth);
+      if (compactSynthesis != null) {
+        sections.add(InterpretationSection(
+          title: 'Was deine Konstellation verbindet',
+          subtitle: 'Mögliche Muster, Spannungsfelder und Entwicklungschancen',
+          body: compactSynthesis,
+        ));
+      }
 
       if (chart.aspects.isNotEmpty) {
         sections.add(InterpretationSection(title: 'Auffällige Verbindungen', subtitle: 'Berechnete Hauptaspekte', body: chart.aspects.take(3).map(_aspectText).join('\n\n')));
@@ -474,20 +488,66 @@ class RadixInterpreter {
         : '\n\nAuch die Häuser geben dieser Grundsignatur einen konkreten '
             'Lebensbezug: ' + houseNotes.join(' ');
 
+    final relevantAspects = chart.aspects.where((aspect) {
+      final pair = {aspect.firstBodyId, aspect.secondBodyId};
+      return pair.contains('sun') || pair.contains('moon');
+    }).toList();
+    final aspectInsights = <String>[];
+    for (final aspect in relevantAspects) {
+      final otherId = aspect.firstBodyId == 'sun' || aspect.firstBodyId == 'moon'
+          ? aspect.secondBodyId
+          : aspect.firstBodyId;
+      final personalTheme = _roles[otherId] ?? _bodyName(otherId);
+      final luminary = aspect.firstBodyId == 'sun' || aspect.secondBodyId == 'sun'
+          ? 'deine bewusste Ausrichtung'
+          : 'deine emotionalen Bedürfnisse';
+      switch (aspect.aspect) {
+        case MajorAspect.square:
+        case MajorAspect.opposition:
+          aspectInsights.add('Der Kontakt zu \${_bodyName(otherId)} kann '
+              'diesen Bereich spürbar fordern. Wenn \${luminary} und '
+              '\${personalTheme} in deinem Alltag unterschiedliche '
+              'Richtungen einzuschlagen scheinen, könnte es hilfreich sein, '
+              'nicht sofort eine Seite zu unterdrücken. Nimm dir Zeit, beide '
+              'Bedürfnisse zu erkennen und einen Umgang zu finden, der ihnen '
+              'gerecht wird.');
+        case MajorAspect.conjunction:
+          aspectInsights.add('Der enge Kontakt zu \${_bodyName(otherId)} '
+              'verbindet \${luminary} stark mit \${personalTheme}. Das kann '
+              'diesem Thema viel Gewicht geben. Hilfreich kann sein, bewusst '
+              'zu unterscheiden, was gerade dein eigener Wunsch ist und '
+              'welcher Impuls aus dem verbundenen Themenbereich hinzukommt.');
+        case MajorAspect.sextile:
+        case MajorAspect.trine:
+          aspectInsights.add('Der unterstützende Kontakt zu '
+              '\${_bodyName(otherId)} kann dir einen leichter zugänglichen '
+              'Weg eröffnen, \${luminary} mit \${personalTheme} zu verbinden. '
+              'Diese Möglichkeit wird besonders wertvoll, wenn du sie im '
+              'Alltag bewusst nutzt.');
+      }
+    }
+    final dynamicText = aspectInsights.isEmpty
+        ? 'Aus den hier vorliegenden Grunddaten lässt sich zunächst ein '
+            'Spannungsfeld zwischen bewusster Ausrichtung und emotionalem '
+            'Bedürfnis beschreiben. Ob daraus im Alltag eher Druck, Rückzug '
+            'oder ein produktiver Ausgleich entsteht, lässt sich ohne einen '
+            'entsprechenden berechneten Aspekt nicht zuverlässig enger '
+            'bestimmen. Beobachte deshalb, in welchen Situationen du mehr '
+            'Ruhe brauchst und wann es dir guttut, trotzdem aktiv zu werden.'
+        : aspectInsights.join('\n\n');
     final reflection = depth == InterpretationDepth.professional
         ? 'Für eine vollständige astrologische Einordnung müssen zusätzlich '
             'die Herrscher der Zeichen, die konkreten Aspekte und ihre '
             'wechselseitigen Verbindungen betrachtet werden. Die hier '
             'beschriebene Dynamik ist deshalb ein persönlicher Ausgangspunkt, '
             'kein abschließendes Urteil über dich.'
-        : 'Entscheidend ist nicht, eine einzelne Stellung als gut oder '
-            'schwierig einzuordnen. Spannend wird dein Horoskop dort, wo '
-            'diese drei Seiten miteinander ins Gespräch kommen – und wo du '
-            'im Alltag erkennst, was dich stärkt und was du bewusster '
-            'ausbalancieren möchtest.';
+        : 'Eine Entwicklungschance liegt nicht darin, eine Seite deiner '
+            'Persönlichkeit loszuwerden. Es geht darum, die unterschiedlichen '
+            'Bedürfnisse früher zu erkennen und bewusster miteinander '
+            'abzustimmen.';
 
     return opening + '\n\n' + relationship + ' ' + ascendantText +
-        houseText + '\n\n' + reflection;
+        houseText + '\n\n' + dynamicText + '\n\n' + reflection;
   }
 
   String _luminary(String name, CelestialPosition p, String theme) {
