@@ -195,11 +195,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  void _notReady(String feature) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('$feature wird Schritt für Schritt ergänzt.')),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -584,62 +579,3 @@ class _AstraliumDrawer extends StatelessWidget {
   }
 }
 
-class _HoroscopeHub extends StatelessWidget {
-  const _HoroscopeHub({required this.onBirthChart});
-  final VoidCallback onBirthChart;
-
-  @override
-  Widget build(BuildContext context) {
-    final later = [
-      'Partnerhoroskop',
-      'Familien- und Kinderhoroskop',
-      'Tierhoroskop',
-      'Mensch-Tier-Horoskop',
-      'Tages-, Wochen- und Monatshoroskop',
-      'Jahreshoroskop',
-    ];
-    return Scaffold(
-      backgroundColor: const Color(0xFF0B1424),
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF17263D),
-        foregroundColor: const Color(0xFFE5C98F),
-        title: const Text('Horoskope'),
-      ),
-      body: CosmicBackground(
-        child: ListView(
-          padding: const EdgeInsets.all(18),
-          children: [
-            const Text(
-              'Wähle die Horoskopart, die du entdecken möchtest.',
-              style: TextStyle(color: Color(0xFFF2E7D2), fontSize: 17),
-            ),
-            const SizedBox(height: 16),
-            Card(
-              color: const Color(0xFF17263D),
-              child: ListTile(
-                leading: const Icon(Icons.public, color: Color(0xFFE5C98F), size: 30),
-                title: const Text('Geburtshoroskop',
-                    style: TextStyle(color: Color(0xFFF2E7D2))),
-                subtitle: const Text('Dein persönliches Radix',
-                    style: TextStyle(color: Color(0xFFC0C9D8))),
-                trailing: const Icon(Icons.chevron_right, color: Color(0xFFE5C98F)),
-                onTap: onBirthChart,
-              ),
-            ),
-            for (final item in later)
-              Card(
-                color: const Color(0xFF17263D).withOpacity(.72),
-                child: ListTile(
-                  leading: const Icon(Icons.auto_awesome_outlined,
-                      color: Color(0xFFB99D68)),
-                  title: Text(item, style: const TextStyle(color: Color(0xFFC0C9D8))),
-                  subtitle: const Text('Wird später ergänzt',
-                      style: TextStyle(color: Color(0xFF8794AA))),
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-}
