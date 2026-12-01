@@ -242,6 +242,12 @@ class _RadixInterpretationPanelState extends State<_RadixInterpretationPanel> {
   InterpretationDepth _depth = InterpretationDepth.detailed;
   final RadixInterpreter _interpreter = const RadixInterpreter();
 
+  String get _depthTitle => switch (_depth) {
+    InterpretationDepth.compact => 'Persönliche Deutung',
+    InterpretationDepth.detailed => 'Ausführliche Deutung',
+    InterpretationDepth.professional => 'Professionelle Deutung',
+  };
+
   @override
   Widget build(BuildContext context) {
     final interpretation = _interpreter.interpret(widget.chart, depth: _depth);
@@ -252,7 +258,7 @@ class _RadixInterpretationPanelState extends State<_RadixInterpretationPanel> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Deine persönliche Deutung', style: TextStyle(color: Color(0xFFE5C98F), fontSize: 19, fontWeight: FontWeight.w600)),
+            Text(_depthTitle, style: TextStyle(color: Color(0xFFE5C98F), fontSize: 19, fontWeight: FontWeight.w600)),
             const SizedBox(height: 6),
             const Text('Wähle, wie tief du in dein Radix eintauchen möchtest.', style: TextStyle(color: Color(0xFFD5CCBD), height: 1.4)),
             const SizedBox(height: 12),
@@ -267,9 +273,9 @@ class _RadixInterpretationPanelState extends State<_RadixInterpretationPanel> {
               ),
               style: const TextStyle(color: Color(0xFFF2E7D2)),
               items: const [
-                DropdownMenuItem(value: InterpretationDepth.compact, child: Text('Kompakt')),
-                DropdownMenuItem(value: InterpretationDepth.detailed, child: Text('Ausführlich')),
-                DropdownMenuItem(value: InterpretationDepth.professional, child: Text('Professionell')),
+                DropdownMenuItem(value: InterpretationDepth.compact, child: Text('Persönliche Deutung')),
+                DropdownMenuItem(value: InterpretationDepth.detailed, child: Text('Ausführliche Deutung')),
+                DropdownMenuItem(value: InterpretationDepth.professional, child: Text('Professionelle Deutung')),
               ],
               onChanged: (value) { if (value != null) setState(() => _depth = value); },
             ),
