@@ -264,3 +264,55 @@ Weitere mögliche Hauptbereiche der Startseite:
 - Bestehende Lizenzprüfung, Ephemeriden-Laufzeit und Berechnung wurden nicht verändert.
 - Visueller Mondhimmel ist derzeit als native Flutter-Grafik/Gradient umgesetzt; endgültige Bildillustration kann später mit lizenzgeklärtem Asset ergänzt werden.
 - Noch offen: CI/Analyse/Tests/Android-Build für diese Umsetzung verifizieren; Begrüßungsdialog auf echten Geräten prüfen; Icon-Raster und Drawer mit Nutzerfeedback verfeinern. Andere Kategorien sind Navigationseinträge/Platzhalter und noch keine implementierten Funktionen.
+
+
+
+## Mensch-Tier-Horoskop – verbindliche emotionale und inhaltliche Leitlinie (01.12.2026)
+
+Diese Funktion ist ausdrücklich **mehr als ein Tierhoroskop oder eine technische Mensch-Tier-Synastrie**. Ihr Herzstück ist die persönliche Deutung des gemeinsamen Lebensabschnitts. Der Nutzer möchte, dass dieser Teil deutlich persönlicher und emotional intensiver wird als die normale Geburtshoroskop-Deutung – berührend, nahbar und im besten Sinne herzzerreißend. Die Texte sollen den Leser emotional erreichen, ohne kitschig, beliebig oder manipulativ zu werden.
+
+### Zwei eigenständige astrologische Ebenen
+- **Tier-Geburtshoroskop:** beschreibt – soweit die vorhandenen Geburtsdaten es zulassen – symbolische Wesenszüge, Bedürfnisse und Eigenarten des Tieres.
+- **Horoskop des gemeinsamen Lebensabschnitts:** betrachtet den Beginn und die Entwicklung der Verbindung (z. B. erste Begegnung, Einzug, Adoption oder Übergabe). Diese Ebene ist kein Ersatz für das Tier-Geburtshoroskop, sondern ein eigenständiger Schwerpunkt und das emotionale Zentrum der Mensch-Tier-Funktion.
+- Geburtsdatum und Datum des gemeinsamen Anfangs müssen getrennt gespeichert, klar bezeichnet und unabhängig voneinander interpretierbar bleiben. Das gemeinsame Anfangsdatum kann alternativ genutzt werden, wenn das Geburtsdatum des Tieres unbekannt ist; wenn beide bekannt sind, sollen beide Ebenen berücksichtigt werden.
+- Tier-Geburtszeit ist optional und in vielen Fällen unbekannt. Geburtsort/-land sind hilfreich, aber es dürfen keine unbekannten Zeiten oder astrologischen Faktoren erfunden werden. Zeitabhängige Faktoren (z. B. Aszendent und Häuser) nur verwenden, wenn die Datengrundlage sie trägt; Unsicherheiten klar kennzeichnen.
+
+### Gegenseitigkeit ist zwingend
+Die Deutung darf nicht nur beschreiben, was der Mensch dem Tier gibt. Sie muss ebenso herausarbeiten, was das Tier dem Menschen schenken könnte – und umgekehrt:
+- Was bietet der Mensch dem Tier: Schutz, Sicherheit, Fürsorge, Freiheit, Geduld, ein Zuhause, Verlässlichkeit?
+- Was schenkt das Tier dem Menschen: Nähe, Trost, Freude, Vertrauen, Ruhe, Halt, einen neuen Lebensrhythmus, das Gefühl nicht allein zu sein?
+- Was entsteht zwischen beiden, das keiner allein mitbringt?
+- Welche Reibungspunkte, Bedürfnisse und Lernaufgaben können im Alltag sichtbar werden?
+Die persönlichen Angaben des Nutzers zu Charakter, Eigenheiten und gemeinsamer Geschichte sollen in die Deutung einfließen und nicht bloß als Datenfelder gespeichert bleiben.
+
+### Namens- und Geschlechtsanpassung
+- Tiername möglichst natürlich und persönlich verwenden, nicht ständig unpersönlich „das Tier“ schreiben.
+- Geschlecht bei der Formulierung berücksichtigen: „er“, „sie“, „Kater“, „Katze“, „Rüde“, „Hündin“ usw., soweit passend und bekannt.
+- Bei unbekanntem Geschlecht neutral und respektvoll formulieren.
+- Grammatik und Bezüge müssen im gesamten Text konsistent bleiben.
+
+### Gewünschter Erzählbogen
+Die gemeinsame Deutung soll sich wie eine persönliche Geschichte entfalten und kann mindestens diese Kapitel enthalten:
+1. **Der Anfang eurer Geschichte** – was der Zeitpunkt eurer Begegnung/des Einzugs symbolisch für den gemeinsamen Weg eröffnet.
+2. **Was ihr euch gegenseitig gebt** – ausdrücklich beide Richtungen betrachten.
+3. **Eure unsichtbare Verbindung** – astrologische Verbindungen und das Gefühl von Vertrautheit/Nähe.
+4. **Was ihr voneinander lernen könnt** – Vertrauen, Geduld, Verantwortung, Loslassen, Nähe und Freiraum.
+5. **Eure gemeinsame Geschichte** – ein persönlicher, emotional starker Abschluss, der die Bedeutung dieser Verbindung würdigt.
+
+Mögliche sensible Themen dürfen behutsam vorkommen, wenn sie aus den Angaben und der Deutung sinnvoll hervorgehen: ein Tier als Halt in einer schwierigen Lebensphase, wieder erlernte Nähe, Trost ohne Worte, die Angst vor einem Abschied und die Endlichkeit gemeinsamer Zeit. Niemals Tod, Lebensdauer oder konkrete Abschiedsereignisse astrologisch vorhersagen oder dem Nutzer eine unbekannte Lebensgeschichte als Tatsache zuschreiben.
+
+### Stilreferenz / gewünschte emotionale Intensität
+Der Nutzer hat ein Beispiel mit Mensch und Kater Gizmo geteilt. Daran wird die gewünschte Richtung deutlich: persönliche kosmische Profile, einfühlsame Beschreibung der unterschiedlichen Wesenszüge, die „Kein-Stress-Zone“, gemeinsame Gemütlichkeit, feine Antennen, kleine Reibungspunkte im Alltag und ein gemeinsames Motto. Das Beispiel dient als Stil- und Intensitätsreferenz, nicht als Quelle für erfundene astrologische Fakten. Insbesondere keine Tier-Sonnenzeichen, Mondzeichen oder chinesischen Tierkreiszeichen aus einem ungefähren Alter oder Charakter ableiten, wenn Geburtsdatum/-daten dafür nicht ausreichen.
+
+Beispiel für die gewünschte Nähe und Wärme (Stilreferenz, kein festes Textbaustein-Muster):
+„Vielleicht kam dieses Tier in dein Leben, ohne dass du damals ahnen konntest, welchen Platz es einmal in deinem Herzen einnehmen würde. Vielleicht waren es zunächst nur kleine gemeinsame Momente. Ein Blick, eine Begrüßung, das leise Gefühl, nicht allein zu sein. Und irgendwann bemerkst du vielleicht, dass dieses Wesen längst mehr geworden ist als ein Begleiter. Es ist Teil deines Alltags, deiner Erinnerungen und deiner Geschichte. Es kennt deine Stimme, deine Gewohnheiten und vielleicht auch jene stillen Momente, in denen du selbst kaum Worte findest. Vielleicht ist genau das eines der schönsten Geschenke eurer Begegnung: Ihr müsst nicht dieselbe Sprache sprechen, um euch nahe zu sein.“
+
+### Qualitätsregeln
+- Deutlich persönlicher, konkreter und emotional intensiver als das normale Geburtshoroskop; keine austauschbaren Standardabsätze.
+- Astrologische Symbolik und tatsächlich eingegebene Beziehungsdetails miteinander verweben. Die Deutung soll nicht nur Faktoren aufzählen.
+- Hypothesen dürfen mutig und berührend formuliert werden („Vielleicht …“, „Es könnte sein …“, „Kennst du das Gefühl …?“), aber unbekannte Erlebnisse oder Eigenschaften nicht als sichere Tatsachen behaupten.
+- Bei starker astrologischer Konvergenz darf die Sprache deutlicher werden; bei unsicherer Datenlage offen und fragend bleiben.
+- Keine erfundenen Geburtsdaten, Zeichen, Häuser, Aspekte, Tierkreiszeichen oder Charaktereigenschaften. Symbolische Deutung klar von gesicherten Eingaben unterscheiden.
+- Die Deutung darf emotional sein, ohne wissenschaftliche Gewissheit, Diagnose oder sichere Zukunftsprognose vorzutäuschen.
+- Das Ende soll persönlich sein und die wechselseitige Bedeutung der Verbindung würdigen – kein generischer Horoskop-Schlusssatz.
+
