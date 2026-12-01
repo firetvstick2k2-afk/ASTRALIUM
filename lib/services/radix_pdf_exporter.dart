@@ -255,7 +255,7 @@ class RadixPdfExporter {
   }
 
   List<pw.Widget> _sectionContent(
-    RadixInterpretationSection section,
+    InterpretationSection section,
     _Palette colors,
   ) {
     final chunks = _splitForPdfPages(section.body.replaceAll(r'\\n', '\n'));
