@@ -501,31 +501,59 @@ class RadixInterpreter {
       final luminary = aspect.firstBodyId == 'sun' || aspect.secondBodyId == 'sun'
           ? 'deine bewusste Ausrichtung'
           : 'deine emotionalen Bedürfnisse';
-      switch (aspect.aspect) {
-        case MajorAspect.square:
-        case MajorAspect.opposition:
-          aspectInsights.add('Der Kontakt zu ${_bodyName(otherId)} kann '
-              'diesen Bereich spürbar fordern. Wenn ${luminary} und '
-              '${personalTheme} in deinem Alltag unterschiedliche '
-              'Richtungen einzuschlagen scheinen, könnte es hilfreich sein, '
-              'nicht sofort eine Seite zu unterdrücken. Nimm dir Zeit, beide '
-              'Bedürfnisse zu erkennen und einen Umgang zu finden, der ihnen '
-              'gerecht wird.');
-        case MajorAspect.conjunction:
-          aspectInsights.add('Der enge Kontakt zu ${_bodyName(otherId)} '
-              'verbindet ${luminary} stark mit ${personalTheme}. Das kann '
-              'diesem Thema viel Gewicht geben. Hilfreich kann sein, bewusst '
-              'zu unterscheiden, was gerade dein eigener Wunsch ist und '
-              'welcher Impuls aus dem verbundenen Themenbereich hinzukommt.');
-        case MajorAspect.sextile:
-        case MajorAspect.trine:
-          aspectInsights.add('Der unterstützende Kontakt zu '
-              '${_bodyName(otherId)} kann dir einen leichter zugänglichen '
-              'Weg eröffnen, ${luminary} mit ${personalTheme} zu verbinden. '
-              'Diese Möglichkeit wird besonders wertvoll, wenn du sie im '
-              'Alltag bewusst nutzt.');
-      }
-    }
+      final isTension = aspect.aspect == MajorAspect.square ||
+          aspect.aspect == MajorAspect.opposition;
+      if (isTension && otherId == 'saturn' &&
+          (aspect.firstBodyId == 'moon' || aspect.secondBodyId == 'moon')) {
+        final saturn = _find(chart, 'saturn');
+        final saturnHouse = saturn == null
+            ? null
+            : _houseOf(saturn.longitudeDegrees, chart.houseCuspsDegrees);
+        final saturnPlace = saturn == null
+            ? ''
+            : ' Saturn steht dabei im Zeichen ${_sign(saturn.longitudeDegrees)}'
+                ${saturnHouse == null ? '' : ' und im ${saturnHouse}. Haus'}.';
+        aspectInsights.add('Deine emotionalen Bedürfnisse und dein Wunsch '
+            'nach Sicherheit treffen auf Themen wie Verantwortung, Grenzen '
+            'und hohe Ansprüche.${saturnPlace} Das kann sich manchmal so '
+            'anfühlen, als müsstest du erst alles erledigen oder im Griff '
+            'haben, bevor du dir Ruhe erlaubst. Eine mögliche Lernbewegung '
+            'liegt darin, Belastung früher wahrzunehmen und Erholung nicht '
+            'erst dann zuzulassen, wenn alles geschafft ist. Verantwortung '
+            'und Selbstfürsorge müssen keine Gegensätze sein.');
+      } else if (isTension && otherId == 'mars' &&
+          (aspect.firstBodyId == 'moon' || aspect.secondBodyId == 'moon')) {
+        aspectInsights.add('Dein Bedürfnis nach emotionaler Sicherheit kann '
+            'mit einem starken Impuls zusammenkommen, sofort zu handeln oder '
+            'dich zu behaupten. In angespannten Momenten könnte es helfen, '
+            'erst wahrzunehmen, was dich innerlich aufwühlt, bevor du reagierst. '
+            'So kann aus unmittelbarem Druck eine bewusstere Entscheidung werden.');
+      } else {
+        switch (aspect.aspect) {
+          case MajorAspect.square:
+          case MajorAspect.opposition:
+            aspectInsights.add('Der Kontakt zu ${_bodyName(otherId)} kann '
+                'diesen Bereich spürbar fordern. Wenn ${luminary} und '
+                '${personalTheme} in deinem Alltag unterschiedliche '
+                'Richtungen einzuschlagen scheinen, könnte es hilfreich sein, '
+                'nicht sofort eine Seite zu unterdrücken. Nimm dir Zeit, beide '
+                'Bedürfnisse zu erkennen und einen Umgang zu finden, der ihnen '
+                'gerecht wird.');
+          case MajorAspect.conjunction:
+            aspectInsights.add('Der enge Kontakt zu ${_bodyName(otherId)} '
+                'verbindet ${luminary} stark mit ${personalTheme}. Das kann '
+                'diesem Thema viel Gewicht geben. Hilfreich kann sein, bewusst '
+                'zu unterscheiden, was gerade dein eigener Wunsch ist und '
+                'welcher Impuls aus dem verbundenen Themenbereich hinzukommt.');
+          case MajorAspect.sextile:
+          case MajorAspect.trine:
+            aspectInsights.add('Der unterstützende Kontakt zu '
+                '${_bodyName(otherId)} kann dir einen leichter zugänglichen '
+                'Weg eröffnen, ${luminary} mit ${personalTheme} zu verbinden. '
+                'Diese Möglichkeit wird besonders wertvoll, wenn du sie im '
+                'Alltag bewusst nutzt.');
+        }
+      }    }
     final dynamicText = aspectInsights.isEmpty
         ? 'Die Grundpfeiler zeigen bereits unterschiedliche Seiten deiner '
             'Persönlichkeit. In den vorliegenden Hauptaspekten findet sich '
