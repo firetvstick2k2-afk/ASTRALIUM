@@ -139,7 +139,6 @@ class _LicenseScreenState extends State<LicenseScreen> {
                     foregroundColor: const Color(0xFFE5C98F),
                     disabledForegroundColor: const Color(0xFFB8C4D6),
                     side: const BorderSide(color: Color(0xFFB99D68)),
-                    disabledSide: const BorderSide(color: Color(0xFF8290A4)),
                   ),
                   onPressed: _busy ? null : _deactivate,
                   icon: const Icon(Icons.logout),
