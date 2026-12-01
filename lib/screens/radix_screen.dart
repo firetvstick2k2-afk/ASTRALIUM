@@ -374,7 +374,7 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
   final GlobalKey _darkWheelKey = GlobalKey();
   final GlobalKey _lightWheelKey = GlobalKey();
   RadixPdfVisualStyle? _style;
-  RadixPdfEdition _edition = RadixPdfEdition.both;
+  RadixPdfEdition _edition = RadixPdfEdition.dark;
   bool _exporting = false;
 
   Future<Uint8List> _captureWheel(GlobalKey key) async {
@@ -395,8 +395,9 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
     setState(() => _exporting = true);
     try {
       await WidgetsBinding.instance.endOfFrame;
-      final darkPng = await _captureWheel(_darkWheelKey);
-      final lightPng = await _captureWheel(_lightWheelKey);
+      final wheelPng = await _captureWheel(
+        _edition == RadixPdfEdition.dark ? _darkWheelKey : _lightWheelKey,
+      );
       final profile = widget.profile;
       final metadata = RadixPdfMetadata(
         name: profile?.name ?? 'Dein Radix',
@@ -411,8 +412,7 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
         metadata: metadata,
         style: style,
         edition: _edition,
-        wheelPngDark: darkPng,
-        wheelPngLight: lightPng,
+        wheelPng: wheelPng,
       );
       if (mounted) Navigator.of(context).pop();
     } catch (error) {
@@ -548,7 +548,6 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
                   ),
                 ),
                 items: const [
-                  DropdownMenuItem(value: RadixPdfEdition.both, child: Text('Beide Ausgaben (dunkel + hell)')),
                   DropdownMenuItem(value: RadixPdfEdition.dark, child: Text('Nur dunkle Ausgabe')),
                   DropdownMenuItem(value: RadixPdfEdition.light, child: Text('Nur helle Druckausgabe')),
                 ],
