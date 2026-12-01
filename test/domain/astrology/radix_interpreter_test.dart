@@ -58,6 +58,51 @@ void main() {
     expect(section.body, isNot(contains('Der Winkel beschreibt eine symbolische Beziehung')));
   });
 
+  test('chart-wide synthesis groups factors with multiple actual aspect links', () {
+    final networkChart = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'sun', longitudeDegrees: 10),
+        CelestialPosition(bodyId: 'moon', longitudeDegrees: 100),
+        CelestialPosition(bodyId: 'mars', longitudeDegrees: 130),
+      ],
+      aspects: const [
+        CalculatedAspect(
+          firstBodyId: 'sun',
+          secondBodyId: 'moon',
+          aspect: MajorAspect.square,
+          exactAngleDegrees: 90,
+          actualSeparationDegrees: 90,
+          orbDegrees: 0,
+        ),
+        CalculatedAspect(
+          firstBodyId: 'sun',
+          secondBodyId: 'mars',
+          aspect: MajorAspect.trine,
+          exactAngleDegrees: 120,
+          actualSeparationDegrees: 120,
+          orbDegrees: 0,
+        ),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+      houseCuspsDegrees: const [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330],
+      requestedHouseSystem: 'Whole Sign',
+      effectiveHouseSystem: 'Whole Sign',
+    );
+
+    final result = interpreter.interpret(networkChart);
+    final synthesis = result.sections.firstWhere(
+      (section) => section.title == 'Verknüpfte Themenfelder',
+    );
+    expect(synthesis.body, contains('Sonne im Zeichen Widder'));
+    expect(synthesis.body, contains('Mond im Zeichen Krebs'));
+    expect(synthesis.body, contains('Mars im Zeichen Löwe'));
+    expect(synthesis.body, contains('Quadrat'));
+    expect(synthesis.body, contains('Trigon'));
+    expect(synthesis.body, contains('mehrfach in das Aspektgefüge eingebunden'));
+  });
+
   test('detailed interpretation uses calculated signs and house placement', () {
     final result = interpreter.interpret(chart);
     expect(result.sections.any((s) => s.title == 'Persönliche Grundsignatur'), isTrue);
