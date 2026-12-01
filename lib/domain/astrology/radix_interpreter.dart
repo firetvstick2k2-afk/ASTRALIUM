@@ -863,8 +863,6 @@ class RadixInterpreter {
           (house == null ? '' : ' und im ' + house.toString() + '. Haus');
     }
 
-    final firstPlacement = placement(aspect.firstBodyId);
-    final secondPlacement = placement(aspect.secondBodyId);
     final relationship = switch (aspect.aspect) {
       MajorAspect.conjunction =>
         'Beide Funktionen treten eng miteinander auf. ' + firstTheme +
@@ -880,17 +878,23 @@ class RadixInterpreter {
         'Zwischen ' + firstTheme + ' und ' + secondTheme +
             ' kann ein vergleichsweise natürlicher Zugang entstehen. Das Zusammenspiel fällt möglicherweise leichter und bietet eine Ressource, auf die du zurückgreifen kannst. Gerade das Vertraute verdient Aufmerksamkeit, damit eine Begabung nicht unbewusst ungenutzt bleibt.',
       MajorAspect.opposition =>
-        ' ' + firstTheme + ' und ' + secondTheme +
+        firstTheme + ' und ' + secondTheme +
             ' machen zwei unterschiedliche Pole sichtbar. Je nach Situation kann einmal die eine, dann die andere Seite mehr Raum beanspruchen. Entwicklung entsteht hier nicht dadurch, einen Pol zu besiegen, sondern beide Bedürfnisse wahrzunehmen und einen tragfähigen Ausgleich zu gestalten.',
     };
+    final aspectPhrase = switch (aspect.aspect) {
+      MajorAspect.conjunction => 'in einer Konjunktion',
+      MajorAspect.sextile => 'in einem Sextil',
+      MajorAspect.square => 'in einem Quadrat',
+      MajorAspect.trine => 'in einem Trigon',
+      MajorAspect.opposition => 'in einer Opposition',
+    };
 
-    return firstName + firstPlacement + ' bilden ' +
-        _aspectArticle(aspect.aspect) + ' ' + aspect.aspect.displayName +
-        ' zu ' + secondName + secondPlacement + ' (' +
+    return firstName + placement(aspect.firstBodyId) + ' und ' +
+        secondName + placement(aspect.secondBodyId) + ' stehen ' +
+        aspectPhrase + ' zueinander (' +
         aspect.orbDegrees.toStringAsFixed(2) + '° Orb). ' +
         relationship;
   }
-
   int? _houseOf(double longitude, List<double> cusps) {
     if (cusps.length != 12) return null;
     for (var i = 0; i < 12; i++) {
