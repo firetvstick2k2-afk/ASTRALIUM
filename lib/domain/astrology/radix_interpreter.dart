@@ -679,7 +679,7 @@ class RadixInterpreter {
     return InterpretationSection(
       title: 'Ein Blick auf deine Wurzeln',
       subtitle: 'Herkunft, Geborgenheit und das, was dich geprägt haben könnte',
-      body: paragraphs.join('\\n\\n'),
+      body: paragraphs.join('\n\n'),
     );
   }
 
@@ -737,7 +737,7 @@ class RadixInterpreter {
     return InterpretationSection(
       title: 'Dein Weg nach vorn',
       subtitle: 'Was du mitnehmen und worauf du dich ausrichten kannst',
-      body: paragraphs.join('\\n\\n'),
+      body: paragraphs.join('\n\n'),
     );
   }
 
