@@ -48,8 +48,18 @@ class AnimalCompanion {
       };
 
   String get genderedLabel => switch (sex) {
-        AnimalSex.male => species.toLowerCase() == 'katze' ? 'Kater' : species,
-        AnimalSex.female => species.toLowerCase() == 'katze' ? 'Katze' : species,
+        AnimalSex.male => switch (species.toLowerCase()) {
+          'katze' => 'Kater',
+          'hund' => 'Rüde',
+          'pferd' => 'Hengst',
+          _ => species,
+        },
+        AnimalSex.female => switch (species.toLowerCase()) {
+          'katze' => 'Katze',
+          'hund' => 'Hündin',
+          'pferd' => 'Stute',
+          _ => species,
+        },
         AnimalSex.unknown => species,
       };
 
@@ -74,8 +84,12 @@ class AnimalCompanion {
       };
 
   factory AnimalCompanion.fromJson(Map<String, dynamic> json) {
-    T enumValue<T extends Enum>(List<T> values, Object? raw, T fallback) =>
-        values.where((value) => value.name == raw).firstOrNull ?? fallback;
+    T enumValue<T extends Enum>(List<T> values, Object? raw, T fallback) {
+      for (final value in values) {
+        if (value.name == raw) return value;
+      }
+      return fallback;
+    }
     DateTime? date(Object? value) =>
         value is String && value.isNotEmpty ? DateTime.tryParse(value) : null;
     return AnimalCompanion(
