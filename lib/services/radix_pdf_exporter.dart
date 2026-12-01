@@ -22,14 +22,14 @@ enum RadixPdfEdition { dark, light, both }
 class RadixPdfMetadata {
   const RadixPdfMetadata({
     required this.name,
-    required this.birthDate,
+    this.birthDate,
     this.birthTime,
     this.birthPlace,
     this.birthTimeApproximate = false,
   });
 
   final String name;
-  final DateTime birthDate;
+  final DateTime? birthDate;
   final String? birthTime;
   final String? birthPlace;
   final bool birthTimeApproximate;
@@ -204,7 +204,7 @@ class RadixPdfExporter {
           _sectionTitle('Deine Geburtsdaten', colors),
           _dataTable([
             ['Name', metadata.name],
-            ['Geburtsdatum', _date(metadata.birthDate)],
+            if (metadata.birthDate != null) ['Geburtsdatum', _date(metadata.birthDate!)],
             if (metadata.birthTime != null)
               ['Geburtszeit', '${metadata.birthTime}${metadata.birthTimeApproximate ? ' (ungefähr)' : ''}'],
             if (metadata.birthPlace != null && metadata.birthPlace!.isNotEmpty)
@@ -357,7 +357,7 @@ class RadixPdfExporter {
       );
 
   String _birthLine(RadixPdfMetadata metadata) {
-    final values = <String>[_date(metadata.birthDate)];
+    final values = <String>[];\n    if (metadata.birthDate != null) values.add(_date(metadata.birthDate!));
     if (metadata.birthTime != null) values.add(metadata.birthTime!);
     if (metadata.birthPlace != null && metadata.birthPlace!.isNotEmpty) values.add(metadata.birthPlace!);
     return values.join(' · ');
