@@ -199,16 +199,6 @@ class RadixPdfExporter {
         header: (context) => _header(colors, 'DEIN RADIX'),
         footer: (context) => _footer(colors, context),
         build: (context) => [
-          _sectionTitle('Deine Geburtsdaten', colors),
-          _dataTable([
-            ['Name', metadata.name],
-            if (metadata.birthDate != null) ['Geburtsdatum', _date(metadata.birthDate!)],
-            if (metadata.birthTime != null)
-              ['Geburtszeit', '${metadata.birthTime}${metadata.birthTimeApproximate ? ' (ungefähr)' : ''}'],
-            if (metadata.birthPlace != null && metadata.birthPlace!.isNotEmpty)
-              ['Geburtsort', metadata.birthPlace!],
-          ], colors),
-          pw.SizedBox(height: 18),
           _sectionTitle('Berechnungsgrundlage', colors),
           _dataTable([
             ['Ephemeriden-Engine', '${chart.engineId} ${chart.engineVersion}'],
@@ -243,8 +233,8 @@ class RadixPdfExporter {
                   ],
                   pw.SizedBox(height: 6),
                   pw.Text(
-                    section.body,
-                    style: pw.TextStyle(color: colors.foreground, fontSize: 9.5, lineSpacing: 3.2),
+                    section.body.replaceAll(r'\\n', '\n'),
+                    style: pw.TextStyle(color: colors.foreground, fontSize: 10.5, lineSpacing: 4),
                   ),
                 ],
               ),
@@ -276,7 +266,7 @@ class RadixPdfExporter {
             _dataTable([
               for (final aspect in chart.aspects)
                 [
-                  '${_bodyName(aspect.firstBodyId)} – ${_bodyName(aspect.secondBodyId)}',
+                  '${_bodyName(aspect.firstBodyId)} mit ${_bodyName(aspect.secondBodyId)}',
                   '${aspect.aspect.displayName} · Orb ${aspect.orbDegrees.toStringAsFixed(2)}°',
                 ],
             ], colors),
@@ -344,7 +334,7 @@ class RadixPdfExporter {
                       rows[i][column],
                       style: pw.TextStyle(
                         color: column == 0 ? colors.muted : colors.foreground,
-                        fontSize: 8.5,
+                        fontSize: 9.5,
                         fontWeight: column == 0 ? pw.FontWeight.normal : pw.FontWeight.bold,
                       ),
                     ),
@@ -356,11 +346,23 @@ class RadixPdfExporter {
 
   String _birthLine(RadixPdfMetadata metadata) {
     final values = <String>[];
-    if (metadata.birthDate != null) values.add(_date(metadata.birthDate!));
-    if (metadata.birthTime != null) values.add(metadata.birthTime!);
-    if (metadata.birthPlace != null && metadata.birthPlace!.isNotEmpty) values.add(metadata.birthPlace!);
-    return values.join(' · ');
+    if (metadata.birthDate != null) {
+      final date = metadata.birthDate!;
+      values.add('Geboren am ${date.day}. ${_monthName(date.month)} ${date.year}');
+    }
+    if (metadata.birthTime != null) {
+      values.add('gegen ${metadata.birthTime} Uhr');
+    }
+    if (metadata.birthPlace != null && metadata.birthPlace!.isNotEmpty) {
+      values.add('in ${metadata.birthPlace}');
+    }
+    return values.join(' ');
   }
+
+  String _monthName(int month) => const [
+    'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
+    'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember',
+  ][month - 1];
 
   String _date(DateTime date) =>
       '${date.day.toString().padLeft(2, '0')}.${date.month.toString().padLeft(2, '0')}.${date.year}';
@@ -383,8 +385,10 @@ class RadixPdfExporter {
     'uranus' => 'Uranus',
     'neptune' => 'Neptun',
     'pluto' => 'Pluto',
-    'north_node_mean' || 'north_node_true' => 'Mondknoten',
-    'lilith_mean' || 'lilith_osculating' => 'Lilith',
+    'north_node_mean' => 'Mondknoten (mittel)',
+    'north_node_true' => 'Mondknoten (wahr)',
+    'lilith_mean' => 'Lilith (mittel)',
+    'lilith_osculating' => 'Lilith (osculierend)',
     'chiron' => 'Chiron',
     'ceres' => 'Ceres',
     'pallas' => 'Pallas',
