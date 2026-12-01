@@ -436,3 +436,12 @@ Bei „Jupiter im Löwen im 12. Haus“ darf ASTRALIUM nicht bei einer allgemein
 - Die konkrete Auswertung soll ausführlich, verständlich und direkt sein – ohne ständige theoretische Vorbehalte oder wiederholte Standardfloskeln. Unsicherheit wird nur dort benannt, wo sie aufgrund der tatsächlichen Datenlage besteht.
 
 **Status:** Fachliche Anforderung und Qualitätsziel verbindlich dokumentiert. Eine vollständige horoskopweite Synthese ist damit noch nicht als implementiert oder getestet zu verstehen. Nächster Schritt ist die Prüfung der bestehenden Datenmodelle und Interpretationslogik auf `development`, anschließend ein schrittweiser Ausbau mit Regressionstests und verifiziertem GitHub-Actions-Lauf.
+
+
+## Build-Korrektur – ungenutzte Aspect-Hilfsfunktion (01.12.2026)
+
+- Der Analyze-Fehler `unused_element` in `lib/domain/astrology/radix_interpreter.dart` wurde behoben.
+- Die ausschließlich deklarierte und nirgends verwendete private Methode `_aspectArticle` wurde entfernt; die bestehende Aspektinterpretation bleibt unverändert.
+- Code-Commit: `1019bc08475c5cb390fc4b805db666ac41ed2394`.
+- Der Commit über die GitHub-Inhalts-API hat keinen neuen Actions-Lauf ausgelöst. Diese Handoff-Aktualisierung dient zugleich als regulärer Push-Trigger für die CI-Prüfung.
+- Ausstehend: Analyze, Tests und Android-Build anhand des neuen Actions-Laufs verifizieren.
