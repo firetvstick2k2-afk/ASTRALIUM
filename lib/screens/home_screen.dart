@@ -210,6 +210,17 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
     );
   }
 
+  void _openAnimalProfileCreate() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => animal.AnimalCompanionsScreen(
+          runtime: widget.runtime,
+          openCreateOnStart: true,
+        ),
+      ),
+    );
+  }
+
   void _openAnimalHoroscope() {
     Navigator.of(context).push(
       MaterialPageRoute(
@@ -237,6 +248,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
       backgroundColor: const Color(0xFF0B1424),
       drawer: _AstraliumDrawer(
         onProfiles: _openProfiles,
+        onAnimalProfileCreate: _openAnimalProfileCreate,
         onBirthChart: _openProfiles,
         onAnimalHoroscope: _openAnimalHoroscope,
         onSettings: _openSettings,
@@ -525,6 +537,7 @@ class _WelcomePanel extends StatelessWidget {
 class _AstraliumDrawer extends StatelessWidget {
   const _AstraliumDrawer({
     required this.onProfiles,
+    required this.onAnimalProfileCreate,
     required this.onBirthChart,
     required this.onAnimalHoroscope,
     required this.onSettings,
@@ -532,6 +545,7 @@ class _AstraliumDrawer extends StatelessWidget {
   });
 
   final VoidCallback onProfiles;
+  final VoidCallback onAnimalProfileCreate;
   final VoidCallback onBirthChart;
   final VoidCallback onAnimalHoroscope;
   final VoidCallback onSettings;
@@ -564,13 +578,33 @@ class _AstraliumDrawer extends StatelessWidget {
                 ],
               ),
             ),
-            ListTile(
+            ExpansionTile(
               leading: const Icon(Icons.person_add_alt_1, color: Color(0xFFE5C98F)),
               title: const Text('Profile anlegen', style: TextStyle(color: Color(0xFFF2E7D2))),
-              onTap: () {
-                Navigator.pop(context);
-                onProfiles();
-              },
+              iconColor: const Color(0xFFE5C98F),
+              collapsedIconColor: const Color(0xFFC0C9D8),
+              children: [
+                ListTile(
+                  contentPadding: const EdgeInsets.only(left: 72, right: 16),
+                  leading: const Icon(Icons.person_add_alt_1, color: Color(0xFFD8BD83), size: 20),
+                  title: const Text('Menschenprofil anlegen',
+                      style: TextStyle(color: Color(0xFFE5E0D6))),
+                  onTap: () {
+                    Navigator.pop(context);
+                    onProfiles();
+                  },
+                ),
+                ListTile(
+                  contentPadding: const EdgeInsets.only(left: 72, right: 16),
+                  leading: const Icon(Icons.pets, color: Color(0xFFD8BD83), size: 20),
+                  title: const Text('Tierprofil anlegen',
+                      style: TextStyle(color: Color(0xFFE5E0D6))),
+                  onTap: () {
+                    Navigator.pop(context);
+                    onAnimalProfileCreate();
+                  },
+                ),
+              ],
             ),
             ExpansionTile(
               leading: const Icon(Icons.auto_awesome, color: Color(0xFFE5C98F)),
