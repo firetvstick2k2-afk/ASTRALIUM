@@ -505,8 +505,13 @@ class RadixInterpreter {
           aspect.aspect == MajorAspect.opposition;
 
       if (hasSun && hasMoon) {
+        final luminaryLink = aspect.aspect == MajorAspect.opposition
+            ? 'stehen sich in deinem Radix gegenüber'
+            : aspect.aspect == MajorAspect.conjunction
+                ? 'sind in deinem Radix eng miteinander verbunden'
+                : 'bilden in deinem Radix ' + aspect.aspect.displayName;
         aspectInsights.add(
-          'Sonne und Mond stehen sich in deinem Radix gegenüber. Das kann '
+          'Sonne und Mond ' + luminaryLink + '. Das kann '
           'einen inneren Wechsel zwischen dem Wunsch, deinen eigenen Weg zu '
           'gehen, und dem Bedürfnis nach unmittelbarer emotionaler Resonanz '
           'beschreiben. Vielleicht kennst du Situationen, in denen du genau '
