@@ -494,53 +494,6 @@ class _WelcomePanel extends StatelessWidget {
   }
 }
 
-class _HomeCategory extends StatelessWidget {
-  const _HomeCategory({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: const Color(0xFF17263D).withOpacity(.88),
-      borderRadius: BorderRadius.circular(18),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(18),
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: const Color(0xFFB99D68).withOpacity(.38)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(icon, color: const Color(0xFFE5C98F), size: 29),
-              const Spacer(),
-              Text(title,
-                  style: const TextStyle(color: Color(0xFFF2E7D2), fontWeight: FontWeight.w700)),
-              const SizedBox(height: 4),
-              Text(subtitle,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: Color(0xFFC0C9D8), fontSize: 11, height: 1.3)),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _AstraliumDrawer extends StatelessWidget {
   const _AstraliumDrawer({
     required this.onProfiles,
