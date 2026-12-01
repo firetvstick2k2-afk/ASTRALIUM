@@ -5,7 +5,7 @@ import 'package:horoskopium/main.dart';
 import 'package:horoskopium/services/tsl1_license_service.dart';
 
 void main() {
-  testWidgets('Astralium home screen renders its main categories',
+  testWidgets('Astralium home screen shows rotating astrology knowledge',
       (tester) async {
     SharedPreferences.setMockInitialValues({
       'astralium.home.first_name': 'Alex',
@@ -20,12 +20,8 @@ void main() {
 
     expect(find.text('ASTRALIUM'), findsOneWidget);
     expect(find.text('DEIN WEG DURCH DIE STERNENWELT'), findsOneWidget);
-    expect(find.text('Horoskope'), findsOneWidget);
-    expect(find.text('Mundanastrologie'), findsOneWidget);
-    expect(find.text('Mond & Zyklen'), findsOneWidget);
-    expect(find.text('Astrologie-Wissen'), findsOneWidget);
-    expect(find.text('Astrogeografie'), findsOneWidget);
-    expect(find.text('Planeten & Transite'), findsOneWidget);
+    expect(find.text('WUSSTEST DU?!'), findsOneWidget);
+    expect(find.text('Lilith – der Schwarze Mond'), findsOneWidget);
   });
 }
 
