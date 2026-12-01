@@ -169,7 +169,7 @@ class RadixInterpreter {
         if (house != null) body += ' Im ' + house.toString() + '. Haus richtet sich dieser Themenbereich besonders auf ' + _houses[house - 1] + '.';
         if (p.isRetrograde) body += ' Die Position ist als rückläufig markiert; astrologisch wird dies häufig als stärker nach innen gerichtete oder überprüfende Ausdrucksweise gelesen.';
         if (depth == InterpretationDepth.professional) {
-          body += '\\n\\nPersönliche Reflexionsfrage: ' + _reflectionPrompt(p.bodyId);
+          body += '\n\nPersönliche Reflexionsfrage: ' + _reflectionPrompt(p.bodyId);
         }
         sections.add(InterpretationSection(title: title, subtitle: _roles[p.bodyId], body: body));
       }
