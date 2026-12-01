@@ -22,6 +22,8 @@ void main() {
     expect(find.text('DEIN WEG DURCH DIE STERNENWELT'), findsOneWidget);
     expect(find.text('WUSSTEST DU?!'), findsOneWidget);
     expect(find.text('Lilith – der Schwarze Mond'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 45));
+    expect(find.text('Lilith – der Schwarze Mond'), findsOneWidget);
   });
 }
 
