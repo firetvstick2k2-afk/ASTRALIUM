@@ -179,6 +179,7 @@ class RadixScreen extends StatelessWidget {
               ),
                 ],
               ),
+            ],
             if (chart != null) ...[
               const SizedBox(height: 12),
               _RadixInterpretationPanel(
