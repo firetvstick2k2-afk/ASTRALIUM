@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -9,6 +8,8 @@ import '../services/tsl1_license_service.dart';
 import '../screens/profiles_screen.dart';
 import '../screens/settings_screen.dart';
 import '../widgets/cosmic_background.dart';
+
+final RouteObserver<ModalRoute<void>> astraliumRouteObserver = RouteObserver<ModalRoute<void>>();
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -24,7 +25,7 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends State<HomeScreen> with RouteAware {
   static const _nameKey = 'astralium.home.first_name';
   static const _addressKey = 'astralium.home.address_form';
   static const _lastGreetingKey = 'astralium.home.last_greeting';
@@ -33,6 +34,8 @@ class _HomeScreenState extends State<HomeScreen> {
   String _addressForm = 'neutral';
   int _greetingIndex = 0;
   bool _loading = true;
+  int _wisdomVisit = 0;
+  ModalRoute<void>? _observedRoute;
 
   static const _greetings = <_Greeting>[
     _Greeting('Sternenwanderin ✨', 'Sternenwanderer ✨', 'Der Mond bewahrt die Geheimnisse der Nacht – und die Sterne laden dich ein, deine eigene Geschichte zu entdecken.'),
@@ -47,6 +50,28 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _loadWelcome();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route != null && route != _observedRoute) {
+      if (_observedRoute != null) astraliumRouteObserver.unsubscribe(this);
+      _observedRoute = route;
+      astraliumRouteObserver.subscribe(this, route);
+    }
+  }
+
+  @override
+  void didPopNext() {
+    if (mounted) setState(() => _wisdomVisit++);
+  }
+
+  @override
+  void dispose() {
+    astraliumRouteObserver.unsubscribe(this);
+    super.dispose();
   }
 
   Future<void> _loadWelcome() async {
@@ -251,7 +276,10 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ),
                           const SizedBox(height: 14),
-                          const _AstrologyWisdomCard(),
+                          _AstrologyWisdomCard(
+                            key: ValueKey(_wisdomVisit),
+                            initialIndex: _wisdomVisit,
+                          ),
                           const SizedBox(height: 22),
                           const Center(
                             child: Text(
@@ -276,7 +304,9 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 class _AstrologyWisdomCard extends StatefulWidget {
-  const _AstrologyWisdomCard();
+  const _AstrologyWisdomCard({super.key, required this.initialIndex});
+
+  final int initialIndex;
 
   @override
   State<_AstrologyWisdomCard> createState() => _AstrologyWisdomCardState();
@@ -322,19 +352,12 @@ class _AstrologyWisdomCardState extends State<_AstrologyWisdomCard> {
       'Jupiter symbolisiert Wachstum, Zuversicht, Sinnsuche und den Wunsch, den eigenen Horizont zu erweitern.'),
   ];
 
-  int _index = 0;
-  Timer? _timer;
+  late int _index;
 
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(const Duration(seconds: 14), (_) => _next());
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
+    _index = widget.initialIndex % _facts.length;
   }
 
   void _next() => setState(() => _index = (_index + 1) % _facts.length);
