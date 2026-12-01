@@ -38,6 +38,7 @@ class AstraliumApp extends StatelessWidget {
       supportedLocales: const [Locale('de', 'DE')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       debugShowCheckedModeBanner: false,
+      navigatorObservers: [astraliumRouteObserver],
       builder: (context, child) => AnimatedBuilder(
         animation: licenseService,
         builder: (context, _) {
