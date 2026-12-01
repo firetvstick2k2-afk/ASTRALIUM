@@ -371,42 +371,49 @@ class _RadixPdfExportDialog extends StatefulWidget {
 }
 
 class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
-  final GlobalKey _darkWheelKey = GlobalKey();
-  final GlobalKey _lightWheelKey = GlobalKey();
-  final PageController _previewController = PageController();
+  final GlobalKey _wheelKey = GlobalKey();
   RadixPdfVisualStyle? _style;
   RadixPdfEdition _edition = RadixPdfEdition.dark;
   bool _exporting = false;
+  double _progress = 0;
+  String _progressMessage = 'Bereite Export vor …';
 
-  Future<Uint8List> _captureWheel(GlobalKey key) async {
-    final renderObject = key.currentContext?.findRenderObject();
+  void _reportProgress(double value, String message) {
+    if (!mounted) return;
+    setState(() {
+      _progress = value;
+      _progressMessage = message;
+    });
+  }
+
+  Future<Uint8List> _captureWheel() async {
+    final renderObject = _wheelKey.currentContext?.findRenderObject();
     if (renderObject is! RenderRepaintBoundary) {
       throw StateError('Die Radix-Vorschau konnte nicht vorbereitet werden.');
     }
-    final image = await renderObject.toImage(pixelRatio: 4);
-    final data = await image.toByteData(format: ui.ImageByteFormat.png);
-    image.dispose();
-    if (data == null) throw StateError('Die Radix-Grafik konnte nicht exportiert werden.');
-    return data.buffer.asUint8List();
+    final image = await renderObject.toImage(pixelRatio: 2);
+    try {
+      final data = await image.toByteData(format: ui.ImageByteFormat.png);
+      if (data == null) throw StateError('Die Radix-Grafik konnte nicht exportiert werden.');
+      return data.buffer.asUint8List();
+    } finally {
+      image.dispose();
+    }
   }
 
   Future<void> _export() async {
     final style = _style;
     if (style == null || _exporting) return;
-    setState(() => _exporting = true);
+    setState(() {
+      _exporting = true;
+      _progress = 0.08;
+      _progressMessage = 'Radix-Grafik wird vorbereitet …';
+    });
     try {
-      final targetPage = _edition == RadixPdfEdition.dark ? 0 : 1;
-      if (_previewController.hasClients) {
-        await _previewController.animateToPage(
-          targetPage,
-          duration: const Duration(milliseconds: 220),
-          curve: Curves.easeInOut,
-        );
-      }
       await WidgetsBinding.instance.endOfFrame;
-      final wheelPng = await _captureWheel(
-        _edition == RadixPdfEdition.dark ? _darkWheelKey : _lightWheelKey,
-      );
+      final wheelPng = await _captureWheel();
+      _reportProgress(0.28, 'Radix-Daten werden zusammengestellt …');
+      await Future<void>.delayed(Duration.zero);
       final profile = widget.profile;
       final metadata = RadixPdfMetadata(
         name: profile?.name ?? 'Dein Radix',
@@ -422,6 +429,7 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
         style: style,
         edition: _edition,
         wheelPng: wheelPng,
+        onProgress: _reportProgress,
       );
       if (mounted) Navigator.of(context).pop();
     } catch (error) {
@@ -429,14 +437,12 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('PDF-Export fehlgeschlagen: $error')),
       );
-      setState(() => _exporting = false);
+      setState(() {
+        _exporting = false;
+        _progress = 0;
+        _progressMessage = 'Bereite Export vor …';
+      });
     }
-  }
-
-  @override
-  void dispose() {
-    _previewController.dispose();
-    super.dispose();
   }
 
   @override
@@ -462,31 +468,23 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
               const SizedBox(height: 12),
               SizedBox(
                 height: 236,
-                child: PageView(
-                  controller: _previewController,
-                  children: [
-                    _RadixPreviewPage(
-                      label: 'DUNKLE AUSGABE',
-                      background: const Color(0xFF0B1424),
-                      wheelKey: _darkWheelKey,
-                      chart: widget.chart,
-                      style: previewStyle,
-                    ),
-                    _RadixPreviewPage(
-                      label: 'DRUCKAUSGABE',
-                      background: const Color(0xFFFAF9F6),
-                      wheelKey: _lightWheelKey,
-                      chart: widget.chart,
-                      style: previewStyle,
-                      light: true,
-                    ),
-                  ],
+                child: _RadixPreviewPage(
+                  label: _edition == RadixPdfEdition.dark
+                      ? 'DUNKLE AUSGABE'
+                      : 'DRUCKAUSGABE',
+                  background: _edition == RadixPdfEdition.dark
+                      ? const Color(0xFF0B1424)
+                      : const Color(0xFFFAF9F6),
+                  wheelKey: _wheelKey,
+                  chart: widget.chart,
+                  style: previewStyle,
+                  light: _edition == RadixPdfEdition.light,
                 ),
               ),
               const SizedBox(height: 4),
               const Center(
                 child: Text(
-                  'Wische seitlich zwischen dunkler und druckfreundlicher Ansicht',
+                  'Die Vorschau passt sich deiner gewählten PDF-Ausgabe an.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Color(0xFFB8B0A2), fontSize: 10),
                 ),
@@ -546,6 +544,15 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
                 Text(
                   _style!.description,
                   style: const TextStyle(color: Color(0xFFB8B0A2), fontSize: 11),
+                ),
+              ],
+              if (_exporting) ...[
+                const SizedBox(height: 12),
+                LinearProgressIndicator(value: _progress),
+                const SizedBox(height: 7),
+                Text(
+                  _progressMessage,
+                  style: const TextStyle(color: Color(0xFFD5CCBD), fontSize: 12),
                 ),
               ],
               const SizedBox(height: 16),
