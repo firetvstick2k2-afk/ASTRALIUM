@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
@@ -17,7 +16,7 @@ class RadixExportLogger {
     record('Release-Modus: ${kReleaseMode ? 'ja' : 'nein'}');
     record('Dart-Produktionsmodus: ${kProfileMode ? 'Profil' : 'normal'}');
     recordMemory('Logger initialisiert');
-    final views = WidgetsBinding.instance.platformDispatcher.views;
+    final views = WidgetsBinding.instance.platformDispatcher.views.toList(growable: false);
     record('Anzahl Display-Views: ${views.length}');
     for (var i = 0; i < views.length; i++) {
       final view = views[i];
@@ -93,11 +92,10 @@ class RadixExportLogger {
     recordMemory('vor Log-Speicherung');
     final stamp = DateTime.now().toIso8601String().replaceAll(':', '-');
     final bytes = Uint8List.fromList(utf8.encode(_buffer.toString()));
-    final path = await FilePicker.platform.saveFile(
+    final path = await FilePicker.saveFile(
       dialogTitle: 'ASTRALIUM-Diagnose-Log speichern',
       fileName: 'ASTRALIUM_Radix_Export_Log_$stamp.txt',
-      type: FileType.custom,
-      allowedExtensions: const ['txt'],
+      mimeType: 'text/plain',
       bytes: bytes,
     );
     if (path != null) {
