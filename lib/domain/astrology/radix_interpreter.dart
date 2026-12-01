@@ -511,8 +511,9 @@ class RadixInterpreter {
             : _houseOf(saturn.longitudeDegrees, chart.houseCuspsDegrees);
         final saturnPlace = saturn == null
             ? ''
-            : ' Saturn steht dabei im Zeichen ${_sign(saturn.longitudeDegrees)}'
-                ${saturnHouse == null ? '' : ' und im ${saturnHouse}. Haus'}.';
+            : ' Saturn steht dabei im Zeichen ${_sign(saturn.longitudeDegrees)}' +
+                (saturnHouse == null ? '' : ' und im ${saturnHouse}. Haus') +
+                '.';
         aspectInsights.add('Deine emotionalen Bedürfnisse und dein Wunsch '
             'nach Sicherheit treffen auf Themen wie Verantwortung, Grenzen '
             'und hohe Ansprüche.${saturnPlace} Das kann sich manchmal so '
@@ -553,7 +554,8 @@ class RadixInterpreter {
                 'Diese Möglichkeit wird besonders wertvoll, wenn du sie im '
                 'Alltag bewusst nutzt.');
         }
-      }    }
+      }
+    }
     final dynamicText = aspectInsights.isEmpty
         ? 'Die Grundpfeiler zeigen bereits unterschiedliche Seiten deiner '
             'Persönlichkeit. In den vorliegenden Hauptaspekten findet sich '
