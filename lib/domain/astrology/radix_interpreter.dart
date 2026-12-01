@@ -300,9 +300,9 @@ class RadixInterpreter {
         sections.add(InterpretationSection(
           title: 'Aspekte und innere Dynamik',
           subtitle: chart.aspects.length.toString() + ' berechnete Hauptaspekte',
-          body: chart.aspects.map((aspect) => _aspectText(aspect, chart)).join('\\n\\n') +
+          body: chart.aspects.map((aspect) => _aspectText(aspect, chart)).join('\n\n') +
               (depth == InterpretationDepth.professional
-                  ? '\\n\\nDie Aspektdeutungen verbinden die tatsächlichen Zeichen- und – sofern vollständig berechnet – Hausstellungen der beteiligten Faktoren. Die Symbolik beschreibt mögliche Dynamiken, keine festgelegten Ereignisse.'
+                  ? '\n\nDie Aspektdeutungen verbinden die tatsächlichen Zeichen- und – sofern vollständig berechnet – Hausstellungen der beteiligten Faktoren. Die Symbolik beschreibt mögliche Dynamiken, keine festgelegten Ereignisse.'
                   : ''),
         ));
       }
