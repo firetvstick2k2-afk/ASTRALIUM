@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../infrastructure/ephemeris/ephemeris_runtime.dart';
 import '../services/tsl1_license_service.dart';
 import '../screens/profiles_screen.dart';
+import '../screens/animal_companions_screen.dart';
 import '../screens/settings_screen.dart';
 import '../widgets/cosmic_background.dart';
 
@@ -209,6 +210,14 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
     );
   }
 
+  void _openAnimalHoroscope() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => AnimalCompanionsScreen(runtime: widget.runtime),
+      ),
+    );
+  }
+
   void _openSettings() {
     Navigator.of(context).push(
       MaterialPageRoute(
@@ -229,6 +238,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
       drawer: _AstraliumDrawer(
         onProfiles: _openProfiles,
         onBirthChart: _openProfiles,
+        onAnimalHoroscope: _openAnimalHoroscope,
         onSettings: _openSettings,
         onEditWelcome: _editWelcome,
       ),
@@ -516,12 +526,14 @@ class _AstraliumDrawer extends StatelessWidget {
   const _AstraliumDrawer({
     required this.onProfiles,
     required this.onBirthChart,
+    required this.onAnimalHoroscope,
     required this.onSettings,
     required this.onEditWelcome,
   });
 
   final VoidCallback onProfiles;
   final VoidCallback onBirthChart;
+  final VoidCallback onAnimalHoroscope;
   final VoidCallback onSettings;
   final VoidCallback onEditWelcome;
 
@@ -574,6 +586,16 @@ class _AstraliumDrawer extends StatelessWidget {
                   onTap: () {
                     Navigator.pop(context);
                     onBirthChart();
+                  },
+                ),
+                ListTile(
+                  contentPadding: const EdgeInsets.only(left: 72, right: 16),
+                  leading: const Icon(Icons.pets, color: Color(0xFFD8BD83), size: 20),
+                  title: const Text('Mensch-Tier-Horoskop',
+                      style: TextStyle(color: Color(0xFFE5E0D6))),
+                  onTap: () {
+                    Navigator.pop(context);
+                    onAnimalHoroscope();
                   },
                 ),
               ],
