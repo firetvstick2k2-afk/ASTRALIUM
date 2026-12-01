@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'dart:ui' as ui;\n\nimport 'package:flutter/material.dart';\nimport 'package:flutter/rendering.dart';
 
 import '../domain/astrology/chart_calculation_result.dart';
-import '../domain/astrology/radix_interpreter.dart';
+import '../domain/astrology/radix_interpreter.dart';\nimport '../domain/astrology/radix_visual_style.dart';\nimport '../models/birth_profile.dart';\nimport '../services/radix_pdf_exporter.dart';
 import '../widgets/radix_preview.dart';
 
 class RadixScreen extends StatelessWidget {
@@ -12,7 +12,7 @@ class RadixScreen extends StatelessWidget {
   });
 
   final ChartCalculationResult? result;
-  final bool isApproximateBirthTime;
+  final bool isApproximateBirthTime;\n  final BirthProfile? profile;
 
   @override
   Widget build(BuildContext context) {
@@ -163,7 +163,7 @@ class RadixScreen extends StatelessWidget {
             ],
             if (chart != null) ...[
               const SizedBox(height: 12),
-              _RadixInterpretationPanel(chart: chart),
+              _RadixInterpretationPanel(\n                chart: chart,\n                profile: profile,\n                isApproximateBirthTime: isApproximateBirthTime,\n              ),
             ],
             const SizedBox(height: 12),
             const Card(
@@ -262,6 +262,209 @@ class _RadixInterpretationPanelState extends State<_RadixInterpretationPanel> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _RadixPdfExportDialog extends StatefulWidget {
+  const _RadixPdfExportDialog({
+    required this.chart,
+    required this.interpretation,
+    required this.profile,
+    required this.isApproximateBirthTime,
+  });
+
+  final ChartCalculationResult chart;
+  final RadixInterpretation interpretation;
+  final BirthProfile? profile;
+  final bool isApproximateBirthTime;
+
+  @override
+  State<_RadixPdfExportDialog> createState() => _RadixPdfExportDialogState();
+}
+
+class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
+  final GlobalKey _wheelKey = GlobalKey();
+  RadixPdfVisualStyle? _style;
+  RadixPdfEdition _edition = RadixPdfEdition.both;
+  bool _exporting = false;
+
+  Future<void> _export() async {
+    final style = _style;
+    if (style == null || _exporting) return;
+    setState(() => _exporting = true);
+    try {
+      await WidgetsBinding.instance.endOfFrame;
+      final renderObject = _wheelKey.currentContext?.findRenderObject();
+      if (renderObject is! RenderRepaintBoundary) {
+        throw StateError('Die Radix-Vorschau konnte nicht vorbereitet werden.');
+      }
+      final image = await renderObject.toImage(pixelRatio: 3.5);
+      final data = await image.toByteData(format: ui.ImageByteFormat.png);
+      image.dispose();
+      if (data == null) throw StateError('Die Radix-Grafik konnte nicht exportiert werden.');
+      final profile = widget.profile;
+      final metadata = RadixPdfMetadata(
+        name: profile?.name ?? 'Dein Radix',
+        birthDate: profile?.birthDate,
+        birthTime: profile?.birthTime,
+        birthPlace: profile?.birthPlace,
+        birthTimeApproximate: widget.isApproximateBirthTime,
+      );
+      await const RadixPdfExporter().export(
+        chart: widget.chart,
+        interpretation: widget.interpretation,
+        metadata: metadata,
+        style: style,
+        edition: _edition,
+        wheelPng: data.buffer.asUint8List(),
+      );
+      if (mounted) Navigator.of(context).pop();
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('PDF-Export fehlgeschlagen: $error')),
+      );
+      setState(() => _exporting = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final previewStyle = _style ?? RadixPdfVisualStyle.celestialNoir;
+    return AlertDialog(
+      backgroundColor: const Color(0xFF17263D),
+      title: const Text(
+        'Dein ASTRALIUM-PDF',
+        style: TextStyle(color: Color(0xFFF2E7D2)),
+      ),
+      content: SizedBox(
+        width: 520,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Wähle für diesen Export ein Radix-Design.',
+                style: TextStyle(color: Color(0xFFD5CCBD)),
+              ),
+              const SizedBox(height: 12),
+              Center(
+                child: RepaintBoundary(
+                  key: _wheelKey,
+                  child: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: const BoxDecoration(
+                      color: Color(0xFF0B1424),
+                      shape: BoxShape.circle,
+                    ),
+                    child: RadixPreview(
+                      size: 218,
+                      result: widget.chart,
+                      style: previewStyle,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final style in RadixPdfVisualStyle.values)
+                    SizedBox(
+                      width: 145,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(12),
+                        onTap: _exporting ? null : () => setState(() => _style = style),
+                        child: Container(
+                          padding: const EdgeInsets.all(9),
+                          decoration: BoxDecoration(
+                            color: _style == style
+                                ? const Color(0xFF293B56)
+                                : const Color(0xFF101B2D),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: _style == style
+                                  ? const Color(0xFFE5C98F)
+                                  : const Color(0xFF526078),
+                              width: _style == style ? 1.5 : .7,
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(
+                                _style == style ? Icons.radio_button_checked : Icons.radio_button_off,
+                                color: const Color(0xFFE5C98F),
+                                size: 17,
+                              ),
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  style.label,
+                                  style: const TextStyle(
+                                    color: Color(0xFFF2E7D2),
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              if (_style != null) ...[
+                const SizedBox(height: 7),
+                Text(
+                  _style!.description,
+                  style: const TextStyle(color: Color(0xFFB8B0A2), fontSize: 11),
+                ),
+              ],
+              const SizedBox(height: 16),
+              const Text(
+                'PDF-Ausgabe',
+                style: TextStyle(color: Color(0xFFE5C98F), fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 6),
+              DropdownButtonFormField<RadixPdfEdition>(
+                value: _edition,
+                dropdownColor: const Color(0xFF243650),
+                style: const TextStyle(color: Color(0xFFF2E7D2)),
+                decoration: const InputDecoration(
+                  enabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: Color(0xFF526078)),
+                  ),
+                ),
+                items: const [
+                  DropdownMenuItem(value: RadixPdfEdition.both, child: Text('Beide Ausgaben (dunkel + hell)')),
+                  DropdownMenuItem(value: RadixPdfEdition.dark, child: Text('Nur dunkle Ausgabe')),
+                  DropdownMenuItem(value: RadixPdfEdition.light, child: Text('Nur helle Druckausgabe')),
+                ],
+                onChanged: _exporting ? null : (value) {
+                  if (value != null) setState(() => _edition = value);
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _exporting ? null : () => Navigator.of(context).pop(),
+          child: const Text('Abbrechen'),
+        ),
+        FilledButton.icon(
+          onPressed: _style == null || _exporting ? null : _export,
+          icon: _exporting
+              ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+              : const Icon(Icons.picture_as_pdf),
+          label: Text(_exporting ? 'Erstelle PDF …' : 'PDF exportieren'),
+        ),
+      ],
     );
   }
 }
