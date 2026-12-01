@@ -102,9 +102,9 @@ class RadixInterpreter {
 
     if (depth == InterpretationDepth.compact) {
       final lines = <String>[];
-      if (sun != null) lines.add('Die Sonne im ' + _sign(sun.longitudeDegrees) + ' beleuchtet symbolisch Identität, Lebenskraft und bewusste Selbstentfaltung.');
-      if (moon != null) lines.add('Der Mond im ' + _sign(moon.longitudeDegrees) + ' lenkt den Blick auf Gefühlswelt, Bedürfnisse und Geborgenheit.');
-      if (asc != null) lines.add('Der Aszendent im ' + _sign(asc) + ' ergänzt das Bild um Auftreten und den ersten Zugang zu neuen Situationen.');
+      if (sun != null) lines.add('Die Sonne ' + _signPhrase(sun.longitudeDegrees) + ' beleuchtet symbolisch Identität, Lebenskraft und bewusste Selbstentfaltung.');
+      if (moon != null) lines.add('Der Mond ' + _signPhrase(moon.longitudeDegrees) + ' lenkt den Blick auf Gefühlswelt, Bedürfnisse und Geborgenheit.');
+      if (asc != null) lines.add('Der Aszendent ' + _signPhrase(asc) + ' ergänzt das Bild um Auftreten und den ersten Zugang zu neuen Situationen.');
       if (lines.isNotEmpty) {
         sections.add(InterpretationSection(
           title: 'Dein erster Überblick',
@@ -441,10 +441,10 @@ class RadixInterpreter {
 
     final opening = 'In deinem Horoskop erzählen Sonne, Mond und Aszendent '
         'drei miteinander verbundene Seiten deiner Persönlichkeit. Die Sonne '
-        'im ${_signs[sunIndex]} beschreibt, worüber du Selbstvertrauen und '
+        '${_signPhrase(sun.longitudeDegrees)} beschreibt, worüber du Selbstvertrauen und '
         'Lebenskraft entwickeln kannst. Der Mond im ${_signs[moonIndex]} '
         'zeigt, was dich emotional nährt und wo du Geborgenheit suchst. '
-        'Dein Aszendent im ${_signs[ascIndex]} beschreibt, mit welcher '
+        'Dein Aszendent ${_signPhrase(ascendant)} beschreibt, mit welcher '
         'Grundhaltung du auf neue Menschen und Situationen zugehst.';
 
     final relationship = sunElement == moonElement
@@ -682,8 +682,8 @@ class RadixInterpreter {
       MajorAspect.opposition => 'Hier lohnt es sich, ' + firstTheme +
           ' und ' + secondTheme + ' als zwei Pole einer gemeinsamen Aufgabe wahrzunehmen und einen tragfähigen Ausgleich zu suchen.',
     };
-    return firstName + ' und ' + secondName + ' bilden eine ' +
-        a.aspect.displayName + ' (' + a.orbDegrees.toStringAsFixed(2) +
+    return firstName + ' und ' + secondName + ' bilden ' +
+        _aspectArticle(a.aspect) + ' ' + a.aspect.displayName + ' (' + a.orbDegrees.toStringAsFixed(2) +
         '° Orb). Diese Verbindung ' + meaning + '. ' + interaction;
   }
   int? _houseOf(double longitude, List<double> cusps) {
@@ -701,6 +701,29 @@ class RadixInterpreter {
   }
   int _signIndex(double longitude) => (longitude / 30).floor() % 12;
   String _sign(double longitude) => _signs[_signIndex(longitude)];
+
+  String _signPhrase(double longitude) => switch (_signIndex(longitude)) {
+    0 => 'im Widder',
+    1 => 'im Stier',
+    2 => 'in den Zwillingen',
+    3 => 'im Krebs',
+    4 => 'im Löwen',
+    5 => 'in der Jungfrau',
+    6 => 'in der Waage',
+    7 => 'im Skorpion',
+    8 => 'im Schützen',
+    9 => 'im Steinbock',
+    10 => 'im Wassermann',
+    _ => 'in den Fischen',
+  };
+
+  String _aspectArticle(MajorAspect aspect) => switch (aspect) {
+    MajorAspect.conjunction => 'eine',
+    MajorAspect.sextile => 'ein',
+    MajorAspect.square => 'ein',
+    MajorAspect.trine => 'ein',
+    MajorAspect.opposition => 'eine',
+  };
   int _order(String id) {
     const ids = ['sun','moon','mercury','venus','mars','jupiter','saturn','uranus','neptune','pluto','north_node_mean','north_node_true','lilith_mean','lilith_osculating'];
     final i = ids.indexOf(id); return i < 0 ? 999 : i;
