@@ -168,7 +168,9 @@ class RadixInterpreter {
         body += ' Das Element ' + _elements[i] + ' gibt der Symbolik eine zusätzliche Färbung.';
         if (house != null) body += ' Im ' + house.toString() + '. Haus richtet sich dieser Themenbereich besonders auf ' + _houses[house - 1] + '.';
         if (p.isRetrograde) body += ' Die Position ist als rückläufig markiert; astrologisch wird dies häufig als stärker nach innen gerichtete oder überprüfende Ausdrucksweise gelesen.';
-        if (depth == InterpretationDepth.professional) body += '\n\nEine hilfreiche Reflexionsfrage lautet: Wie zeigt sich dieses Thema im Alltag, wo unterstützt es dich und wo eröffnet es neue Entwicklungsmöglichkeiten? Die Stellung allein legt keine feste Verhaltensweise fest.';
+        if (depth == InterpretationDepth.professional) {
+          body += '\\n\\nPersönliche Reflexionsfrage: ' + _reflectionPrompt(p.bodyId);
+        }
         sections.add(InterpretationSection(title: title, subtitle: _roles[p.bodyId], body: body));
       }
       final northNode = _find(chart, 'north_node_mean') ?? _find(chart, 'north_node_true');
@@ -352,6 +354,21 @@ class RadixInterpreter {
     'lilith_mean' => 'Schwarze Mond-Lilith (mittlere)',
     'lilith_osculating' => 'Schwarze Mond-Lilith (wahre/osculierende)',
     _ => _bodyName(id),
+  };
+
+  String _reflectionPrompt(String bodyId) => switch (bodyId) {
+    'sun' => 'Wo möchtest du deine eigene Richtung deutlicher zeigen, statt dich nur an äußeren Erwartungen auszurichten?',
+    'moon' => 'Welche Bedürfnisse geben dir wirklich Geborgenheit, und wie kannst du ihnen im Alltag mehr Raum geben?',
+    'mercury' => 'Bei welchen Themen hilft dir ein offenes Gespräch weiter, und wann brauchst du erst Zeit zum Sortieren?',
+    'venus' => 'Welche Werte möchtest du in Beziehungen und Entscheidungen sichtbar leben, statt es allen recht zu machen?',
+    'mars' => 'Wofür lohnt es sich, deine Energie entschlossen einzusetzen, und wo wäre ein bewusster Schritt zurück hilfreicher?',
+    'jupiter' => 'Welche Überzeugung erweitert deinen Horizont, und wo könnte eine neue Perspektive deine Sicht ergänzen?',
+    'saturn' => 'Welche Verantwortung stärkt dich langfristig, und welche Last musst du nicht allein tragen?',
+    'uranus' => 'In welchem Lebensbereich brauchst du mehr Freiraum, um eine eigene und stimmige Lösung zu finden?',
+    'neptune' => 'Wo ist deine Intuition eine hilfreiche Orientierung, und woran erkennst du, ob Wunsch und Wirklichkeit auseinandergehen?',
+    'pluto' => 'Wo würde Vertrauen in Veränderung mehr ermöglichen als der Versuch, alles kontrollieren zu müssen?',
+    'lilith_mean' || 'lilith_osculating' => 'Wo möchtest du deine Grenzen und Bedürfnisse ernst nehmen, auch wenn sie nicht den Erwartungen anderer entsprechen?',
+    _ => 'Wie zeigt sich dieses Thema in deinem Alltag, und welche bewusste Entscheidung könnte dir dabei guttun?',
   };
 
   String _positionMeaning(String id, String sign, String quality) {
