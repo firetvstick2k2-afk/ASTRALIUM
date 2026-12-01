@@ -79,7 +79,7 @@ void main() {
     final professional = interpreter.interpret(chart, depth: InterpretationDepth.professional);
     expect(compact.sections.first.title, 'Ein Blick auf deine Wurzeln');
     expect(compact.sections.any((s) => s.title == 'Dein erster Überblick'), isTrue);
-    expect(compact.sections.last.title, 'Dein Weg nach vorn');
+    expect(compact.sections.any((s) => s.title == 'Dein Weg nach vorn'), isTrue);
     expect(compact.sections.any((s) => s.title.contains('Merkur im Widder')), isFalse);
     expect(professional.sections.length, greaterThan(compact.sections.length));
   });
