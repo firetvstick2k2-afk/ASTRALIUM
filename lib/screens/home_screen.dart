@@ -247,7 +247,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           _WelcomePanel(
                             prefix: _greetingPrefix,
                             name: _firstName ?? '',
-                            title: greeting.title,
+                            title: greeting.feminineTitle,
                             quote: greeting.quote,
                           ),
                           const SizedBox(height: 28),
