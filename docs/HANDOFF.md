@@ -392,3 +392,47 @@ Beispiel für die gewünschte Nähe und Wärme (Stilreferenz, kein festes Textba
 - **CI für diesen HEAD noch nicht verifiziert.** Der letzte sichtbare Actions-Lauf #420 lief auf dem früheren Commit `8ed8b67` und scheiterte an dem inzwischen entfernten doppelten Formularrest in `animal_companions_screen.dart`. Für den aktuellen HEAD liegt noch kein auslesbares Check-Run-Ergebnis vor. Keine APK installieren oder als geprüft bezeichnen.
 - Unverändert: Ephemeriden-Engine, Package Name/Application ID, Lizenzsystem, TSL1, Licence Studio, Product Claim, Topf-Secret-Admin-Aktivierung und `main`.
 
+
+
+## Geburtshoroskop – verbindliche fachliche Qualitätsanforderung für die individuelle Gesamtauswertung (01.12.2026)
+
+Der Nutzer hat die Anforderungen anhand einer Rückmeldung seiner Kollegin ausdrücklich präzisiert. Es geht **nicht primär um schönere Formulierungen oder weniger Wiederholungen**, sondern darum, dass ASTRALIUM die tatsächlich vorliegenden Horoskopdaten fachlich auswertet und daraus eine individuelle, zusammenhängende Deutung erstellt.
+
+### Verbindliches Ziel
+- Vollständige, individuelle und tiefgehende Deutung des konkreten Geburtshoroskops – keine Sammlung isolierter Standardbeschreibungen.
+- Vorhandene Planetenstellungen, Zeichen, Häuser, Aspekte und Orben müssen tatsächlich miteinander verknüpft und im Gesamtbild interpretiert werden.
+- Allgemeine Ausweichsätze wie „Die genaue Bedeutung hängt von Häuserstellung, Aspekten und dem Zusammenspiel mit anderen Planeten ab“ sind zu vermeiden, wenn die dafür nötigen Daten im vorliegenden Horoskop bereits vorhanden sind. Genau diese Zusammenhänge sollen dann untersucht und erklärt werden.
+- Für sämtliche Planeten und wichtigen Konstellationen sollen die Wechselwirkungen betrachtet werden: gegenseitige Verstärkung, Abschwächung, Veränderung, Unterstützung und Konflikt.
+- Herrscherverhältnisse und Dispositorenketten sollen nicht nur separat aufgelistet, sondern dort, wo die Datengrundlage es trägt, in die konkrete Deutung der jeweiligen Planetenstellung einfließen.
+- Einzeldeutungen müssen am Ende zu einer nachvollziehbaren Gesamtsynthese zusammengeführt werden.
+
+### Beispiel für die erwartete Arbeitsweise
+Bei „Jupiter im Löwen im 12. Haus“ darf ASTRALIUM nicht bei einer allgemeinen Jupiter-/Löwe-/12.-Haus-Beschreibung stehen bleiben. Es soll die tatsächlich berechneten Aspekte Jupiters zu anderen Faktoren, die relevanten Herrscherverhältnisse und seine Rolle im gesamten Radix prüfen und erläutern, wie diese Faktoren seine symbolische Bedeutung konkret verändern. Das Beispiel ist eine methodische Vorgabe, keine Aussage über ein bestimmtes gespeichertes Nutzerhoroskop.
+
+### Gewünschte Themen der Gesamtauswertung
+- Persönlichkeit und Grundprägung
+- innere Widersprüche und Spannungsfelder
+- emotionale Bedürfnisse
+- Beziehungen und Bindungsmuster
+- Stärken und unterstützende Anlagen
+- Schwierigkeiten und wiederkehrende Herausforderungen
+- Entwicklungsthemen und wiederkehrende Lebensmuster
+- abschließende Synthese, die die wichtigsten Konstellationen und ihre Wechselwirkungen zu einem Gesamtbild verbindet
+
+### Daten- und Qualitätsregeln
+1. Zuerst feststellen, welche konkreten Positionen, Häuser, Achsen und Aspekte aus den tatsächlich vorliegenden Horoskopdaten eindeutig verfügbar sind.
+2. Fehlende Zusammenhänge nur dann berechnen, wenn die notwendigen Daten und vorhandenen Berechnungsmöglichkeiten dies zuverlässig erlauben.
+3. Keine Positionen, Aspekte, Häuser, Orben, Herrscher oder Lebensmuster erfinden.
+4. Bei unvollständiger oder nicht zuverlässiger Datengrundlage die konkrete Lücke benennen und nur die davon betroffenen Aussagen begrenzen.
+5. Fakten aus Berechnung/Datenmodell, astrologische Deutung und vorsichtige Hypothesen sprachlich unterscheidbar halten.
+6. Astrologie ausdrücklich als symbolisches Deutungssystem behandeln, nicht als wissenschaftlich bewiesene Persönlichkeitsdiagnostik oder sichere Prognose.
+
+### Konsequenz für die bestehende Implementierung
+- Die bereits ergänzten aspektbezogenen Texte mit beteiligten Faktoren sowie Zeichen-/Hauskontext sind ein erster Schritt, erfüllen dieses Gesamtziel allein aber noch nicht.
+- Auch faktorbezogene Reflexionsfragen, Element-/Modalitätsbilanz, Würden, Dispositorenketten, Aspektfiguren und die Synthese von Sonne, Mond und Aszendent ersetzen keine echte horoskopweite Verknüpfung.
+- Der nächste fachliche Ausbau muss deshalb von einer bloßen Textbaustein-Erweiterung zu einer datengetriebenen Interpretations- und Syntheseschicht führen: Sie soll die vorhandenen Radix-Fakten strukturiert erfassen, relevante Wechselwirkungen erkennen und daraus konkrete, belegbare Deutungsaussagen ableiten.
+- Vor Implementierung zunächst den aktuellen `radix_interpreter.dart`, die verfügbaren Radix-/Positions-/Aspektmodelle und die vorhandenen Tests auf `development` prüfen. Bestehende Berechnungsdaten wiederverwenden; keine parallele oder ungeprüfte Neuberechnung einführen.
+- Ephemeriden-Engine und ihr Vertrag bleiben unverändert. Lizenzsystem, TSL1, Licence Studio, Product Claim, Topf-Secret-Admin-Aktivierung, Package Name/Application ID und `main` bleiben ebenfalls unangetastet.
+- Die konkrete Auswertung soll ausführlich, verständlich und direkt sein – ohne ständige theoretische Vorbehalte oder wiederholte Standardfloskeln. Unsicherheit wird nur dort benannt, wo sie aufgrund der tatsächlichen Datenlage besteht.
+
+**Status:** Fachliche Anforderung und Qualitätsziel verbindlich dokumentiert. Eine vollständige horoskopweite Synthese ist damit noch nicht als implementiert oder getestet zu verstehen. Nächster Schritt ist die Prüfung der bestehenden Datenmodelle und Interpretationslogik auf `development`, anschließend ein schrittweiser Ausbau mit Regressionstests und verifiziertem GitHub-Actions-Lauf.
