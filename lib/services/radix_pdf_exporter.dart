@@ -204,35 +204,7 @@ class RadixPdfExporter {
           pw.SizedBox(height: 20),
           _sectionTitle('Deine persönliche Deutung', colors),
           for (final section in interpretation.sections) ...[
-            pw.Text(
-              section.title,
-              style: pw.TextStyle(
-                color: colors.heading,
-                font: pw.Font.timesBold(),
-                fontSize: 14,
-              ),
-            ),
-            if (section.subtitle != null) ...[
-              pw.SizedBox(height: 3),
-              pw.Text(
-                section.subtitle!,
-                style: pw.TextStyle(color: colors.muted, fontSize: 8),
-              ),
-            ],
-            pw.SizedBox(height: 6),
-            pw.Text(
-              section.body.replaceAll(r'\n', '\n'),
-              style: pw.TextStyle(
-                color: colors.foreground,
-                fontSize: 10.5,
-                lineSpacing: 4,
-              ),
-            ),
-            pw.Container(
-              margin: const pw.EdgeInsets.only(top: 10, bottom: 13),
-              height: 0.6,
-              color: colors.rule,
-            ),
+            ..._sectionContent(section, colors),
           ],
           pw.NewPage(),
           _sectionTitle('Berechnete Planetenpositionen', colors),
@@ -280,6 +252,87 @@ class RadixPdfExporter {
     final bytes = await document.save();
     onProgress?.call(0.97, 'PDF ist bereit und wird zum Teilen geöffnet …');
     return bytes;
+  }
+
+  List<pw.Widget> _sectionContent(
+    RadixInterpretationSection section,
+    _Palette colors,
+  ) {
+    final chunks = _splitForPdfPages(section.body.replaceAll(r'\\n', '\n'));
+    final title = pw.Text(
+      section.title,
+      style: pw.TextStyle(
+        color: colors.heading,
+        font: pw.Font.timesBold(),
+        fontSize: 14,
+      ),
+    );
+    final subtitle = section.subtitle;
+    final firstBlock = pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
+      children: [
+        title,
+        if (subtitle != null && subtitle.isNotEmpty) ...[
+          pw.SizedBox(height: 3),
+          pw.Text(
+            subtitle,
+            style: pw.TextStyle(color: colors.muted, fontSize: 8),
+          ),
+        ],
+        pw.SizedBox(height: 6),
+        pw.Text(
+          chunks.first,
+          style: pw.TextStyle(
+            color: colors.foreground,
+            fontSize: 10.5,
+            lineSpacing: 4,
+          ),
+        ),
+      ],
+    );
+    return [
+      pw.Inseparable(child: firstBlock),
+      for (final chunk in chunks.skip(1))
+        pw.Text(
+          chunk,
+          style: pw.TextStyle(
+            color: colors.foreground,
+            fontSize: 10.5,
+            lineSpacing: 4,
+          ),
+        ),
+      pw.Container(
+        margin: const pw.EdgeInsets.only(top: 10, bottom: 13),
+        height: 0.6,
+        color: colors.rule,
+      ),
+    ];
+  }
+
+  List<String> _splitForPdfPages(String source) {
+    final normalized = source.replaceAll('\\r\\n', '\n').trim();
+    if (normalized.isEmpty) return [''];
+    const maxChunkCharacters = 620;
+    final words = normalized.split(RegExp(r'\\s+'));
+    final chunks = <String>[];
+    var buffer = StringBuffer();
+    var length = 0;
+    for (final word in words) {
+      final extra = word.length + (length == 0 ? 0 : 1);
+      if (length > 0 && length + extra > maxChunkCharacters) {
+        chunks.add(buffer.toString());
+        buffer = StringBuffer();
+        length = 0;
+      }
+      if (length > 0) {
+        buffer.write(' ');
+        length++;
+      }
+      buffer.write(word);
+      length += word.length;
+    }
+    if (length > 0) chunks.add(buffer.toString());
+    return chunks;
   }
 
   pw.Widget _header(_Palette colors, String label) => pw.Container(
