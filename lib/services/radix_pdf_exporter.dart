@@ -35,7 +35,8 @@ class RadixPdfExporter {
     required RadixPdfMetadata metadata,
     required RadixPdfVisualStyle style,
     required RadixPdfEdition edition,
-    required Uint8List wheelPngDark,\n    required Uint8List wheelPngLight,
+    required Uint8List wheelPngDark,
+    required Uint8List wheelPngLight,
   }) async {
     if (!chart.isValid) {
       throw ArgumentError('Für den PDF-Export wird ein gültiges Radix benötigt.');
@@ -354,7 +355,8 @@ class RadixPdfExporter {
       );
 
   String _birthLine(RadixPdfMetadata metadata) {
-    final values = <String>[];\n    if (metadata.birthDate != null) values.add(_date(metadata.birthDate!));
+    final values = <String>[];
+    if (metadata.birthDate != null) values.add(_date(metadata.birthDate!));
     if (metadata.birthTime != null) values.add(metadata.birthTime!);
     if (metadata.birthPlace != null && metadata.birthPlace!.isNotEmpty) values.add(metadata.birthPlace!);
     return values.join(' · ');
