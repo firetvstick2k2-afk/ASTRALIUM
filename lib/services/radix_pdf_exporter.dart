@@ -313,7 +313,7 @@ class RadixPdfExporter {
     final normalized = source.replaceAll('\\r\\n', '\n').trim();
     if (normalized.isEmpty) return [''];
     const maxChunkCharacters = 620;
-    final words = normalized.split(RegExp(r'\\s+'));
+    final words = normalized.split(RegExp(r'\s+'));
     final chunks = <String>[];
     var buffer = StringBuffer();
     var length = 0;
