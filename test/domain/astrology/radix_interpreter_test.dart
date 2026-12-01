@@ -114,6 +114,8 @@ void main() {
       calculatedAtUtc: DateTime.utc(2000, 1, 1),
       ascendantLongitudeDegrees: 5,
       houseCuspsDegrees: const [5, 32, 61, 95, 126, 154, 185, 212, 241, 275, 306, 334],
+      requestedHouseSystem: 'Placidus',
+      effectiveHouseSystem: 'Placidus',
     );
     final compact = interpreter.interpret(
       saturnChart,
