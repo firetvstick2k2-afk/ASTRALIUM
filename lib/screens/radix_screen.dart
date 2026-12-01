@@ -284,10 +284,23 @@ class _RadixPdfExportDialog extends StatefulWidget {
 }
 
 class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
-  final GlobalKey _wheelKey = GlobalKey();
+  final GlobalKey _darkWheelKey = GlobalKey();
+  final GlobalKey _lightWheelKey = GlobalKey();
   RadixPdfVisualStyle? _style;
   RadixPdfEdition _edition = RadixPdfEdition.both;
   bool _exporting = false;
+
+  Future<Uint8List> _captureWheel(GlobalKey key) async {
+    final renderObject = key.currentContext?.findRenderObject();
+    if (renderObject is! RenderRepaintBoundary) {
+      throw StateError('Die Radix-Vorschau konnte nicht vorbereitet werden.');
+    }
+    final image = await renderObject.toImage(pixelRatio: 4);
+    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    image.dispose();
+    if (data == null) throw StateError('Die Radix-Grafik konnte nicht exportiert werden.');
+    return data.buffer.asUint8List();
+  }
 
   Future<void> _export() async {
     final style = _style;
@@ -295,14 +308,8 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
     setState(() => _exporting = true);
     try {
       await WidgetsBinding.instance.endOfFrame;
-      final renderObject = _wheelKey.currentContext?.findRenderObject();
-      if (renderObject is! RenderRepaintBoundary) {
-        throw StateError('Die Radix-Vorschau konnte nicht vorbereitet werden.');
-      }
-      final image = await renderObject.toImage(pixelRatio: 3.5);
-      final data = await image.toByteData(format: ui.ImageByteFormat.png);
-      image.dispose();
-      if (data == null) throw StateError('Die Radix-Grafik konnte nicht exportiert werden.');
+      final darkPng = await _captureWheel(_darkWheelKey);
+      final lightPng = await _captureWheel(_lightWheelKey);
       final profile = widget.profile;
       final metadata = RadixPdfMetadata(
         name: profile?.name ?? 'Dein Radix',
@@ -317,7 +324,8 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
         metadata: metadata,
         style: style,
         edition: _edition,
-        wheelPng: data.buffer.asUint8List(),
+        wheelPngDark: darkPng,
+        wheelPngLight: lightPng,
       );
       if (mounted) Navigator.of(context).pop();
     } catch (error) {
@@ -350,22 +358,38 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
                 style: TextStyle(color: Color(0xFFD5CCBD)),
               ),
               const SizedBox(height: 12),
-              Center(
-                child: RepaintBoundary(
-                  key: _wheelKey,
-                  child: Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF0B1424),
-                      shape: BoxShape.circle,
-                    ),
-                    child: RadixPreview(
-                      size: 218,
-                      result: widget.chart,
-                      style: previewStyle,
-                    ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  Column(
+                    children: [
+                      const Text('DUNKLE AUSGABE', style: TextStyle(color: Color(0xFFE5C98F), fontSize: 9, letterSpacing: 1)),
+                      const SizedBox(height: 5),
+                      RepaintBoundary(
+                        key: _darkWheelKey,
+                        child: Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: const BoxDecoration(color: Color(0xFF0B1424), shape: BoxShape.circle),
+                          child: RadixPreview(size: 148, result: widget.chart, style: previewStyle),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
+                  Column(
+                    children: [
+                      const Text('DRUCKAUSGABE', style: TextStyle(color: Color(0xFFE5C98F), fontSize: 9, letterSpacing: 1)),
+                      const SizedBox(height: 5),
+                      RepaintBoundary(
+                        key: _lightWheelKey,
+                        child: Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: const BoxDecoration(color: Color(0xFFFAF9F6), shape: BoxShape.circle),
+                          child: RadixPreview(size: 148, result: widget.chart, style: previewStyle, light: true),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
               const SizedBox(height: 12),
               Wrap(
