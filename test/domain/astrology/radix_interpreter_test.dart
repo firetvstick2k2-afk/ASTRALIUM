@@ -97,7 +97,7 @@ void main() {
       positions: const [
         CelestialPosition(bodyId: 'sun', longitudeDegrees: 15),
         CelestialPosition(bodyId: 'moon', longitudeDegrees: 48),
-        CelestialPosition(bodyId: 'saturn', longitudeDegrees: 105),
+        CelestialPosition(bodyId: 'saturn', longitudeDegrees: 138),
       ],
       aspects: const [
         CalculatedAspect(
