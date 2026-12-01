@@ -88,6 +88,13 @@ class RadixScreen extends StatelessWidget {
             ),
             if (chart != null) ...[
               const SizedBox(height: 12),
+              ExpansionTile(
+                initiallyExpanded: false,
+                tilePadding: const EdgeInsets.symmetric(horizontal: 14),
+                collapsedIconColor: const Color(0xFFE5C98F),
+                iconColor: const Color(0xFFE5C98F),
+                title: const Text('Berechnete Positionen und Aspekte', style: TextStyle(color: Color(0xFFE5C98F), fontWeight: FontWeight.w600)),
+                children: [
               Card(
                 color: const Color(0xFF17263D),
                 child: Padding(
@@ -170,7 +177,8 @@ class RadixScreen extends StatelessWidget {
                   ),
                 ),
               ),
-            ],
+                ],
+              ),
             if (chart != null) ...[
               const SizedBox(height: 12),
               _RadixInterpretationPanel(
@@ -265,6 +273,17 @@ class _RadixInterpretationPanelState extends State<_RadixInterpretationPanel> {
               onChanged: (value) { if (value != null) setState(() => _depth = value); },
             ),
             const SizedBox(height: 12),
+            const SizedBox(height: 14),
+            for (var i = 0; i < interpretation.sections.length; i++) ...[
+              if (i > 0) const Divider(color: Color(0xFF526078), height: 24),
+              Text(interpretation.sections[i].title, style: const TextStyle(color: Color(0xFFE5C98F), fontSize: 16, fontWeight: FontWeight.w600)),
+              if (interpretation.sections[i].subtitle != null) ...[
+                const SizedBox(height: 3),
+                Text(interpretation.sections[i].subtitle!, style: const TextStyle(color: Color(0xFFB8B0A2), fontSize: 12)),
+              ],
+              const SizedBox(height: 8),
+              Text(interpretation.sections[i].body, style: const TextStyle(color: Color(0xFFD5CCBD), height: 1.55, fontSize: 14)),
+            ],
             SizedBox(
               width: double.infinity,
               child: OutlinedButton.icon(
@@ -286,17 +305,6 @@ class _RadixInterpretationPanelState extends State<_RadixInterpretationPanel> {
                 ),
               ),
             ),
-            const SizedBox(height: 14),
-            for (var i = 0; i < interpretation.sections.length; i++) ...[
-              if (i > 0) const Divider(color: Color(0xFF526078), height: 24),
-              Text(interpretation.sections[i].title, style: const TextStyle(color: Color(0xFFE5C98F), fontSize: 16, fontWeight: FontWeight.w600)),
-              if (interpretation.sections[i].subtitle != null) ...[
-                const SizedBox(height: 3),
-                Text(interpretation.sections[i].subtitle!, style: const TextStyle(color: Color(0xFFB8B0A2), fontSize: 12)),
-              ],
-              const SizedBox(height: 8),
-              Text(interpretation.sections[i].body, style: const TextStyle(color: Color(0xFFD5CCBD), height: 1.55, fontSize: 14)),
-            ],
           ],
         ),
       ),
