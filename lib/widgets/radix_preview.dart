@@ -88,7 +88,7 @@ class _RadixPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width/2,size.height/2);
-    final radius = math.min(size.width,size.height)*.47;
+    final radius = math.min(size.width,size.height)*.405;
     final rect = Rect.fromCircle(center:center,radius:radius);
     final bg = Paint()..shader = RadialGradient(
       colors:[_midBackground,_background,_background],
@@ -140,9 +140,13 @@ class _RadixPainter extends CustomPainter {
     // Aspect chords use only pairs explicitly calculated in the domain layer.
     _drawAspects(canvas,c,r,a,p,data);
 
-    _axis(canvas,c,r,a,asc,'ASC');
-    if(data.midheavenLongitudeDegrees!=null) {
-      _axis(canvas,c,r,a,data.midheavenLongitudeDegrees!,'MC');
+    final descendant = (asc + 180) % 360;
+    _axis(canvas, c, r, a, asc, 'AC');
+    _axis(canvas, c, r, a, descendant, 'DC');
+    if (data.midheavenLongitudeDegrees != null) {
+      final ic = (data.midheavenLongitudeDegrees! + 180) % 360;
+      _axis(canvas, c, r, a, data.midheavenLongitudeDegrees!, 'MC');
+      _axis(canvas, c, r, a, ic, 'IC');
     }
 
     // Planet glyphs are placed at their actual ecliptic longitudes.
@@ -232,13 +236,31 @@ class _RadixPainter extends CustomPainter {
     }
   }
 
-  void _axis(Canvas canvas,Offset c,double r,double Function(double) angleFor,double longitude,String label) {
-    final angle=angleFor(longitude);
-    final paint=Paint()..color=const Color(0xFFE5C98F)..strokeWidth=1.5;
-    canvas.drawLine(c+Offset(math.cos(angle)*r*.29,math.sin(angle)*r*.29),
-      c+Offset(math.cos(angle)*r*.68,math.sin(angle)*r*.68),paint);
-    _text(canvas,label,c+Offset(math.cos(angle)*r*.73,math.sin(angle)*r*.73),
-      const Color(0xFFE5C98F),r*.052);
+  void _axis(
+    Canvas canvas,
+    Offset center,
+    double radius,
+    double Function(double) angleFor,
+    double longitude,
+    String label,
+  ) {
+    final angle = angleFor(longitude);
+    final direction = Offset(math.cos(angle), math.sin(angle));
+    final axisPaint = Paint()
+      ..color = const Color(0xFFE5C98F)
+      ..strokeWidth = 1.35;
+    canvas.drawLine(
+      center + direction * (radius * .28),
+      center + direction * (radius * 1.015),
+      axisPaint,
+    );
+    _text(
+      canvas,
+      label,
+      center + direction * (radius * 1.105),
+      const Color(0xFFFFE2A3),
+      radius * .105,
+    );
   }
 
   void _drawPlaceholder(Canvas canvas,Offset c,double r) {
