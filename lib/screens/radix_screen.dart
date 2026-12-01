@@ -373,6 +373,7 @@ class _RadixPdfExportDialog extends StatefulWidget {
 class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
   final GlobalKey _darkWheelKey = GlobalKey();
   final GlobalKey _lightWheelKey = GlobalKey();
+  final PageController _previewController = PageController();
   RadixPdfVisualStyle? _style;
   RadixPdfEdition _edition = RadixPdfEdition.dark;
   bool _exporting = false;
@@ -394,6 +395,14 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
     if (style == null || _exporting) return;
     setState(() => _exporting = true);
     try {
+      final targetPage = _edition == RadixPdfEdition.dark ? 0 : 1;
+      if (_previewController.hasClients) {
+        await _previewController.animateToPage(
+          targetPage,
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeInOut,
+        );
+      }
       await WidgetsBinding.instance.endOfFrame;
       final wheelPng = await _captureWheel(
         _edition == RadixPdfEdition.dark ? _darkWheelKey : _lightWheelKey,
@@ -425,6 +434,12 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
   }
 
   @override
+  void dispose() {
+    _previewController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final previewStyle = _style ?? RadixPdfVisualStyle.celestialNoir;
     return AlertDialog(
@@ -448,6 +463,7 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
               SizedBox(
                 height: 236,
                 child: PageView(
+                  controller: _previewController,
                   children: [
                     _RadixPreviewPage(
                       label: 'DUNKLE AUSGABE',
