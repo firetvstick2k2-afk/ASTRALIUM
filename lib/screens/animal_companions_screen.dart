@@ -381,7 +381,12 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
                   validator: (value) {
                     final time = value?.trim() ?? '';
                     if (time.isEmpty) return null;
-                    final valid = RegExp(r'^([01]\d|2[0-3]):[0-5]\d
+                    final valid = RegExp(r'^([01]\\d|2[0-3]):[0-5]\\d$');
+                    return valid.hasMatch(time)
+                        ? null
+                        : 'Bitte eine gültige Uhrzeit im Format HH:MM eingeben';
+                  },
+                ),
                 const SizedBox(height: 8),
                 TextFormField(
                   controller: _birthPlace,
