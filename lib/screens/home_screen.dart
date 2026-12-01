@@ -9,7 +9,7 @@ import '../screens/profiles_screen.dart';
 import '../screens/settings_screen.dart';
 import '../widgets/cosmic_background.dart';
 
-final RouteObserver<ModalRoute<void>> astraliumRouteObserver = RouteObserver<ModalRoute<void>>();
+final RouteObserver<PageRoute<dynamic>> astraliumRouteObserver = RouteObserver<PageRoute<dynamic>>();
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -35,7 +35,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
   int _greetingIndex = 0;
   bool _loading = true;
   int _wisdomVisit = 0;
-  ModalRoute<void>? _observedRoute;
+  PageRoute<dynamic>? _observedRoute;
 
   static const _greetings = <_Greeting>[
     _Greeting('Sternenwanderin ✨', 'Sternenwanderer ✨', 'Der Mond bewahrt die Geheimnisse der Nacht – und die Sterne laden dich ein, deine eigene Geschichte zu entdecken.'),
@@ -56,7 +56,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final route = ModalRoute.of(context);
-    if (route != null && route != _observedRoute) {
+    if (route is PageRoute<dynamic> && route != _observedRoute) {
       if (_observedRoute != null) astraliumRouteObserver.unsubscribe(this);
       _observedRoute = route;
       astraliumRouteObserver.subscribe(this, route);
