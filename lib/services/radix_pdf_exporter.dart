@@ -177,6 +177,7 @@ class RadixPdfExporter {
 
     document.addPage(
       pw.MultiPage(
+        maxPages: 12,
         pageFormat: PdfPageFormat.a4,
         margin: const pw.EdgeInsets.fromLTRB(42, 44, 42, 48),
         pageTheme: pw.PageTheme(
@@ -203,34 +204,34 @@ class RadixPdfExporter {
           pw.SizedBox(height: 20),
           _sectionTitle('Deine persönliche Deutung', colors),
           for (final section in interpretation.sections) ...[
+            pw.Text(
+              section.title,
+              style: pw.TextStyle(
+                color: colors.heading,
+                font: pw.Font.timesBold(),
+                fontSize: 14,
+              ),
+            ),
+            if (section.subtitle != null) ...[
+              pw.SizedBox(height: 3),
+              pw.Text(
+                section.subtitle!,
+                style: pw.TextStyle(color: colors.muted, fontSize: 8),
+              ),
+            ],
+            pw.SizedBox(height: 6),
+            pw.Text(
+              section.body.replaceAll(r'\n', '\n'),
+              style: pw.TextStyle(
+                color: colors.foreground,
+                fontSize: 10.5,
+                lineSpacing: 4,
+              ),
+            ),
             pw.Container(
-              margin: const pw.EdgeInsets.only(bottom: 13),
-              padding: const pw.EdgeInsets.only(left: 12, top: 2, bottom: 3),
-              decoration: pw.BoxDecoration(
-                border: pw.Border(left: pw.BorderSide(color: colors.accent, width: 2)),
-              ),
-              child: pw.Column(
-                crossAxisAlignment: pw.CrossAxisAlignment.start,
-                children: [
-                  pw.Text(
-                    section.title,
-                    style: pw.TextStyle(
-                      color: colors.heading,
-                      font: pw.Font.timesBold(),
-                      fontSize: 14,
-                    ),
-                  ),
-                  if (section.subtitle != null) ...[
-                    pw.SizedBox(height: 3),
-                    pw.Text(section.subtitle!, style: pw.TextStyle(color: colors.muted, fontSize: 8)),
-                  ],
-                  pw.SizedBox(height: 6),
-                  pw.Text(
-                    section.body.replaceAll(r'\n', '\n'),
-                    style: pw.TextStyle(color: colors.foreground, fontSize: 10.5, lineSpacing: 4),
-                  ),
-                ],
-              ),
+              margin: const pw.EdgeInsets.only(top: 10, bottom: 13),
+              height: 0.6,
+              color: colors.rule,
             ),
           ],
           pw.NewPage(),
