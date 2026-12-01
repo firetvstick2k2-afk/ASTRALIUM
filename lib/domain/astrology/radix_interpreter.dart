@@ -443,6 +443,37 @@ class RadixInterpreter {
     final sunHouse = _houseOf(sun.longitudeDegrees, chart.houseCuspsDegrees);
     final moonHouse = _houseOf(moon.longitudeDegrees, chart.houseCuspsDegrees);
 
+    if (depth != InterpretationDepth.compact) {
+      final technical = <String>[
+        'Die Sonne steht im Zeichen ${_signs[sunIndex]} (Element ${sunElement.toLowerCase()}) und beschreibt in der astrologischen Systematik Identität, Vitalität und bewusste Ausrichtung. Der Mond steht im Zeichen ${_signs[moonIndex]} (Element ${moonElement.toLowerCase()}) und wird den emotionalen Bedürfnissen und unbewussten Reaktionsmustern zugeordnet. Der Aszendent liegt im Zeichen ${_signs[ascIndex]} (Element ${ascElement.toLowerCase()}) und kennzeichnet die Schnittstelle zwischen Horoskop und unmittelbarer Umwelt.',
+        sunElement == moonElement
+            ? 'Sonne und Mond sind demselben Element zugeordnet. Innerhalb der Symbolsprache weist dies auf eine elementare Übereinstimmung zwischen bewusster Ausrichtung und emotionaler Disposition hin.'
+            : 'Sonne und Mond gehören unterschiedlichen Elementen an (${sunElement.toLowerCase()} und ${moonElement.toLowerCase()}). Die Kombination beschreibt eine mögliche Spannung zwischen bewusster Zielorientierung und emotionaler Bedürfnislage.',
+        'Der Aszendent ergänzt diese Konstellation durch das Element ${ascElement.toLowerCase()}. Damit entsteht eine dreiteilige Grundstruktur aus Identitätsprinzip, emotionaler Disposition und äußerer Orientierung.',
+      ];
+      final houseNotes = <String>[];
+      if (sunHouse != null) {
+        houseNotes.add('Sonne in Haus ${sunHouse}: Zuordnung zum Lebensbereich ${_houses[sunHouse - 1]}.');
+      }
+      if (moonHouse != null) {
+        houseNotes.add('Mond in Haus ${moonHouse}: Zuordnung emotionaler Themen zum Lebensbereich ${_houses[moonHouse - 1]}.');
+      }
+      if (houseNotes.isNotEmpty) {
+        technical.add('Häuserbezug: ${houseNotes.join(' ')}');
+      }
+      final luminaryAspects = chart.aspects.where((aspect) =>
+          aspect.firstBodyId == 'sun' || aspect.secondBodyId == 'sun' ||
+          aspect.firstBodyId == 'moon' || aspect.secondBodyId == 'moon');
+      if (luminaryAspects.isNotEmpty) {
+        technical.add('Relevante Aspekte zu den Lichtern:\n' +
+            luminaryAspects.map(_aspectText).join('\n'));
+      }
+      if (depth == InterpretationDepth.professional) {
+        technical.add('Fachliche Einordnung: Die Aussagen beschreiben symbolische Zuordnungen. Ihre Gewichtung ergibt sich erst aus Zeichen, Häusern, Herrscherstellungen und Aspektverbindungen im Gesamtradix; einzelne Faktoren sind nicht isoliert als Persönlichkeitsurteil zu lesen.');
+      }
+      return technical.join('\n\n');
+    }
+
     final opening = 'In deinem Horoskop erzählen Sonne, Mond und Aszendent '
         'drei miteinander verbundene Seiten deiner Persönlichkeit. Die Sonne '
         '${_signPhrase(sun.longitudeDegrees)} beschreibt, worüber du Selbstvertrauen und '
