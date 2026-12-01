@@ -6,10 +6,10 @@ import '../domain/astrology/radix_visual_style.dart';
 
 /// Draws a data-driven Radix when calculation results are supplied.
 class RadixPreview extends StatelessWidget {
-  const RadixPreview({super.key, this.size = 340, this.result, this.style = RadixPdfVisualStyle.celestialNoir});
+  const RadixPreview({super.key, this.size = 340, this.result, this.style = RadixPdfVisualStyle.celestialNoir, this.light = false});
   final double size;
   final ChartCalculationResult? result;
-  final RadixPdfVisualStyle style;
+  final RadixPdfVisualStyle style;\n  final bool light;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +18,7 @@ class RadixPreview extends StatelessWidget {
       width: size,
       height: size,
       child: CustomPaint(
-        painter: _RadixPainter(chart, style),
+        painter: _RadixPainter(chart, style, light),
         child: chart == null && size >= 150
             ? const Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Icon(Icons.auto_awesome, color: Color(0xFFE5C98F), size: 30),
@@ -153,14 +153,14 @@ class _RadixPainter extends CustomPainter {
         canvas,
         symbol,
         p(r * (.605 - lane * .065), angle),
-        const Color(0xFFF0D9A8),
+        _glyphColor,
         r * .09,
       );
       _text(
         canvas,
         (body.longitudeDegrees % 30).toStringAsFixed(0) + '°',
         p(r * .685, angle),
-        const Color(0xFFD5CCBD),
+        _labelColor,
         r * .037,
       );
     }
@@ -208,7 +208,7 @@ class _RadixPainter extends CustomPainter {
   }
 
   void _drawPlaceholder(Canvas canvas,Offset c,double r) {
-    final stars=Paint()..color=const Color(0x66E8D8B8);
+    final stars=Paint()..color=light ? const Color(0x66908A98) : const Color(0x66E8D8B8);
     for(var i=0;i<54;i++) {
       final angle=i*2.399963;
       final distance=r*(.12+((i*37)%83)/100);
@@ -233,5 +233,5 @@ class _RadixPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _RadixPainter oldDelegate)=>oldDelegate.chart!=chart || oldDelegate.style!=style;
+  bool shouldRepaint(covariant _RadixPainter oldDelegate)=>oldDelegate.chart!=chart || oldDelegate.style!=style || oldDelegate.light!=light;
 }
