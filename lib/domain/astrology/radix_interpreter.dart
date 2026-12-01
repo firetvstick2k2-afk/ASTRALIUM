@@ -300,7 +300,10 @@ class RadixInterpreter {
         sections.add(InterpretationSection(
           title: 'Aspekte und innere Dynamik',
           subtitle: chart.aspects.length.toString() + ' berechnete Hauptaspekte',
-          body: chart.aspects.map((a) => _aspectText(a) + (depth == InterpretationDepth.professional ? '\n\nDer Winkel beschreibt eine symbolische Beziehung zwischen den Themen beider Faktoren. Seine Bedeutung entsteht erst im Zusammenspiel mit dem gesamten Horoskop; aus einem Einzelaspekt folgt keine feste Aussage.' : '')).join('\n\n'),
+          body: chart.aspects.map((aspect) => _aspectText(aspect, chart)).join('\\n\\n') +
+              (depth == InterpretationDepth.professional
+                  ? '\\n\\nDie Aspektdeutungen verbinden die tatsächlichen Zeichen- und – sofern vollständig berechnet – Hausstellungen der beteiligten Faktoren. Die Symbolik beschreibt mögliche Dynamiken, keine festgelegten Ereignisse.'
+                  : ''),
         ));
       }
       final patterns = const AspectPatternDetector().detect(chart.positions);
@@ -933,6 +936,9 @@ class RadixInterpreter {
   String _bodyName(String id) => switch (id) {
     'sun'=>'Sonne','moon'=>'Mond','mercury'=>'Merkur','venus'=>'Venus','mars'=>'Mars',
     'jupiter'=>'Jupiter','saturn'=>'Saturn','uranus'=>'Uranus','neptune'=>'Neptun','pluto'=>'Pluto',
-    'north_node_mean'=>'Nördlicher Mondknoten (mittel)',\n    'north_node_true'=>'Nördlicher Mondknoten (wahr)',\n    'lilith_mean'=>'Schwarze Mond-Lilith (mittel)',\n    'lilith_osculating'=>'Schwarze Mond-Lilith (osculierend)', _=>id,
+    'north_node_mean'=>'Nördlicher Mondknoten (mittel)',
+    'north_node_true'=>'Nördlicher Mondknoten (wahr)',
+    'lilith_mean'=>'Schwarze Mond-Lilith (mittel)',
+    'lilith_osculating'=>'Schwarze Mond-Lilith (osculierend)', _=>id,
   };
 }
