@@ -16,6 +16,7 @@ class RadixScreen extends StatelessWidget {
     super.key,
     this.result,
     this.isApproximateBirthTime = false,
+    this.profile,
   });
 
   final ChartCalculationResult? result;
@@ -219,8 +220,10 @@ class RadixScreen extends StatelessWidget {
 
 
 class _RadixInterpretationPanel extends StatefulWidget {
-  const _RadixInterpretationPanel({required this.chart});
+  const _RadixInterpretationPanel({required this.chart, this.profile, this.isApproximateBirthTime = false});
   final ChartCalculationResult chart;
+  final BirthProfile? profile;
+  final bool isApproximateBirthTime;
   @override
   State<_RadixInterpretationPanel> createState() => _RadixInterpretationPanelState();
 }
