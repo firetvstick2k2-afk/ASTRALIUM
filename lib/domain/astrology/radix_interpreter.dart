@@ -943,13 +943,6 @@ class RadixInterpreter {
     _ => 'in den Fischen',
   };
 
-  String _aspectArticle(MajorAspect aspect) => switch (aspect) {
-    MajorAspect.conjunction => 'eine',
-    MajorAspect.sextile => 'ein',
-    MajorAspect.square => 'ein',
-    MajorAspect.trine => 'ein',
-    MajorAspect.opposition => 'eine',
-  };
   int _order(String id) {
     const ids = ['sun','moon','mercury','venus','mars','jupiter','saturn','uranus','neptune','pluto','north_node_mean','north_node_true','lilith_mean','lilith_osculating'];
     final i = ids.indexOf(id); return i < 0 ? 999 : i;
