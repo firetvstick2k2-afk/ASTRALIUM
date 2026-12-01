@@ -557,13 +557,18 @@ class RadixInterpreter {
       }
     }
     final dynamicText = aspectInsights.isEmpty
-        ? 'Die Grundpfeiler zeigen bereits unterschiedliche Seiten deiner '
-            'Persönlichkeit. In den vorliegenden Hauptaspekten findet sich '
-            'jedoch kein zusätzlicher Kontakt zu Sonne oder Mond, aus dem '
-            'sich ein konkretes Spannungs- oder Unterstützungsmuster ableiten '
-            'ließe. Deshalb bleibt dieser Teil bewusst offen, statt dir ein '
-            'allgemeines Verhaltensmuster zuzuschreiben.'
-        : aspectInsights.join('\n\n');
+        ? 'Auch ohne einen zusätzlichen Hauptaspekt erzählen deine drei '
+            'Grundpfeiler bereits eine eigene Geschichte. Sonne, Mond und '
+            'Aszendent verbinden unterschiedliche Bedürfnisse und '
+            'Ausdrucksweisen. Vielleicht kennst du das: Eine Seite von dir '
+            'möchte vorangehen, etwas gestalten und zeigen, was in dir steckt. '
+            'Eine andere Seite braucht vielleicht erst Sicherheit, Ruhe oder '
+            'das Gefühl, wirklich verstanden zu werden. Und nach außen zeigst '
+            'du womöglich nicht immer sofort, was dich innerlich beschäftigt. '
+            'Erkennst du dich in diesem Wechsel zwischen dem, was du nach '
+            'außen zeigst, dem, was du erreichen möchtest, und dem, was du '
+            'emotional brauchst, ein Stück weit wieder?'
+        : aspectInsights.join('\\n\\n');
     final reflection = depth == InterpretationDepth.professional
         ? 'Für eine vollständige astrologische Einordnung müssen zusätzlich '
             'die Herrscher der Zeichen, die konkreten Aspekte und ihre '
