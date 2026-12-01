@@ -124,7 +124,7 @@ class _LicenseScreenState extends State<LicenseScreen> {
                           Text(
                             expired ? 'Abgelaufen' : _remainingText(license.expiresAt!),
                             style: TextStyle(
-                              color: expired ? Colors.red : Colors.green.shade800,
+                              color: expired ? const Color(0xFFFF8A80) : const Color(0xFF8EE0A1),
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -135,6 +135,12 @@ class _LicenseScreenState extends State<LicenseScreen> {
                 ),
                 const SizedBox(height: 12),
                 OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: const Color(0xFFE5C98F),
+                    disabledForegroundColor: const Color(0xFFB8C4D6),
+                    side: const BorderSide(color: Color(0xFFB99D68)),
+                    disabledSide: const BorderSide(color: Color(0xFF8290A4)),
+                  ),
                   onPressed: _busy ? null : _deactivate,
                   icon: const Icon(Icons.logout),
                   label: const Text('Lizenz auf diesem Gerät deaktivieren'),
@@ -143,7 +149,7 @@ class _LicenseScreenState extends State<LicenseScreen> {
                 const SizedBox(height: 24),
                 const Text(
                   'Füge hier deinen TSL1-Lizenzschlüssel aus Licence Studio ein. Die Signatur wird vollständig offline geprüft.',
-                  style: TextStyle(color: Color(0xFF716653), height: 1.5),
+                  style: TextStyle(color: Color(0xFFD5DCE8), height: 1.5),
                 ),
                 const SizedBox(height: 14),
                 TextField(
@@ -189,7 +195,7 @@ class _LicenseScreenState extends State<LicenseScreen> {
               const SizedBox(height: 24),
               const Text(
                 'Der Lizenzschlüssel wird sicher auf diesem Gerät gespeichert und bei jedem App-Start offline geprüft. ASTRALIUM ist nur mit einer gültigen Lizenz nutzbar.',
-                style: TextStyle(color: Color(0xFF82745F), fontSize: 12, height: 1.45),
+                style: TextStyle(color: Color(0xFFC5CEDC), fontSize: 12, height: 1.45),
               ),
             ],
           );
