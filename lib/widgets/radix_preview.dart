@@ -9,7 +9,8 @@ class RadixPreview extends StatelessWidget {
   const RadixPreview({super.key, this.size = 340, this.result, this.style = RadixPdfVisualStyle.celestialNoir, this.light = false});
   final double size;
   final ChartCalculationResult? result;
-  final RadixPdfVisualStyle style;\n  final bool light;
+  final RadixPdfVisualStyle style;
+  final bool light;
 
   @override
   Widget build(BuildContext context) {
@@ -34,10 +35,43 @@ class RadixPreview extends StatelessWidget {
 }
 
 class _RadixPainter extends CustomPainter {
-  _RadixPainter(this.chart);
+  _RadixPainter(this.chart, this.style, this.light);
   final ChartCalculationResult? chart;
+  final RadixPdfVisualStyle style;
+  final bool light;
 
-  static const _gold = Color(0xFFC7A66A);
+  Color get _gold => light ? _lightAccent : _darkAccent;
+  Color get _darkAccent => switch (style) {
+    RadixPdfVisualStyle.celestialNoir => const Color(0xFFD7B978),
+    RadixPdfVisualStyle.classicAstrologica => const Color(0xFFB58B58),
+    RadixPdfVisualStyle.modernMinimal => const Color(0xFF8DB7C9),
+    RadixPdfVisualStyle.mysticCosmos => const Color(0xFFB9A5F5),
+    RadixPdfVisualStyle.astralAtlas => const Color(0xFF8EB8C8),
+  };
+  Color get _lightAccent => switch (style) {
+    RadixPdfVisualStyle.celestialNoir => const Color(0xFF8B6B35),
+    RadixPdfVisualStyle.classicAstrologica => const Color(0xFF80613F),
+    RadixPdfVisualStyle.modernMinimal => const Color(0xFF426D82),
+    RadixPdfVisualStyle.mysticCosmos => const Color(0xFF65508E),
+    RadixPdfVisualStyle.astralAtlas => const Color(0xFF355F72),
+  };
+  Color get _background => light ? const Color(0xFFFAF9F6) : switch (style) {
+    RadixPdfVisualStyle.celestialNoir => const Color(0xFF0B1424),
+    RadixPdfVisualStyle.classicAstrologica => const Color(0xFF29231E),
+    RadixPdfVisualStyle.modernMinimal => const Color(0xFF101A22),
+    RadixPdfVisualStyle.mysticCosmos => const Color(0xFF17112B),
+    RadixPdfVisualStyle.astralAtlas => const Color(0xFF0D1C2A),
+  };
+  Color get _midBackground => light ? const Color(0xFFF0EDE7) : switch (style) {
+    RadixPdfVisualStyle.celestialNoir => const Color(0xFF233653),
+    RadixPdfVisualStyle.classicAstrologica => const Color(0xFF493A2D),
+    RadixPdfVisualStyle.modernMinimal => const Color(0xFF243B48),
+    RadixPdfVisualStyle.mysticCosmos => const Color(0xFF39265F),
+    RadixPdfVisualStyle.astralAtlas => const Color(0xFF244657),
+  };
+  Color get _lineColor => light ? _lightAccent : const Color(0xFF9A8769);
+  Color get _glyphColor => light ? const Color(0xFF282536) : const Color(0xFFF0D9A8);
+  Color get _labelColor => light ? const Color(0xFF55515C) : const Color(0xFFD5CCBD);
   static const _signs = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
   static const _colors = [
     Color(0xFFE0A36F),Color(0xFF9BB9A0),Color(0xFFE0A36F),Color(0xFF9BB9A0),
@@ -220,7 +254,7 @@ class _RadixPainter extends CustomPainter {
       canvas.drawLine(c+Offset(math.cos(angle)*r*.34,math.sin(angle)*r*.34),
         c+Offset(math.cos(angle)*r,math.sin(angle)*r),spokes);
       _text(canvas,_signs[i],c+Offset(math.cos(angle+math.pi/12)*r*.77,math.sin(angle+math.pi/12)*r*.77),_colors[i],r*.105);
-      _text(canvas,(i+1).toString(),c+Offset(math.cos(angle)*r*.48,math.sin(angle)*r*.48),const Color(0xFFB8AA91),r*.05);
+      _text(canvas,(i+1).toString(),c+Offset(math.cos(angle)*r*.48,math.sin(angle)*r*.48),_lineColor,r*.05);
     }
   }
 
