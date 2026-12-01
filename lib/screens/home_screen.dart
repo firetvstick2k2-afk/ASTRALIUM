@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../infrastructure/ephemeris/ephemeris_runtime.dart';
 import '../services/tsl1_license_service.dart';
 import '../screens/profiles_screen.dart';
-import '../screens/animal_companions_screen.dart';
+import '../screens/animal_companions_screen.dart' as animal;
 import '../screens/settings_screen.dart';
 import '../widgets/cosmic_background.dart';
 
@@ -213,7 +213,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
   void _openAnimalHoroscope() {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => AnimalCompanionsScreen(runtime: widget.runtime),
+        builder: (_) => animal.AnimalCompanionsScreen(runtime: widget.runtime),
       ),
     );
   }
