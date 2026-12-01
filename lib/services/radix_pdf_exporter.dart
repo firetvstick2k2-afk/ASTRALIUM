@@ -364,9 +364,6 @@ class RadixPdfExporter {
     'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember',
   ][month - 1];
 
-  String _date(DateTime date) =>
-      '${date.day.toString().padLeft(2, '0')}.${date.month.toString().padLeft(2, '0')}.${date.year}';
-
   String _degree(double value) => '${_sign(value)} · ${(value % 30).toStringAsFixed(2)}°';
 
   String _sign(double longitude) {
