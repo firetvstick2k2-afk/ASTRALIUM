@@ -77,6 +77,76 @@ class AstraliumApp extends StatelessWidget {
             side: const BorderSide(color: Color(0xFF526078)),
           ),
         ),
+        dialogTheme: const DialogThemeData(
+          backgroundColor: Color(0xFF17263D),
+          surfaceTintColor: Color(0xFF17263D),
+          titleTextStyle: TextStyle(
+            color: parchment,
+            fontSize: 20,
+            fontWeight: FontWeight.w600,
+          ),
+          contentTextStyle: TextStyle(color: Color(0xFFD8E0EC), height: 1.45),
+        ),
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(
+            foregroundColor: gold,
+            disabledForegroundColor: const Color(0xFF8290A4),
+            textStyle: const TextStyle(fontWeight: FontWeight.w600),
+          ),
+        ),
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            backgroundColor: gold,
+            foregroundColor: ink,
+            disabledBackgroundColor: const Color(0xFF34445C),
+            disabledForegroundColor: const Color(0xFFB8C4D6),
+          ),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: OutlinedButton.styleFrom(
+            foregroundColor: parchment,
+            side: const BorderSide(color: gold),
+          ),
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          labelStyle: const TextStyle(color: gold),
+          hintStyle: const TextStyle(color: Color(0xFFB8C4D6)),
+          helperStyle: const TextStyle(color: Color(0xFFB8C4D6)),
+          errorStyle: const TextStyle(color: Color(0xFFFF9A9A)),
+          enabledBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: Color(0xFF8293AD)),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: gold, width: 1.6),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          errorBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: Color(0xFFFF7777)),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          focusedErrorBorder: OutlineInputBorder(
+            borderSide: const BorderSide(color: Color(0xFFFF9A9A), width: 1.6),
+            borderRadius: BorderRadius.circular(10),
+          ),
+        ),
+        datePickerTheme: DatePickerThemeData(
+          backgroundColor: const Color(0xFF202D43),
+          surfaceTintColor: const Color(0xFF202D43),
+          headerBackgroundColor: const Color(0xFF111D31),
+          headerForegroundColor: parchment,
+          weekdayStyle: const TextStyle(color: Color(0xFFD8E0EC)),
+          dayStyle: const TextStyle(color: parchment),
+          yearStyle: const TextStyle(color: parchment),
+          dayForegroundColor: WidgetStateProperty.resolveWith((states) =>
+              states.contains(WidgetState.selected) ? ink : parchment),
+          dayBackgroundColor: WidgetStateProperty.resolveWith((states) =>
+              states.contains(WidgetState.selected) ? gold : Colors.transparent),
+          todayForegroundColor: WidgetStateProperty.all(gold),
+          todayBackgroundColor: WidgetStateProperty.all(Colors.transparent),
+          cancelButtonStyle: TextButton.styleFrom(foregroundColor: gold),
+          confirmButtonStyle: TextButton.styleFrom(foregroundColor: gold),
+        ),
       ),
       home: HomeScreen(runtime: runtime, licenseService: licenseService),
     );
