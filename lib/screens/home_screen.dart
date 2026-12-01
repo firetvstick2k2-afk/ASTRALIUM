@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -232,13 +233,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       centerTitle: true,
-                      actions: [
-                        IconButton(
-                          tooltip: 'Begrüßung ändern',
-                          onPressed: _editWelcome,
-                          icon: const Icon(Icons.edit_outlined),
-                        ),
-                      ],
+                      actions: const [SizedBox(width: 12)],
                     ),
                     SliverPadding(
                       padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
@@ -261,58 +256,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ),
                           const SizedBox(height: 14),
-                          GridView.count(
-                            crossAxisCount: 2,
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            crossAxisSpacing: 12,
-                            mainAxisSpacing: 12,
-                            childAspectRatio: 1.2,
-                            children: [
-                              _HomeCategory(
-                                icon: Icons.auto_awesome,
-                                title: 'Horoskope',
-                                subtitle: 'Deine persönlichen Sternenbilder',
-                                onTap: () => Navigator.of(context).push(
-                                  MaterialPageRoute(
-                                    builder: (_) => _HoroscopeHub(
-                                      onBirthChart: _openProfiles,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              _HomeCategory(
-                                icon: Icons.public,
-                                title: 'Mundanastrologie',
-                                subtitle: 'Der Himmel über unserer Welt',
-                                onTap: () => _notReady('Mundanastrologie'),
-                              ),
-                              _HomeCategory(
-                                icon: Icons.nightlight_round,
-                                title: 'Mond & Zyklen',
-                                subtitle: 'Mondphasen und Rhythmen',
-                                onTap: () => _notReady('Mond & Zyklen'),
-                              ),
-                              _HomeCategory(
-                                icon: Icons.menu_book_outlined,
-                                title: 'Astrologie-Wissen',
-                                subtitle: 'Die Sprache der Symbole',
-                                onTap: () => _notReady('Astrologie-Wissen'),
-                              ),
-                              _HomeCategory(
-                                icon: Icons.explore_outlined,
-                                title: 'Astrogeografie',
-                                subtitle: 'Deine Orte und Planetenlinien',
-                                onTap: () => _notReady('Astrogeografie'),
-                              ),
-                              _HomeCategory(
-                                icon: Icons.tune,
-                                title: 'Planeten & Transite',
-                                subtitle: 'Der aktuelle Sternenhimmel',
-                                onTap: () => _notReady('Planeten & Transite'),
-                              ),
-                            ],
-                          ),
+                          const _AstrologyWisdomCard(),
                           const SizedBox(height: 22),
                           const Center(
                             child: Text(
@@ -331,6 +275,124 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 ),
         ),
+      ),
+    );
+  }
+}
+
+class _AstrologyWisdomCard extends StatefulWidget {
+  const _AstrologyWisdomCard();
+
+  @override
+  State<_AstrologyWisdomCard> createState() => _AstrologyWisdomCardState();
+}
+
+class _AstrologyWisdomCardState extends State<_AstrologyWisdomCard> {
+  static const _facts = <(String, String)>[
+    ('Lilith – der Schwarze Mond',
+      'In der astrologischen Symbolik steht Lilith oft für Eigenständigkeit, Grenzen und jene Seiten, die nicht angepasst oder versteckt werden möchten.'),
+    ('Chiron – die verwundete Heilerin',
+      'Chiron beschreibt astrologisch eine empfindsame Stelle: ein Thema, an dem Verletzlichkeit wachsen und mit der Zeit Verständnis für andere entstehen kann.'),
+    ('Der aufsteigende Mondknoten',
+      'Er wird häufig als Symbol für Entwicklung und neue Erfahrungen gelesen – als Einladung, vertraute Muster zu verlassen und Neues zu erproben.'),
+    ('Der absteigende Mondknoten',
+      'Er steht in der Deutung für vertraute Fähigkeiten und Gewohnheiten. Sie können Halt geben, sollten aber nicht jede neue Möglichkeit begrenzen.'),
+    ('Der Aszendent',
+      'Der Aszendent beschreibt die Art, wie wir einer neuen Situation begegnen und wie wir spontan auf unsere Umwelt zugehen.'),
+    ('Das vierte Haus',
+      'Dieses Haus wird mit Wurzeln, Herkunft, Familie und dem inneren Gefühl von Zuhause verbunden – also mit dem, was uns Halt geben kann.'),
+    ('Das siebte Haus',
+      'Das siebte Haus richtet den Blick auf Begegnungen, Partnerschaften und darauf, was wir in engen Beziehungen suchen und lernen.'),
+    ('Saturn',
+      'Saturn symbolisiert Grenzen, Verantwortung und Reifung. Seine Themen entwickeln sich oft durch Geduld, Übung und bewusste Entscheidungen.'),
+    ('Venus',
+      'Venus steht in der astrologischen Symbolsprache für Zuneigung, Werte, Genuss und die Art, wie wir Nähe und Harmonie gestalten.'),
+    ('Mars',
+      'Mars beschreibt Tatkraft, Mut und Durchsetzung. Er zeigt symbolisch, wie wir Initiative ergreifen und mit Widerständen umgehen.'),
+    ('Die Mondphasen',
+      'Der Mondzyklus wird oft als Bild für Wandel gelesen: vom Beginn eines Vorhabens über Wachstum und Höhepunkt bis zum Loslassen.'),
+    ('Aspekte',
+      'Aspekte bezeichnen die Winkelbeziehungen zwischen Planeten. In der Deutung zeigen sie, welche Kräfte leichter zusammenwirken oder Spannung erzeugen können.'),
+    ('Rückläufige Planeten',
+      'Rückläufigkeit ist eine scheinbare Bewegung aus Sicht der Erde. Astrologisch wird sie oft als Anlass verstanden, Themen zu überprüfen und nach innen zu wenden.'),
+    ('Das zehnte Haus',
+      'Das zehnte Haus wird mit Berufung, öffentlicher Rolle und dem verbunden, wofür wir Verantwortung übernehmen oder sichtbar werden möchten.'),
+    ('Elemente: Feuer, Erde, Luft und Wasser',
+      'Die vier Elemente bündeln unterschiedliche Qualitäten: Begeisterung, Beständigkeit, Austausch und Gefühl. Ihr Zusammenspiel prägt die astrologische Symbolik.'),
+    ('Die Sonne',
+      'Die Sonne steht im Geburtshoroskop symbolisch für Identität, Lebenskraft und die Entwicklung eines eigenen Ausdrucks.'),
+    ('Der Mond',
+      'Der Mond wird mit Gefühlen, Bedürfnissen, Gewohnheiten und dem verbunden, was uns emotional Sicherheit vermittelt.'),
+    ('Jupiter',
+      'Jupiter symbolisiert Wachstum, Zuversicht, Sinnsuche und den Wunsch, den eigenen Horizont zu erweitern.'),
+  ];
+
+  int _index = 0;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(seconds: 14), (_) => _next());
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  void _next() => setState(() => _index = (_index + 1) % _facts.length);
+
+  @override
+  Widget build(BuildContext context) {
+    final fact = _facts[_index];
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: const Color(0xFF17263D).withOpacity(.94),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: const Color(0xFFB99D68).withOpacity(.58)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: const [
+              Icon(Icons.auto_awesome, color: Color(0xFFE5C98F), size: 20),
+              SizedBox(width: 9),
+              Text('WUSSTEST DU?!',
+                style: TextStyle(color: Color(0xFFE5C98F), letterSpacing: 1.8,
+                  fontSize: 13, fontWeight: FontWeight.w800)),
+            ],
+          ),
+          const SizedBox(height: 13),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 350),
+            child: Column(
+              key: ValueKey(_index),
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(fact.$1, style: const TextStyle(color: Color(0xFFF2E7D2),
+                  fontSize: 18, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 8),
+                Text(fact.$2, style: const TextStyle(color: Color(0xFFD5DCE8),
+                  fontSize: 14, height: 1.5)),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton.icon(
+              onPressed: _next,
+              icon: const Icon(Icons.autorenew, size: 17),
+              label: const Text('Nächstes Wissen'),
+              style: TextButton.styleFrom(foregroundColor: const Color(0xFFE5C98F)),
+            ),
+          ),
+        ],
       ),
     );
   }
