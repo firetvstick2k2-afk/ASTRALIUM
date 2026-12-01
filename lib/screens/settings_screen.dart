@@ -219,11 +219,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ],
           const SizedBox(height: 16),
           Card(
+            color: const Color(0xFF17263D),
             child: ListTile(
               leading: const Icon(Icons.verified_user_outlined, color: Color(0xFF9A7135)),
-              title: const Text('ASTRALIUM-Lizenz', style: TextStyle(color: Color(0xFF17263D), fontWeight: FontWeight.w600)),
-              subtitle: const Text('Lizenzschlüssel eingeben und Aktivierung verwalten'),
-              trailing: const Icon(Icons.chevron_right),
+              title: const Text('ASTRALIUM-Lizenz', style: TextStyle(color: Color(0xFFF2E7D2), fontWeight: FontWeight.w600)),
+              subtitle: const Text('Lizenzschlüssel eingeben und Aktivierung verwalten', style: TextStyle(color: Color(0xFFD5DCE8))),
+              trailing: const Icon(Icons.chevron_right, color: Color(0xFFE5C98F)),
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => LicenseScreen(service: widget.licenseService)),
               ),
@@ -266,6 +267,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final isActive = widget.runtime.activeKernelId == kernel.id;
     final anotherKernelActive = widget.runtime.hasActiveEngine && !isActive;
     return Card(
+      color: const Color(0xFF17263D),
       margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -278,7 +280,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   child: Text(
                     kernel.title,
                     style: const TextStyle(
-                      color: Color(0xFF17263D),
+                      color: Color(0xFFF2E7D2),
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
                     ),
@@ -286,30 +288,33 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 if (isActive)
                   const Chip(
-                    avatar: Icon(Icons.stars, size: 16, color: Colors.green),
-                    label: Text('Aktiv für Berechnungen'),
+                    backgroundColor: Color(0xFF263D52),
+                    avatar: Icon(Icons.stars, size: 16, color: Color(0xFF8EE0A1)),
+                    label: Text('Aktiv für Berechnungen', style: TextStyle(color: Color(0xFFF1F4FA))),
                   )
                 else if (path != null)
                   const Chip(
-                    avatar: Icon(Icons.check_circle, size: 16, color: Colors.green),
-                    label: Text('Lokal gespeichert'),
+                    backgroundColor: Color(0xFF263D52),
+                    avatar: Icon(Icons.check_circle, size: 16, color: Color(0xFF8EE0A1)),
+                    label: Text('Lokal gespeichert', style: TextStyle(color: Color(0xFFF1F4FA))),
                   )
                 else if (kernel.id == 'de442')
-                  const Chip(label: Text('Empfohlen')),
+                  const Chip(backgroundColor: Color(0xFF263D52), label: Text('Empfohlen', style: TextStyle(color: Color(0xFFF1F4FA)))),
               ],
             ),
-            Text(kernel.coverage, style: const TextStyle(color: Color(0xFFEAF0FA))),
+            Text(kernel.coverage, style: const TextStyle(color: Color(0xFFF1F4FA))),
             Text(kernel.sizeLabel, style: const TextStyle(color: Color(0xFFEAF0FA))),
             if (path != null)
               Text(
                 'Lokal gespeichert: ${File(path).parent.path}',
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 11, color: Color(0xFF596579)),
+                style: const TextStyle(fontSize: 11, color: Color(0xFFB8C4D6)),
               ),
             const SizedBox(height: 12),
             if (path != null && !isActive) ...[
               FilledButton.icon(
+                style: FilledButton.styleFrom(backgroundColor: const Color(0xFF315D91), foregroundColor: Colors.white, disabledBackgroundColor: const Color(0xFF34445A), disabledForegroundColor: const Color(0xFFD0D8E4)),
                 onPressed: isBusy || anotherKernelActive
                     ? null
                     : () => _activate(kernel),
@@ -319,15 +324,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     : 'Für Berechnungen aktivieren'),
               ),
               OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(foregroundColor: const Color(0xFFE5C98F), side: const BorderSide(color: Color(0xFFB99D68)), disabledForegroundColor: const Color(0xFFB8C4D6)),
                 onPressed: isBusy ? null : () => _delete(kernel),
                 icon: const Icon(Icons.delete_outline),
                 label: const Text('Vom Gerät löschen'),
               ),
             ] else if (isActive)
               const Text('Diese Datei bleibt bis zum Beenden der App geöffnet.',
-                  style: TextStyle(color: Color(0xFF596579), fontSize: 12))
+                  style: TextStyle(color: Color(0xFFB8C4D6), fontSize: 12))
             else if (path == null)
               FilledButton.icon(
+                style: FilledButton.styleFrom(backgroundColor: const Color(0xFF315D91), foregroundColor: Colors.white, disabledBackgroundColor: const Color(0xFF34445A), disabledForegroundColor: const Color(0xFFD0D8E4)),
                 onPressed: isBusy ? null : () => _download(kernel),
                 icon: isDownloading
                     ? const SizedBox(
@@ -341,6 +348,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             if (!isActive) ...[
               const SizedBox(height: 8),
               OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(foregroundColor: const Color(0xFFE5C98F), side: const BorderSide(color: Color(0xFFB99D68)), disabledForegroundColor: const Color(0xFFB8C4D6)),
                 onPressed: isBusy ? null : () => _import(kernel),
                 icon: const Icon(Icons.folder_open),
                 label: const Text('Datei offline importieren'),
@@ -349,6 +357,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             if (path != null && Platform.isAndroid) ...[
               const SizedBox(height: 8),
               OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(foregroundColor: const Color(0xFFE5C98F), side: const BorderSide(color: Color(0xFFB99D68)), disabledForegroundColor: const Color(0xFFB8C4D6)),
                 onPressed: isBusy ? null : () => _export(kernel),
                 icon: const Icon(Icons.save_alt),
                 label: const Text('Datei speichern unter …'),
