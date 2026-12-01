@@ -44,7 +44,7 @@ class RadixPdfExporter {
     required RadixPdfMetadata metadata,
     required RadixPdfVisualStyle style,
     required RadixPdfEdition edition,
-    required Uint8List wheelPng,
+    required Uint8List wheelPngDark,\n    required Uint8List wheelPngLight,
   }) async {
     if (!chart.isValid) {
       throw ArgumentError('Für den PDF-Export wird ein gültiges Radix benötigt.');
@@ -55,7 +55,7 @@ class RadixPdfExporter {
         interpretation: interpretation,
         metadata: metadata,
         style: style,
-        wheelPng: wheelPng,
+        wheelPng: wheelPngDark,
         dark: true,
       );
       await Printing.sharePdf(
