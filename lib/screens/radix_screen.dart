@@ -9,6 +9,7 @@ import '../domain/astrology/radix_interpreter.dart';
 import '../domain/astrology/radix_visual_style.dart';
 import '../models/birth_profile.dart';
 import '../services/radix_pdf_exporter.dart';
+import '../services/radix_export_logger.dart';
 import '../widgets/radix_preview.dart';
 
 class RadixScreen extends StatelessWidget {
@@ -377,8 +378,11 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
   bool _exporting = false;
   double _progress = 0;
   String _progressMessage = 'Bereite Export vor …';
+  final RadixExportLogger _logger = RadixExportLogger();
 
   void _reportProgress(double value, String message) {
+    _logger.record('FORTSCHRITT ${(value * 100).round()}%: $message');
+    _logger.recordMemory(message);
     if (!mounted) return;
     setState(() {
       _progress = value;
@@ -387,15 +391,21 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
   }
 
   Future<Uint8List> _captureWheel() async {
+    _logger.record('SCHRITT: RenderObject der Radix-Vorschau suchen');
+    _logger.recordMemory('vor Grafikaufnahme');
     final renderObject = _wheelKey.currentContext?.findRenderObject();
     if (renderObject is! RenderRepaintBoundary) {
       throw StateError('Die Radix-Vorschau konnte nicht vorbereitet werden.');
     }
+    _logger.record('SCHRITT: RenderObject gefunden; Bildaufnahme mit PixelRatio 2 beginnt');
     final image = await renderObject.toImage(pixelRatio: 2);
     try {
+      _logger.record('Grafikaufnahme fertig: ${image.width}x${image.height} px');
       final data = await image.toByteData(format: ui.ImageByteFormat.png);
       if (data == null) throw StateError('Die Radix-Grafik konnte nicht exportiert werden.');
-      return data.buffer.asUint8List();
+      final bytes = data.buffer.asUint8List();
+      _logger.recordImage(width: image.width, height: image.height, pngBytes: bytes.length, pixelRatio: 2);
+      return bytes;
     } finally {
       image.dispose();
     }
@@ -404,6 +414,20 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
   Future<void> _export() async {
     final style = _style;
     if (style == null || _exporting) return;
+    _logger.startExport();
+    _logger.recordChart(
+      engineId: widget.chart.engineId,
+      engineVersion: widget.chart.engineVersion,
+      positions: widget.chart.positions.length,
+      aspects: widget.chart.aspects.length,
+      houses: widget.chart.houseCuspsDegrees.length,
+      interpretationSections: widget.interpretation.sections.length,
+      interpretationCharacters: widget.interpretation.sections.fold<int>(0, (sum, section) => sum + section.body.length),
+      style: style.name,
+      edition: _edition.name,
+      depth: widget.interpretation.depth.name,
+    );
+    _logger.recordMemory('unmittelbar vor Exportstart');
     setState(() {
       _exporting = true;
       _progress = 0.08;
@@ -412,6 +436,7 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
     try {
       await WidgetsBinding.instance.endOfFrame;
       final wheelPng = await _captureWheel();
+      _logger.record('SCHRITT: Radix-PNG erfolgreich erzeugt (${wheelPng.length} Bytes)');
       _reportProgress(0.28, 'Radix-Daten werden zusammengestellt …');
       await Future<void>.delayed(Duration.zero);
       final profile = widget.profile;
@@ -432,10 +457,33 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
         onProgress: _reportProgress,
       );
       if (mounted) Navigator.of(context).pop();
-    } catch (error) {
+    } catch (error, stackTrace) {
+      _logger.recordError(error, stackTrace);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('PDF-Export fehlgeschlagen: $error')),
+        SnackBar(
+          duration: const Duration(seconds: 15),
+          content: Text('PDF-Export fehlgeschlagen: $error'),
+          action: SnackBarAction(
+            label: 'LOG SPEICHERN',
+            onPressed: () async {
+              try {
+                final path = await _logger.saveToDownloads();
+                if (!mounted || path == null) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Diagnose-Log wurde gespeichert.')),
+                );
+              } catch (saveError, saveStack) {
+                _logger.record('LOG-SPEICHERFEHLER: $saveError');
+                _logger.record('LOG-SPEICHER-STACKTRACE: $saveStack');
+                if (!mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Log konnte nicht gespeichert werden: $saveError')),
+                );
+              }
+            },
+          ),
+        ),
       );
       setState(() {
         _exporting = false;
