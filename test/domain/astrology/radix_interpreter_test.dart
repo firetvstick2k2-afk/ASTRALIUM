@@ -109,6 +109,24 @@ void main() {
     expect(ruler.body, isNot(contains('im Zeichen Widder')));
   });
 
+  test('professional planet sections use distinct factor-specific reflection prompts', () {
+    final professional = interpreter.interpret(
+      chart,
+      depth: InterpretationDepth.professional,
+    );
+    final sun = professional.sections.firstWhere(
+      (section) => section.title.startsWith('Sonne im'),
+    );
+    final mercury = professional.sections.firstWhere(
+      (section) => section.title.startsWith('Merkur im'),
+    );
+
+    expect(sun.body, contains('Wo möchtest du deine eigene Richtung deutlicher zeigen'));
+    expect(mercury.body, contains('Bei welchen Themen hilft dir ein offenes Gespräch'));
+    expect(sun.body, isNot(contains('Die Stellung allein legt keine feste Verhaltensweise fest')));
+    expect(mercury.body, isNot(contains('Die Stellung allein legt keine feste Verhaltensweise fest')));
+  });
+
   test('compact interpretation is shorter and focuses on chart highlights', () {
     final compact = interpreter.interpret(chart, depth: InterpretationDepth.compact);
     final professional = interpreter.interpret(chart, depth: InterpretationDepth.professional);
