@@ -105,7 +105,7 @@ class RadixScreen extends StatelessWidget {
                         ),
                       if (chart.midheavenLongitudeDegrees != null)
                         _ValueLine(
-                          label: 'Medium Coeli',
+                          label: 'Himmelsmitte (MC)',
                           value: chart.midheavenLongitudeDegrees!.toStringAsFixed(2) + '°',
                         ),
                       const Divider(color: Color(0xFF526078), height: 22),
@@ -119,7 +119,7 @@ class RadixScreen extends StatelessWidget {
                       const SizedBox(height: 8),
                       for (final position in chart.positions)
                         _ValueLine(
-                          label: position.bodyId,
+                          label: _germanBodyName(position.bodyId),
                           value: position.longitudeDegrees.toStringAsFixed(2) + '°' +
                               (position.isRetrograde ? ' ℞' : ''),
                         ),
@@ -139,14 +139,15 @@ class RadixScreen extends StatelessWidget {
                         ),
                       for (final aspect in chart.aspects)
                         _ValueLine(
-                          label: aspect.firstBodyId + ' – ' + aspect.secondBodyId +
+                          label: _germanBodyName(aspect.firstBodyId) + ' – ' +
+                              _germanBodyName(aspect.secondBodyId) +
                               ' · ' + aspect.aspect.displayName,
-                          value: 'Orb ' + aspect.orbDegrees.toStringAsFixed(2) + '°',
+                          value: 'Abweichung ' + aspect.orbDegrees.toStringAsFixed(2) + '°',
                         ),
                       if (chart.houseCuspsDegrees.isNotEmpty) ...[
                         const Divider(color: Color(0xFF526078), height: 22),
                         Text(
-                          'Häusersystem: ' + (chart.effectiveHouseSystem ?? 'unbekannt'),
+                          'Häusersystem: ' + _germanHouseSystemName(chart.effectiveHouseSystem),
                           style: const TextStyle(color: Color(0xFFD5CCBD)),
                         ),
                         for (var i = 0; i < chart.houseCuspsDegrees.length; i++)
@@ -377,6 +378,50 @@ class _RadixMagnifierState extends State<_RadixMagnifier> {
       ),
     );
   }
+}
+
+
+/// Converts stable calculation identifiers into reader-friendly German labels.
+/// Unknown identifiers remain visible instead of being silently discarded.
+String _germanBodyName(String bodyId) => switch (bodyId.toLowerCase()) {
+  'sun' => 'Sonne',
+  'moon' => 'Mond',
+  'mercury' => 'Merkur',
+  'venus' => 'Venus',
+  'mars' => 'Mars',
+  'jupiter' => 'Jupiter',
+  'saturn' => 'Saturn',
+  'uranus' => 'Uranus',
+  'neptune' => 'Neptun',
+  'pluto' => 'Pluto',
+  'north_node_mean' => 'Aufsteigender Mondknoten (mittlere Position)',
+  'north_node_true' || 'north_node_osculating' => 'Aufsteigender Mondknoten (wahre Position)',
+  'south_node_mean' => 'Absteigender Mondknoten (mittlere Position)',
+  'south_node_true' || 'south_node_osculating' => 'Absteigender Mondknoten (wahre Position)',
+  'lilith_mean' => 'Schwarzer Mond (mittlere Lilith)',
+  'lilith_osculating' || 'lilith_true' => 'Schwarzer Mond (wahre Lilith)',
+  'chiron' => 'Chiron',
+  'ceres' => 'Ceres',
+  'pallas' => 'Pallas',
+  'juno' => 'Juno',
+  'vesta' => 'Vesta',
+  _ => bodyId,
+};
+
+String _germanHouseSystemName(String? system) {
+  final normalized = system?.trim().toLowerCase();
+  return switch (normalized) {
+    'placidus' => 'Placidus-Häusersystem',
+    'koch' => 'Koch-Häusersystem',
+    'whole sign' || 'whole_sign' || 'wholesign' => 'Ganzzeichenhäuser',
+    'equal' || 'equal house' || 'equal_house' => 'Gleiches Häusersystem',
+    'regiomontanus' => 'Regiomontanus-Häusersystem',
+    'campanus' => 'Campanus-Häusersystem',
+    'porphyry' => 'Porphyrius-Häusersystem',
+    'alcabitius' => 'Alcabitius-Häusersystem',
+    null || '' => 'unbekannt',
+    _ => system!,
+  };
 }
 
 class _ValueLine extends StatelessWidget {
