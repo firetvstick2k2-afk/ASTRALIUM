@@ -185,3 +185,66 @@
 - Build #298 (Run `46528618082`) auf Commit `9d70253388021e1e32111e442811ff41f1d06b4c` war vollständig erfolgreich: Android Analyze, Tests, Debug-APK und signierte Release-APK.
 - Neuester Code-Stand: Commit `7b95d0d19f6eb4844af14d57ca38ab75d181ab01`. CI für diesen finalen Commit ist noch nicht verifiziert; ein vorheriger Lauf wurde durch nachfolgende Commits abgelöst.
 - Nächste Schritte: CI für den aktuellen Stand erfolgreich abschließen, anschließend Aspekttexte und die Verknüpfung weiterer Faktoren weiter personalisieren. Keine Zukunftsprognosen als sichere Ereignisse formulieren; astrologische Ausblicke bleiben symbolische Tendenzen und Reflexionsangebote.
+
+
+## Neuer Produktentscheid – Startseite, Begrüßung und Navigation (01.12.2026)
+**Status: verbindlich geplantes UX-Konzept, noch nicht implementiert.** Der Nutzer möchte, dass Ideen, Entscheidungen und offene Punkte laufend in den Handoff-Dateien festgehalten werden.
+
+### Persönliche Startseite
+- Hauptnavigation auf der Startseite mit **Symbolen/Icons und kurzen Beschreibungen**, nicht mit großen Bildkacheln.
+- Dunkles Navy-/Schwarzblaues Erscheinungsbild mit goldenen Akzenten passend zum bestehenden ASTRALIUM-Auftritt.
+- Oben ASTRALIUM-Branding und Drei-Striche-Menü.
+- Zentral eine persönliche Begrüßung mit echtem Vornamen, einem wechselnden astrologischen Titel und einem poetischen Sternengedanken.
+- Beispielaufbau: **„Guten Abend, Sandra“** / **„Sternenwanderin ✨“** / darunter ein wechselnder Spruch. Den Vornamen nur einmal nennen; niemals „Guten Abend, Sandra“ plus „Seelenleserin Sandra“ direkt darunter.
+- Begrüßungssprüche bzw. Titel sollen automatisch rotieren, z. B. beim Öffnen der Startseite. Möglichst keine direkte Wiederholung der zuletzt angezeigten Kombination. Tageszeitabhängige Begrüßung (Guten Morgen/Tag/Abend/Nacht).
+- Beim ersten Start nach dem Vornamen fragen; den Namen lokal im Nutzerprofil speichern und später änderbar machen.
+- Für wechselnde Titel eine passende Anredeform berücksichtigen (z. B. Seelenleserin/Seelenleser, Sternenwanderin/Sternenwanderer, Himmelsdeuterin/Himmelsdeuter, Hüterin/Hüter der Sterne). Die Auswahl/Ermittlung der Anredeform muss respektvoll und änderbar sein; nicht aus dem Vornamen ableiten.
+- Beispiel-Sternengedanke: „Der Mond bewahrt die Geheimnisse der Nacht – und die Sterne laden dich ein, deine eigene Geschichte zu entdecken.“
+- Begrüßungsbild/Illustration mit Mond und Sternenhimmel ist als Designidee vorgemerkt; Rechte/Lizenz für verwendete Assets beachten.
+
+### Geplante Hauptkategorien auf der Startseite
+Die Navigation soll sechs oder weniger klare Haupteinstiege mit Icons bieten. **„Horoskope“ ist eine übergeordnete Hauptkategorie**, unter der die verschiedenen Horoskoparten als Untermenü/Übersicht erscheinen. Der Nutzer hat ausdrücklich klargestellt, dass Geburtshoroskop, Partnerhoroskop, Tierhoroskop und Mensch-Tier-Horoskop nicht als voneinander isolierte gleichrangige Startkacheln verteilt werden sollen, sondern unter dem gemeinsamen Bereich „Horoskope“ zusammengehören.
+
+Vorgesehene Inhalte unter **Horoskope** (bestehende Funktionsplanung bündeln und ergänzen):
+- Geburtshoroskop / persönliches Radix
+- Partnerhoroskop
+- Synastrie (als eigene Vergleichsmethode innerhalb/aus dem Partnerhoroskop erreichbar)
+- Composite-Horoskop
+- Davison-Horoskop
+- Familienhoroskop
+- Kinderhoroskop
+- Tierhoroskop
+- Mensch-Tier-Horoskop / Mensch-Tier-Synastrie
+- Freundschafts- und weitere Beziehungs-/Gruppenhoroskope
+- Jahreshoroskop
+- Tages-, Wochen- und Monatshoroskop
+- Transit-Horoskop / aktuelle Zeitqualität
+- Solarhoroskop (Solar Return) und Lunar Return
+- Berufungs-, Berufs- und Finanzthemen
+- Seelenplan sowie „Warum bin ich hier?“ als gewünschte persönliche/spirituelle Auswertungsangebote; fachliche Ausgestaltung später gemeinsam definieren.
+
+Weitere mögliche Hauptbereiche der Startseite:
+- **Mundanastrologie** als eigener Hauptbereich (bereits früher ausdrücklich gewünscht), nicht nur als Unterpunkt von Horoskope.
+- **Planeten & Transite** nur dann als eigene Kategorie, wenn es als Wissens-/Live-Himmel-Bereich klar von den persönlichen Transit-Horoskopen abgegrenzt ist; persönliche Transit-Auswertungen gehören unter Horoskope.
+- **Mond & Zyklen** als eigener Wissens-/Kalenderbereich.
+- **Astrologie-Wissen** als Nachschlagewerk.
+- **Astrogeografie / Astrokartografie** als eigener Bereich oder späterer Einstieg; Relokation und Local Space fachlich getrennt halten.
+- **Partnerschaft** kann als direkter Schnellzugriff angeboten werden, soll aber nicht die Partnerhoroskop-Funktion doppelt oder unabhängig vom Horoskope-Bereich verwalten.
+- Die endgültige Anzahl und Reihenfolge der Hauptkategorien bleibt gemeinsam zu entscheiden; keine vorzeitige Implementierung.
+
+### Drei-Striche-Menü (Drawer)
+- Meine Profile
+- Gespeicherte Radixe
+- Meine Horoskop-Auswertungen / Berichte
+- Favoriten
+- Einstellungen
+- Erscheinungsbild
+- Über ASTRALIUM
+- Verwaltungs-/Komfortfunktionen bleiben im Drawer; die astrologischen Hauptfunktionen gehören in die Hauptnavigation.
+
+### UX- und Architekturhinweise
+- Begrüßung, Titelrotation und Spruchsammlung als getrennte, lokal verfügbare Bausteine planen (z. B. HomeGreeting/GreetingRepository); offline nutzbar.
+- Keine Wiederholung des Vornamens im wechselnden Titel, wenn er bereits in der Hauptbegrüßung steht.
+- Startseite soll nach der Begrüßung die Icon-Hauptkategorien zeigen und nicht wie eine Ansammlung beliebiger Einzelmodule wirken.
+- Bestehende Radix-Berechnung, Hevelius-/Ephemeriden-Engine, Lizenz-/TSL1-System und Profilberechnungen unverändert lassen, wenn nur die Navigation gebaut wird.
+- Umsetzung erst nach gemeinsamer Verfeinerung und Priorisierung der Kategorien. Dieses Konzept ist Planung, kein bereits implementierter Funktionsstand.
