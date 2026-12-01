@@ -381,3 +381,14 @@ Beispiel für die gewünschte Nähe und Wärme (Stilreferenz, kein festes Textba
 4. Danach systematische UI-Kontrastprüfung: Geburtsprofil-Dialog, Tierprofil-Dialog, Datums-/Zeitdialoge, Ortssuche, Einstellungen, Lizenz, Radix, PDF-Exportdialog, Drawer und Untermenüs. Besonders Abbrechen/OK prüfen.
 5. Erst danach astrologische Mensch-Tier-Interpretation beginnen. Bestehende Ephemeriden-Engine nicht verändern; zunächst prüfen, welche vorhandenen Berechnungsfunktionen für Tier- und Ereignisdatum wiederverwendbar sind.
 6. PDF-Export des Geburtshoroskops nicht umbauen, solange der Nutzer dies nicht ausdrücklich wünscht.
+
+## Radix-Deutungen – Qualitätsverbesserung nach Nutzerfeedback (01.12.2026)
+- Die Aspektberechnung schließt Vergleiche zwischen alternativen Berechnungsvarianten desselben symbolischen Faktors aus: mittlerer/wahrer Mondknoten sowie mittlere/osculierende Schwarze Mond-Lilith. Diese Varianten sind keine zwei unabhängigen Himmelskörper für einen Aspekt miteinander.
+- Die Aspekttexte in `radix_interpreter.dart` nennen die tatsächlich beteiligten Faktoren sowie deren Zeichen und – nur bei vollständigen Hausspitzen – Häuser. Die Deutung erklärt je nach Aspektart die mögliche Dynamik, statt dieselbe allgemeine Erklärung zu wiederholen.
+- Der pauschale professionelle Reflexionssatz bei jeder Planetenstellung wurde durch faktorbezogene Reflexionsfragen ersetzt.
+- Regressionstests ergänzt: keine Aspekte zwischen alternativen Faktorvarianten; konkrete Aspektdeutung mit Zeichen-/Hauskontext; unterschiedliche Reflexionsfragen für Sonne und Merkur.
+- Tierprofil-Syntax-/Strukturreparatur: Geburtszeitvalidator ist vollständig geschlossen und prüft HH:MM; Namensvalidator bleibt ein Namensvalidator. Ein doppelter, nach dem Dialog-Klassenende angehängter Formularrest wurde entfernt.
+- Aktueller Branch-HEAD zum Zeitpunkt dieser Notiz: `451ba5e7e646dcca8c8498fcd61fba78a9917251`.
+- **CI für diesen HEAD noch nicht verifiziert.** Der letzte sichtbare Actions-Lauf #420 lief auf dem früheren Commit `8ed8b67` und scheiterte an dem inzwischen entfernten doppelten Formularrest in `animal_companions_screen.dart`. Für den aktuellen HEAD liegt noch kein auslesbares Check-Run-Ergebnis vor. Keine APK installieren oder als geprüft bezeichnen.
+- Unverändert: Ephemeriden-Engine, Package Name/Application ID, Lizenzsystem, TSL1, Licence Studio, Product Claim, Topf-Secret-Admin-Aktivierung und `main`.
+
