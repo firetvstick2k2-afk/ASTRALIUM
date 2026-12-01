@@ -36,6 +36,7 @@ class RadixPdfExporter {
     required RadixPdfVisualStyle style,
     required RadixPdfEdition edition,
     required Uint8List wheelPng,
+    void Function(double progress, String message)? onProgress,
   }) async {
     if (!chart.isValid) {
       throw ArgumentError('Für den PDF-Export wird ein gültiges Radix benötigt.');
@@ -48,6 +49,7 @@ class RadixPdfExporter {
       style: style,
       wheelPng: wheelPng,
       dark: dark,
+      onProgress: onProgress,
     );
     await Printing.sharePdf(
       bytes: bytes,
@@ -64,7 +66,10 @@ class RadixPdfExporter {
     required RadixPdfVisualStyle style,
     required Uint8List wheelPng,
     required bool dark,
+    void Function(double progress, String message)? onProgress,
   }) async {
+    onProgress?.call(0.35, 'PDF-Grundgerüst wird vorbereitet …');
+    await Future<void>.delayed(Duration.zero);
     final colors = _Palette(dark: dark, style: style);
     final document = pw.Document(
       title: 'ASTRALIUM – Radix von ${metadata.name}',
@@ -167,6 +172,8 @@ class RadixPdfExporter {
         ),
       ),
     );
+    onProgress?.call(0.52, 'Titelseite wird aufgebaut …');
+    await Future<void>.delayed(Duration.zero);
 
     document.addPage(
       pw.MultiPage(
@@ -266,7 +273,12 @@ class RadixPdfExporter {
         ],
       ),
     );
-    return document.save();
+    onProgress?.call(0.76, 'Radix-Deutung und Berechnungen werden eingefügt …');
+    await Future<void>.delayed(Duration.zero);
+    onProgress?.call(0.9, 'PDF wird fertiggestellt …');
+    final bytes = await document.save();
+    onProgress?.call(0.97, 'PDF ist bereit und wird zum Teilen geöffnet …');
+    return bytes;
   }
 
   pw.Widget _header(_Palette colors, String label) => pw.Container(
