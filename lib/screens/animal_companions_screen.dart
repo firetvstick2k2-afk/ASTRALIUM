@@ -9,9 +9,14 @@ import '../widgets/cosmic_background.dart';
 import 'profiles_screen.dart';
 
 class AnimalCompanionsScreen extends StatefulWidget {
-  const AnimalCompanionsScreen({super.key, required this.runtime});
+  const AnimalCompanionsScreen({
+    super.key,
+    required this.runtime,
+    this.openCreateOnStart = false,
+  });
 
   final EphemerisRuntime runtime;
+  final bool openCreateOnStart;
 
   @override
   State<AnimalCompanionsScreen> createState() => _AnimalCompanionsScreenState();
@@ -23,6 +28,7 @@ class _AnimalCompanionsScreenState extends State<AnimalCompanionsScreen> {
   List<AnimalCompanion> _companions = [];
   List<BirthProfile> _profiles = [];
   bool _loading = true;
+  bool _autoCreateHandled = false;
 
   @override
   void initState() {
@@ -38,6 +44,12 @@ class _AnimalCompanionsScreenState extends State<AnimalCompanionsScreen> {
       _profiles = values[1] as List<BirthProfile>;
       _loading = false;
     });
+    if (widget.openCreateOnStart && !_autoCreateHandled) {
+      _autoCreateHandled = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _addCompanion();
+      });
+    }
   }
 
   Future<void> _openPeople() async {
