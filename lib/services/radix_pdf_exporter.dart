@@ -8,7 +8,7 @@ import '../domain/astrology/chart_calculation_result.dart';
 import '../domain/astrology/radix_visual_style.dart';
 import '../domain/astrology/radix_interpreter.dart';
 
-enum RadixPdfEdition { dark, light, both }
+enum RadixPdfEdition { dark, light }
 
 class RadixPdfMetadata {
   const RadixPdfMetadata({
@@ -35,40 +35,26 @@ class RadixPdfExporter {
     required RadixPdfMetadata metadata,
     required RadixPdfVisualStyle style,
     required RadixPdfEdition edition,
-    required Uint8List wheelPngDark,
-    required Uint8List wheelPngLight,
+    required Uint8List wheelPng,
   }) async {
     if (!chart.isValid) {
       throw ArgumentError('Für den PDF-Export wird ein gültiges Radix benötigt.');
     }
-    if (edition == RadixPdfEdition.dark || edition == RadixPdfEdition.both) {
-      final bytes = await _build(
-        chart: chart,
-        interpretation: interpretation,
-        metadata: metadata,
-        style: style,
-        wheelPng: wheelPngDark,
-        dark: true,
-      );
-      await Printing.sharePdf(
-        bytes: bytes,
-        filename: 'ASTRALIUM_Radix_${_safeName(metadata.name)}_Noir.pdf',
-      );
-    }
-    if (edition == RadixPdfEdition.light || edition == RadixPdfEdition.both) {
-      final bytes = await _build(
-        chart: chart,
-        interpretation: interpretation,
-        metadata: metadata,
-        style: style,
-        wheelPng: wheelPngLight,
-        dark: false,
-      );
-      await Printing.sharePdf(
-        bytes: bytes,
-        filename: 'ASTRALIUM_Radix_${_safeName(metadata.name)}_Print.pdf',
-      );
-    }
+    final dark = edition == RadixPdfEdition.dark;
+    final bytes = await _build(
+      chart: chart,
+      interpretation: interpretation,
+      metadata: metadata,
+      style: style,
+      wheelPng: wheelPng,
+      dark: dark,
+    );
+    await Printing.sharePdf(
+      bytes: bytes,
+      filename: dark
+          ? 'ASTRALIUM_Radix_${_safeName(metadata.name)}_Noir.pdf'
+          : 'ASTRALIUM_Radix_${_safeName(metadata.name)}_Print.pdf',
+    );
   }
 
   Future<Uint8List> _build({
