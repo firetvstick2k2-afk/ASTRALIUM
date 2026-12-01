@@ -2,12 +2,14 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../domain/astrology/aspect_calculator.dart';
 import '../domain/astrology/chart_calculation_result.dart';
+import '../domain/astrology/radix_visual_style.dart';
 
 /// Draws a data-driven Radix when calculation results are supplied.
 class RadixPreview extends StatelessWidget {
-  const RadixPreview({super.key, this.size = 340, this.result});
+  const RadixPreview({super.key, this.size = 340, this.result, this.style = RadixPdfVisualStyle.celestialNoir});
   final double size;
   final ChartCalculationResult? result;
+  final RadixPdfVisualStyle style;
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +18,7 @@ class RadixPreview extends StatelessWidget {
       width: size,
       height: size,
       child: CustomPaint(
-        painter: _RadixPainter(chart),
+        painter: _RadixPainter(chart, style),
         child: chart == null && size >= 150
             ? const Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Icon(Icons.auto_awesome, color: Color(0xFFE5C98F), size: 30),
@@ -55,11 +57,11 @@ class _RadixPainter extends CustomPainter {
     final radius = math.min(size.width,size.height)*.47;
     final rect = Rect.fromCircle(center:center,radius:radius);
     final bg = Paint()..shader = const RadialGradient(
-      colors:[Color(0xFF233653),Color(0xFF111D31),Color(0xFF0B1424)],
+      colors:[_midBackground,_background,_background],
       stops:[0,.72,1],
     ).createShader(rect);
     canvas.drawCircle(center,radius,bg);
-    final ring = Paint()..color=const Color(0xFF806B4B)..style=PaintingStyle.stroke..strokeWidth=1;
+    final ring = Paint()..color=_lineColor..style=PaintingStyle.stroke..strokeWidth=1;
     for(final r in [radius,radius*.88,radius*.66,radius*.34,radius*.16]) {
       canvas.drawCircle(center,r,ring);
     }
@@ -68,7 +70,7 @@ class _RadixPainter extends CustomPainter {
     } else {
       _drawPlaceholder(canvas,center,radius);
     }
-    canvas.drawCircle(center,radius*.155,Paint()..color=const Color(0xFF17263D));
+    canvas.drawCircle(center,radius*.155,Paint()..color=_midBackground);
     canvas.drawCircle(center,radius*.155,Paint()..color=_gold..style=PaintingStyle.stroke..strokeWidth=1.1);
     if(chart != null) _text(canvas,'✦',center,_gold,radius*.09);
   }
@@ -79,7 +81,7 @@ class _RadixPainter extends CustomPainter {
     Offset p(double distance,double angle)=>c+Offset(math.cos(angle)*distance,math.sin(angle)*distance);
 
     // Zodiac ring: longitude is mapped with ASC at the left horizon.
-    final ticks=Paint()..color=const Color(0xFFB9A27A)..strokeWidth=.7;
+    final ticks=Paint()..color=_lineColor..strokeWidth=.7;
     for(var degree=0;degree<360;degree+=5) {
       final angle=a(degree.toDouble());
       canvas.drawLine(p(r*(degree % 30 == 0 ? .81 : .855),angle),p(r*.88,angle),ticks);
@@ -90,14 +92,14 @@ class _RadixPainter extends CustomPainter {
 
     // Actual house cusps, never equal-house placeholders.
     if(data.houseCuspsDegrees.length==12) {
-      final lines=Paint()..color=const Color(0xFF9A8769)..strokeWidth=.9;
+      final lines=Paint()..color=_lineColor..strokeWidth=.9;
       for(var i=0;i<12;i++) {
         final start=data.houseCuspsDegrees[i];
         final end=data.houseCuspsDegrees[(i+1)%12];
         final angle=a(start);
         canvas.drawLine(p(r*.34,angle),p(r*.66,angle),lines);
         final span=(end-start+360)%360;
-        _text(canvas,(i+1).toString(),p(r*.49,a(start+span/2)),const Color(0xFFB8AA91),r*.052);
+        _text(canvas,(i+1).toString(),p(r*.49,a(start+span/2)),_lineColor,r*.052);
       }
     }
 
@@ -212,7 +214,7 @@ class _RadixPainter extends CustomPainter {
       final distance=r*(.12+((i*37)%83)/100);
       canvas.drawCircle(c+Offset(math.cos(angle)*distance,math.sin(angle)*distance),i%7==0?1.25:.65,stars);
     }
-    final spokes=Paint()..color=const Color(0xFF9A8769)..strokeWidth=.75;
+    final spokes=Paint()..color=_lineColor..strokeWidth=.75;
     for(var i=0;i<12;i++) {
       final angle=-math.pi/2+i*math.pi/6;
       canvas.drawLine(c+Offset(math.cos(angle)*r*.34,math.sin(angle)*r*.34),
@@ -231,5 +233,5 @@ class _RadixPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _RadixPainter oldDelegate)=>oldDelegate.chart!=chart;
+  bool shouldRepaint(covariant _RadixPainter oldDelegate)=>oldDelegate.chart!=chart || oldDelegate.style!=style;
 }
