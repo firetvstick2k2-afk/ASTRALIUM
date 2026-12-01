@@ -562,3 +562,19 @@ Die Synastrie ist eine Vergleichsmethode, die aus dem Partnerhoroskop erreichbar
 - Über ASTRALIUM
 
 Verwaltungs- und Komfortfunktionen gehören in den Drawer; die astrologischen Hauptfunktionen gehören in die Icon-Hauptnavigation. Dieses Konzept ist Planung und keine Aussage über bereits implementierte Funktionen.
+
+
+## Homescreen- und Horoskop-Navigation – Umsetzung begonnen (01.12.2026)
+**Branch: development.** Umsetzung des vom Nutzer priorisierten ersten Schritts.
+
+- Neue Datei lib/screens/home_screen.dart enthält den neuen persönlichen Homescreen und die erste Drawer-/Horoskop-Navigation.
+- lib/main.dart startet nach wie vor durch dieselbe Lizenzprüfung und Ephemeriden-Wiederherstellung, routet anschließend aber auf HomeScreen.
+- Begrüßung fragt beim ersten Start Vorname und gewünschte Titel-Anrede (weiblich, männlich oder neutral) ab; beide Werte werden lokal mit shared_preferences gespeichert. Begrüßung kann über Stift-Icon bzw. Drawer-Eintrag erneut angepasst werden.
+- Begrüßung kombiniert Tageszeit + Vorname, einen automatisch wechselnden Titel und einen wechselnden Sternenspruch. Vorname erscheint nur einmal. Direkte Wiederholung des letzten Spruchs wird durch lokal gespeicherten Index vermieden.
+- Hauptbereiche werden als Icon-Karten mit Kurzbeschreibung angezeigt: Horoskope, Mundanastrologie, Mond & Zyklen, Astrologie-Wissen, Astrogeografie, Planeten & Transite.
+- Drawer enthält „Profile anlegen“ und eine aufklappbare Kategorie „Horoskope“ mit zunächst nur „Geburtshoroskop“. Weitere Horoskoparten sind im Horoskop-Hub als noch nicht verfügbar markiert, nicht vorgetäuscht.
+- Geburtshoroskop führt zur vorhandenen ProfilesScreen; bestehende Profilanlage, Radixberechnung und PDF-Funktionen werden wiederverwendet.
+- Einstellungen bleiben über den Drawer erreichbar.
+- Bestehende Lizenzprüfung, Ephemeriden-Laufzeit und Berechnung wurden nicht verändert.
+- Visueller Mondhimmel ist derzeit als native Flutter-Grafik/Gradient umgesetzt; endgültige Bildillustration kann später mit lizenzgeklärtem Asset ergänzt werden.
+- Noch offen: CI/Analyse/Tests/Android-Build für diese Umsetzung verifizieren; Begrüßungsdialog auf echten Geräten prüfen; Icon-Raster und Drawer mit Nutzerfeedback verfeinern. Andere Kategorien sind Navigationseinträge/Platzhalter und noch keine implementierten Funktionen.
