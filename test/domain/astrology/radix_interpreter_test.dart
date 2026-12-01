@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horoskopium/domain/astrology/chart_calculation_result.dart';
 import 'package:horoskopium/domain/astrology/celestial_position.dart';
+import 'package:horoskopium/domain/astrology/aspect_calculator.dart';
 import 'package:horoskopium/domain/astrology/radix_interpreter.dart';
 
 void main() {
@@ -79,6 +80,51 @@ void main() {
     expect(compact.sections.any((s) => s.title == 'Dein erster Überblick'), isTrue);
     expect(compact.sections.any((s) => s.title.contains('Merkur im Widder')), isFalse);
     expect(professional.sections.length, greaterThan(compact.sections.length));
+  });
+
+  test('compact interpretation includes a chart-grounded developmental synthesis', () {
+    final compact = interpreter.interpret(chart, depth: InterpretationDepth.compact);
+    final synthesis = compact.sections.firstWhere(
+      (section) => section.title == 'Was deine Konstellation verbindet',
+    );
+    expect(synthesis.body, contains('Sonne im Widder'));
+    expect(synthesis.body, contains('Mond im Stier'));
+    expect(synthesis.body, contains('Entwicklungschance'));
+  });
+
+  test('luminary synthesis uses actual Saturn aspects for a specific reflection', () {
+    final saturnChart = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'sun', longitudeDegrees: 15),
+        CelestialPosition(bodyId: 'moon', longitudeDegrees: 48),
+        CelestialPosition(bodyId: 'saturn', longitudeDegrees: 105),
+      ],
+      aspects: const [
+        CalculatedAspect(
+          firstBodyId: 'sun',
+          secondBodyId: 'saturn',
+          aspect: MajorAspect.square,
+          exactAngleDegrees: 90,
+          actualSeparationDegrees: 90,
+          orbDegrees: 0,
+        ),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+      ascendantLongitudeDegrees: 5,
+      houseCuspsDegrees: const [5, 32, 61, 95, 126, 154, 185, 212, 241, 275, 306, 334],
+    );
+    final compact = interpreter.interpret(
+      saturnChart,
+      depth: InterpretationDepth.compact,
+    );
+    final synthesis = compact.sections.firstWhere(
+      (section) => section.title == 'Was deine Konstellation verbindet',
+    );
+    expect(synthesis.body, contains('Saturn'));
+    expect(synthesis.body, contains('Verantwortung, Grenzen, Ausdauer und Reifung'));
+    expect(synthesis.body, contains('Entwicklungschance'));
   });
 
   test('detailed interpretation follows traditional sign rulers', () {
