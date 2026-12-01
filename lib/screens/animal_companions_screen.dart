@@ -375,9 +375,125 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
                   decoration: _decoration('Geburtszeit (optional)', hint: 'HH:MM'),
                   keyboardType: TextInputType.datetime,
                   validator: (value) {
-                    final text = value?.trim() ?? '';
-                    if (text.isEmpty) return null;
-                    return RegExp(r'^([01]\\d|2[0-3]):[0-5]\\d
+                    final time = value?.trim() ?? '';
+                    if (time.isEmpty) return null;
+                    final valid = RegExp(r'^([01]\d|2[0-3]):[0-5]\d
+                const SizedBox(height: 8),
+                TextFormField(
+                  controller: _birthPlace,
+                  decoration: _decoration('Geburtsort (optional)', hint: 'Ort oder Region'),
+                ),
+                const SizedBox(height: 8),
+                TextFormField(
+                  controller: _birthCountry,
+                  decoration: _decoration('Geburtsland (optional)'),
+                ),
+                const SizedBox(height: 18),
+                const _FormSectionTitle('Euer gemeinsamer Anfang'),
+                const Text(
+                  'Das Datum eures Einzugs, der Adoption, Übergabe oder ersten Begegnung ist eine eigene Ebene – kein Ersatz für das Geburtsdatum.',
+                  style: TextStyle(color: Color(0xFFC0C9D8), height: 1.4, fontSize: 12),
+                ),
+                _dateTile(
+                  'Datum eures gemeinsamen Anfangs',
+                  _startDate,
+                  () async {
+                    final date = await _pickDate(_startDate, 'Gemeinsamen Anfang auswählen');
+                    if (date != null) setState(() => _startDate = date);
+                  },
+                  subtitle: _startDate == null ? 'Optional – kann später ergänzt werden' : _formatDate(_startDate),
+                ),
+                DropdownButtonFormField<SharedStartType>(
+                  value: _startType,
+                  decoration: _decoration('Was war dieser Moment?'),
+                  items: const [
+                    DropdownMenuItem(value: SharedStartType.firstMet, child: Text('Erste Begegnung')),
+                    DropdownMenuItem(value: SharedStartType.movedIn, child: Text('Einzug bei mir')),
+                    DropdownMenuItem(value: SharedStartType.adopted, child: Text('Adoption')),
+                    DropdownMenuItem(value: SharedStartType.transferred, child: Text('Übernahme / Übergabe')),
+                    DropdownMenuItem(value: SharedStartType.other, child: Text('Anderer gemeinsamer Anfang')),
+                  ],
+                  onChanged: (value) => setState(() => _startType = value ?? SharedStartType.firstMet),
+                ),
+                const SizedBox(height: 8),
+                TextFormField(
+                  controller: _startPlace,
+                  decoration: _decoration('Ort eures gemeinsamen Anfangs (optional)'),
+                ),
+                const SizedBox(height: 18),
+                const _FormSectionTitle('Was macht euch aus?'),
+                TextFormField(
+                  controller: _character,
+                  decoration: _decoration('Wie ist dein Tier?', hint: 'Sein / ihr Wesen, Eigenheiten, Vorlieben …'),
+                  minLines: 2,
+                  maxLines: 4,
+                ),
+                const SizedBox(height: 8),
+                TextFormField(
+                  controller: _humanGives,
+                  decoration: _decoration('Was schenkst du deinem Tier?', hint: 'Sicherheit, Fürsorge, Freiheit …'),
+                  minLines: 2,
+                  maxLines: 3,
+                ),
+                const SizedBox(height: 8),
+                TextFormField(
+                  controller: _animalGives,
+                  decoration: _decoration('Was schenkt dein Tier dir?', hint: 'Nähe, Trost, Freude, Vertrauen …'),
+                  minLines: 2,
+                  maxLines: 3,
+                ),
+                const SizedBox(height: 8),
+                TextFormField(
+                  controller: _story,
+                  decoration: _decoration('Was ist eure Geschichte?', hint: 'Was macht eure Verbindung so besonders?'),
+                  minLines: 2,
+                  maxLines: 4,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Abbrechen')),
+        FilledButton.icon(
+          onPressed: _save,
+          icon: const Icon(Icons.favorite_border),
+          label: const Text('Tierprofil speichern'),
+        ),
+      ],
+    );
+  }
+}
+
+class _FormSectionTitle extends StatelessWidget {
+  const _FormSectionTitle(this.title);
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            title.toUpperCase(),
+            style: const TextStyle(
+              color: Color(0xFFE5C98F),
+              letterSpacing: 1.2,
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      );
+}
+);
+                    return valid.hasMatch(time)
+                        ? null
+                        : 'Bitte eine gültige Uhrzeit im Format HH:MM eingeben';
+                  },
+                ),
                 const SizedBox(height: 8),
                 TextFormField(
                   controller: _birthPlace,
