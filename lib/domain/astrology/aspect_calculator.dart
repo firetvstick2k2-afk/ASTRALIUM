@@ -80,6 +80,15 @@ class AspectCalculator {
   static const AspectOrbConfiguration defaultOrbs =
       AspectOrbConfiguration();
 
+  bool _sameAstrologicalFactor(String first, String second) {
+    String family(String id) => switch (id) {
+          'north_node_mean' || 'north_node_true' => 'north_node',
+          'lilith_mean' || 'lilith_osculating' => 'black_moon_lilith',
+          _ => id,
+        };
+    return family(first) == family(second);
+  }
+
   List<CalculatedAspect> calculate(
     List<CelestialPosition> positions, {
     AspectOrbConfiguration orbs = defaultOrbs,
@@ -102,6 +111,10 @@ class AspectCalculator {
       for (var second = first + 1; second < positions.length; second++) {
         final a = positions[first];
         final b = positions[second];
+        // Mean/true node and mean/osculating Lilith are alternative
+        // calculation methods for the same symbolic factor, not two
+        // independent bodies that can form an aspect with one another.
+        if (_sameAstrologicalFactor(a.bodyId, b.bodyId)) continue;
         final separation =
             Angle.separation(a.longitudeDegrees, b.longitudeDegrees);
 
