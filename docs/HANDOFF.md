@@ -316,3 +316,68 @@ Beispiel für die gewünschte Nähe und Wärme (Stilreferenz, kein festes Textba
 - Die Deutung darf emotional sein, ohne wissenschaftliche Gewissheit, Diagnose oder sichere Zukunftsprognose vorzutäuschen.
 - Das Ende soll persönlich sein und die wechselseitige Bedeutung der Verbindung würdigen – kein generischer Horoskop-Schlusssatz.
 
+
+
+# Übergabe – Mensch-Tier-Horoskop, Profilverwaltung und UI-Kontrast (01.12.2026)
+
+## Verbindliche Projektregeln
+- Ausschließlich Branch development; main nur ändern, wenn der Nutzer ausdrücklich „Bitte Main überschreiben“ sagt.
+- Package Name / Android Application ID nicht ändern.
+- Lizenzsystem, TSL1-Key, Licence Studio, Product Claim und Topf-Secret-Admin-Aktivierung nicht anfassen.
+- Ephemeriden-Berechnungsengine nicht ändern, außer nach ausdrücklicher Zustimmung.
+- Nach jeder Änderung aktuellen Stand und SHA aus development abrufen; keine parallelen Änderungen an derselben Datei.
+- Builds, Tests und APKs nur dann als erfolgreich bezeichnen, wenn der konkrete Actions-Lauf verifiziert wurde.
+
+## Letzter bekannter Git-Stand
+- Branch: development
+- Letzter Commit: 4a18a5d8381aa7d3105aabbfe63d8d56d9677210
+- Commit-Nachricht: Document emotional Mensch-Tier horoscope vision and writing requirements
+- Die emotionale Leitlinie für das Mensch-Tier-Horoskop wurde in NEW_CHAT_HANDOVER.md, docs/HANDOFF.md und docs/FUNKTIONEN.md dokumentiert.
+
+## Mensch-Tier-Horoskop – begonnene Implementierung
+- lib/models/animal_companion.dart: Tierprofil-Datenmodell mit Verknüpfung zu Menschenprofil, Name, Tierart, Geschlecht, Geburtsdatum und Genauigkeit, optionaler Geburtszeit/-ort/-land, Datum und Art des gemeinsamen Anfangs, optionalem Ort sowie persönlichen Angaben zu Charakter, gegenseitigem Geben und gemeinsamer Geschichte.
+- lib/services/animal_companion_store.dart: lokale Speicherung über SharedPreferences.
+- lib/screens/animal_companions_screen.dart: Tierprofil-Übersicht und Formular für Tierprofilanlage.
+- lib/screens/home_screen.dart: Menüpunkt Profile anlegen enthält Menschenprofil anlegen und Tierprofil anlegen. Unter Horoskope bleiben Geburtshoroskop und Mensch-Tier-Horoskop.
+- Tierprofil anlegen öffnet das Formular direkt über openCreateOnStart: true.
+- Geschlechtsformen sind vorgesehen (Katze/Kater, Hund/Hündin, Pferd/Stute; sonst Tierart; unbekannt bleibt neutral).
+- Noch NICHT umgesetzt: astrologische Tier-Radixberechnung, Mensch-Tier-Synastrie, Deutung des gemeinsamen Lebensabschnitts, emotionaler Textgenerator und PDF für Mensch-Tier.
+- Tier-Geburtsdatum und Datum des gemeinsamen Anfangs sind getrennte Datenpunkte. Einzugs-/Adoptions-/Begegnungsdatum ist kein Ersatz für das Tiergeburtsdatum, kann bei unbekanntem Geburtsdatum aber als eigene gemeinsame Ereignisebene genutzt werden.
+
+## Mensch-Tier-Horoskop – verbindliche emotionale Leitlinie
+- Diese Deutung soll emotional intensiver und persönlicher als das normale Geburtshoroskop werden.
+- Gegenseitigkeit ist zwingend: nicht nur, was der Mensch dem Tier gibt, sondern ebenso, was das Tier dem Menschen schenkt.
+- Beide Richtungen: Schutz, Fürsorge, Zuhause, Vertrauen, Trost, Nähe, Freude, Ruhe, Halt und Veränderung.
+- Persönliche Tierangaben (Charakter, Eigenheiten, Vorlieben, Beziehungsgeschichte) in die Deutung integrieren.
+- Namen und Geschlecht korrekt und natürlich verwenden: Gizmo/er/Kater, Luna/sie/Katze usw.; bei unbekanntem Geschlecht neutral.
+- Erzählbogen: (1) Der Anfang eurer Geschichte, (2) Was ihr euch gegenseitig gebt, (3) Eure unsichtbare Verbindung, (4) Was ihr voneinander lernen könnt, (5) Eure gemeinsame Geschichte mit persönlichem, emotional starkem Schluss.
+- Sensible Themen wie Trost in schwierigen Zeiten, Nähe ohne Worte, Angst vor Abschied und Endlichkeit gemeinsamer Zeit behutsam behandeln. Niemals Tod, Lebensdauer oder konkreten Abschied astrologisch vorhersagen.
+- Mutige, berührende Hypothesen und Fragen sind erwünscht („Vielleicht …“, „Kennst du das Gefühl …?“), aber unbekannte Lebensereignisse oder Eigenschaften nicht als Fakten behaupten.
+- Keine Zeichen, Häuser, Aspekte, Tierkreiszeichen oder Geburtsdaten erfinden. Bei fehlender Geburtszeit keine zeitabhängigen Faktoren vortäuschen.
+- Gizmo-Beispiel des Nutzers ist Stilreferenz: kosmische Profile, „Kein-Stress-Zone“, Gemütlichkeit, feine Antennen, kleine liebevolle Reibungspunkte und gemeinsames Motto. Nicht aus ungefährem Alter beliebige westliche oder chinesische Tierkreiszeichen ableiten.
+- Beispiel-Stil: „Vielleicht kam dieses Tier in dein Leben, ohne dass du damals ahnen konntest, welchen Platz es einmal in deinem Herzen einnehmen würde … Ihr müsst nicht dieselbe Sprache sprechen, um euch nahe zu sein.“
+
+## UI-Kontrast – aktueller Wunsch
+- Nutzer zeigte Foto des Geburtsprofil-Datumsdialogs. Besonders Abbrechen und OK waren kaum lesbar.
+- Wunsch: alle Menüs, Untermenüs, Dialoge und Funktionen systematisch auf gute Lesbarkeit prüfen, im dunklen ASTRALIUM-Stil.
+- Goldene, kontrastreiche TextButton-Aktionen; Bestätigungsaktionen klar sichtbar; dunkle Dialogflächen, helle cremefarbene Texte.
+- Datumsdialog: ausgewähltes Datum gold mit dunkler Schrift; Abbrechen/Bestätigen gut sichtbar gold.
+- Eingabefelder: helle Labels/Hinweise, klare Rahmen und deutliche Fokusfarbe.
+- Zentrale Theme-Anpassungen wurden in lib/main.dart begonnen; Hinweise im Geburtsprofil in lib/screens/profiles_screen.dart aufgehellt.
+- Weitere Screens und Untermenüs müssen noch systematisch geprüft werden. Nicht behaupten, dass alle Menüs bereits geprüft oder angepasst sind.
+
+## AKTUELLER BLOCKER – CI NICHT GRÜN
+- Letzter Actions-Lauf: Run #413, ID 46754089330, SHA 4a18a5d8381aa7d3105aabbfe63d8d56d9677210.
+- Ergebnis: FAILED bei Analyze. Tests und APK-Build wurden übersprungen.
+- Fehler in lib/screens/animal_companions_screen.dart: Zeile 380: RegExp-Ausdruck/String literal beschädigt (unterminated string literal und falscher Rückgabetyp RegExp statt String?). Folgefehler bei Zeilen 381, 451 und 452 (fehlende Tokens/Klammern).
+- Frühere Versuche, den beschädigten Dateischwanz zu entfernen, haben die Datei nicht vollständig repariert. Vor neuen Features zuerst die gesamte Datei neu prüfen und syntaktisch korrekt wiederherstellen.
+- Actions-URL: https://github.com/firetvstick2k2-afk/ASTRALIUM/actions/runs/46754089330
+- Aus diesem fehlgeschlagenen Lauf entstand keine neue APK. Keine APK aus diesem Stand zur Installation empfehlen.
+
+## Empfohlene nächste Schritte
+1. Zuerst animal_companions_screen.dart vollständig aus aktuellem development abrufen. Den Regex-Validator korrekt schreiben, z. B. als Dart-Raw-String r'^([01]\\d|2[0-3]):[0-5]\\d$' (im Dart-Quelltext jeweils genau ein Backslash vor d). Datei vollständig auf balancierte Klammern und doppelte/abgeschnittene Klassenenden prüfen.
+2. Aktuellen Stand von main.dart, profiles_screen.dart, home_screen.dart, Tiermodell und Store frisch abrufen; Theme-Änderungen und Navigation erhalten.
+3. Analyse, Tests, Debug-APK und signierte Release-APK über GitHub Actions abwarten. Erst bei grünem Lauf Installations-APK bereitstellen.
+4. Danach systematische UI-Kontrastprüfung: Geburtsprofil-Dialog, Tierprofil-Dialog, Datums-/Zeitdialoge, Ortssuche, Einstellungen, Lizenz, Radix, PDF-Exportdialog, Drawer und Untermenüs. Besonders Abbrechen/OK prüfen.
+5. Erst danach astrologische Mensch-Tier-Interpretation beginnen. Bestehende Ephemeriden-Engine nicht verändern; zunächst prüfen, welche vorhandenen Berechnungsfunktionen für Tier- und Ereignisdatum wiederverwendbar sind.
+6. PDF-Export des Geburtshoroskops nicht umbauen, solange der Nutzer dies nicht ausdrücklich wünscht.
