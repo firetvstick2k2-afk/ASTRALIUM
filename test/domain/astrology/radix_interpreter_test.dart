@@ -23,6 +23,41 @@ void main() {
 
   const interpreter = RadixInterpreter();
 
+  test('aspect interpretation explains the actual factors and their placements', () {
+    final aspectChart = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'sun', longitudeDegrees: 10),
+        CelestialPosition(bodyId: 'moon', longitudeDegrees: 100),
+      ],
+      aspects: const [
+        CalculatedAspect(
+          firstBodyId: 'sun',
+          secondBodyId: 'moon',
+          aspect: MajorAspect.square,
+          exactAngleDegrees: 90,
+          actualSeparationDegrees: 90,
+          orbDegrees: 0,
+        ),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+      houseCuspsDegrees: const [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330],
+      requestedHouseSystem: 'Whole Sign',
+      effectiveHouseSystem: 'Whole Sign',
+    );
+
+    final detailed = interpreter.interpret(aspectChart);
+    final section = detailed.sections.firstWhere(
+      (item) => item.title == 'Aspekte und innere Dynamik',
+    );
+    expect(section.body, contains('Sonne im Zeichen Widder und im 1. Haus'));
+    expect(section.body, contains('Mond im Zeichen Krebs und im 4. Haus'));
+    expect(section.body, contains('stehen in einem Quadrat zueinander'));
+    expect(section.body, contains('unterschiedliche Anforderungen'));
+    expect(section.body, isNot(contains('Der Winkel beschreibt eine symbolische Beziehung')));
+  });
+
   test('detailed interpretation uses calculated signs and house placement', () {
     final result = interpreter.interpret(chart);
     expect(result.sections.any((s) => s.title == 'Persönliche Grundsignatur'), isTrue);
