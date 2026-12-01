@@ -303,6 +303,56 @@ class _RadixInterpretationPanelState extends State<_RadixInterpretationPanel> {
   }
 }
 
+class _RadixPreviewPage extends StatelessWidget {
+  const _RadixPreviewPage({
+    required this.label,
+    required this.background,
+    required this.wheelKey,
+    required this.chart,
+    required this.style,
+    this.light = false,
+  });
+
+  final String label;
+  final Color background;
+  final GlobalKey wheelKey;
+  final ChartCalculationResult chart;
+  final RadixPdfVisualStyle style;
+  final bool light;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            color: Color(0xFFE5C98F),
+            fontSize: 10,
+            letterSpacing: 1.2,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 8),
+        RepaintBoundary(
+          key: wheelKey,
+          child: Container(
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(color: background, shape: BoxShape.circle),
+            child: RadixPreview(
+              size: 188,
+              result: chart,
+              style: style,
+              light: light,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _RadixPdfExportDialog extends StatefulWidget {
   const _RadixPdfExportDialog({
     required this.chart,
@@ -395,38 +445,35 @@ class _RadixPdfExportDialogState extends State<_RadixPdfExportDialog> {
                 style: TextStyle(color: Color(0xFFD5CCBD)),
               ),
               const SizedBox(height: 12),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Column(
-                    children: [
-                      const Text('DUNKLE AUSGABE', style: TextStyle(color: Color(0xFFE5C98F), fontSize: 9, letterSpacing: 1)),
-                      const SizedBox(height: 5),
-                      RepaintBoundary(
-                        key: _darkWheelKey,
-                        child: Container(
-                          padding: const EdgeInsets.all(4),
-                          decoration: const BoxDecoration(color: Color(0xFF0B1424), shape: BoxShape.circle),
-                          child: RadixPreview(size: 148, result: widget.chart, style: previewStyle),
-                        ),
-                      ),
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      const Text('DRUCKAUSGABE', style: TextStyle(color: Color(0xFFE5C98F), fontSize: 9, letterSpacing: 1)),
-                      const SizedBox(height: 5),
-                      RepaintBoundary(
-                        key: _lightWheelKey,
-                        child: Container(
-                          padding: const EdgeInsets.all(4),
-                          decoration: const BoxDecoration(color: Color(0xFFFAF9F6), shape: BoxShape.circle),
-                          child: RadixPreview(size: 148, result: widget.chart, style: previewStyle, light: true),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+              SizedBox(
+                height: 236,
+                child: PageView(
+                  children: [
+                    _RadixPreviewPage(
+                      label: 'DUNKLE AUSGABE',
+                      background: const Color(0xFF0B1424),
+                      wheelKey: _darkWheelKey,
+                      chart: widget.chart,
+                      style: previewStyle,
+                    ),
+                    _RadixPreviewPage(
+                      label: 'DRUCKAUSGABE',
+                      background: const Color(0xFFFAF9F6),
+                      wheelKey: _lightWheelKey,
+                      chart: widget.chart,
+                      style: previewStyle,
+                      light: true,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 4),
+              const Center(
+                child: Text(
+                  'Wische seitlich zwischen dunkler und druckfreundlicher Ansicht',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Color(0xFFB8B0A2), fontSize: 10),
+                ),
               ),
               const SizedBox(height: 12),
               Wrap(
