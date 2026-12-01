@@ -92,12 +92,13 @@ class RadixExportLogger {
     recordMemory('vor Log-Speicherung');
     final stamp = DateTime.now().toIso8601String().replaceAll(':', '-');
     final bytes = Uint8List.fromList(utf8.encode(_buffer.toString()));
-    final path = await FilePicker.saveFile(
+    final uri = await FilePicker.saveFile(
       dialogTitle: 'ASTRALIUM-Diagnose-Log speichern',
       fileName: 'ASTRALIUM_Radix_Export_Log_$stamp.txt',
       mimeType: 'text/plain',
       bytes: bytes,
     );
+    final path = uri?.toString();
     if (path != null) {
       _saved = true;
       record('LOG-SPEICHERUNG ANGEFORDERT: $path');
