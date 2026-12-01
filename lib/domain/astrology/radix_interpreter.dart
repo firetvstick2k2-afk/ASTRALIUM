@@ -101,6 +101,8 @@ class RadixInterpreter {
     final asc = chart.ascendantLongitudeDegrees;
 
     if (depth == InterpretationDepth.compact) {
+      final roots = _personalOpening(chart, moon);
+      if (roots != null) sections.add(roots);
       final lines = <String>[];
       if (sun != null) lines.add('Die Sonne ' + _signPhrase(sun.longitudeDegrees) + ' beleuchtet symbolisch Identität, Lebenskraft und bewusste Selbstentfaltung.');
       if (moon != null) lines.add('Der Mond ' + _signPhrase(moon.longitudeDegrees) + ' lenkt den Blick auf Gefühlswelt, Bedürfnisse und Geborgenheit.');
@@ -124,6 +126,8 @@ class RadixInterpreter {
       if (chart.aspects.isNotEmpty) {
         sections.add(InterpretationSection(title: 'Auffällige Verbindungen', subtitle: 'Berechnete Hauptaspekte', body: chart.aspects.take(3).map(_aspectText).join('\n\n')));
       }
+      final outlook = _personalClosing(chart, sun, moon, asc);
+      if (outlook != null) sections.add(outlook);
     } else {
       if (sun != null || moon != null || asc != null) {
         final parts = <String>[];
@@ -519,6 +523,17 @@ class RadixInterpreter {
           'sich auch innerlich richtig anfühlt. Beides verdient Platz: Du '
           'musst dich nicht zwischen Selbstständigkeit und Nähe entscheiden.',
         );
+      } else if (otherId == 'saturn' && hasMoon && isTension) {
+        aspectInsights.add(
+          'Der Kontakt zwischen Mond und Saturn berührt in deiner Deutung '
+          'Verantwortung, Grenzen und hohe Ansprüche. Vielleicht hast du '
+          'manchmal das Gefühl, auch dann funktionieren zu müssen, wenn du '
+          'eigentlich Rückhalt oder Erholung brauchst. Es könnte sein, dass '
+          'du gelernt hast, Gefühle erst einmal zurückzustellen und vieles '
+          'mit dir selbst auszumachen. Eine wichtige Entwicklungschance liegt '
+          'darin, Erholung nicht erst dann zuzulassen, wenn alles erledigt ist, '
+          'und Unterstützung anzunehmen, ohne sie dir erst verdienen zu müssen.',
+        );
       } else if (otherId == 'jupiter' && isTension && hasSun) {
         aspectInsights.add(
           'Deine Sonne steht in Spannung zu Jupiter. Große Ziele, Zuversicht '
@@ -617,6 +632,113 @@ class RadixInterpreter {
 
     return opening + '\n\n' + relationship + ' ' + ascendantText +
         houseText + '\n\n' + dynamicText + '\n\n' + reflection;
+  }
+
+  InterpretationSection? _personalOpening(
+    ChartCalculationResult chart,
+    CelestialPosition? moon,
+  ) {
+    final fourthHouse = chart.positions
+        .where((position) =>
+            _houseOf(position.longitudeDegrees, chart.houseCuspsDegrees) == 4)
+        .toList();
+    final moonHouse = moon == null
+        ? null
+        : _houseOf(moon.longitudeDegrees, chart.houseCuspsDegrees);
+    if (moon == null && fourthHouse.isEmpty) return null;
+    final paragraphs = <String>[
+      'Manche Seiten unserer Persönlichkeit entstehen nicht erst im Heute. '
+          'Sie können auch davon geprägt sein, was wir früh als Sicherheit, '
+          'Nähe und Zugehörigkeit erlebt haben. Dein Radix lädt dazu ein, '
+          'diesen inneren Ausgangspunkt behutsam zu betrachten – nicht als '
+          'festgeschriebene Geschichte, sondern als Frage danach, was dich '
+          'bis heute trägt.',
+    ];
+    if (moon != null) {
+      final sign = _signs[_signIndex(moon.longitudeDegrees)];
+      paragraphs.add(
+        'Dein Mond steht im Zeichen $sign'
+        '${moonHouse == null ? '' : ' und im $moonHouse. Haus'}. '
+        'In der astrologischen Symbolik verweist er auf emotionale Bedürfnisse '
+        'und das Gefühl von Geborgenheit. Vielleicht lohnt sich für dich die '
+        'Frage, welche Erfahrungen dir früh vermittelt haben, wann du dich '
+        'sicher und angenommen fühlst – und wann du lieber alles mit dir '
+        'selbst ausmachst.',
+      );
+    }
+    if (fourthHouse.isNotEmpty) {
+      final names = fourthHouse.map((position) => _bodyName(position.bodyId)).join(', ');
+      paragraphs.add(
+        'Besonders auffällig ist, dass $names dein viertes Haus besetzen. '
+        'Damit rücken Herkunft, Familie, Zuhause und die persönliche '
+        'Vergangenheit stärker in den symbolischen Fokus. Welche dieser '
+        'Themen sich in deinem Leben tatsächlich wiederfinden, kannst nur du '
+        'selbst beurteilen.',
+      );
+    }
+    return InterpretationSection(
+      title: 'Ein Blick auf deine Wurzeln',
+      subtitle: 'Herkunft, Geborgenheit und das, was dich geprägt haben könnte',
+      body: paragraphs.join('\\n\\n'),
+    );
+  }
+
+  InterpretationSection? _personalClosing(
+    ChartCalculationResult chart,
+    CelestialPosition? sun,
+    CelestialPosition? moon,
+    double? ascendant,
+  ) {
+    if (sun == null && moon == null && ascendant == null) return null;
+    final paragraphs = <String>[];
+    if (sun != null) {
+      final sign = _signs[_signIndex(sun.longitudeDegrees)];
+      paragraphs.add(
+        'Deine Sonne steht im Zeichen $sign. Sie erinnert in dieser '
+        'symbolischen Lesart daran, welche Kräfte du entwickeln und auf '
+        'welche Weise du deinen eigenen Weg gestalten kannst.',
+      );
+    }
+    final saturnContact = chart.aspects.any((aspect) {
+      final pair = {aspect.firstBodyId, aspect.secondBodyId};
+      return pair.contains('saturn') &&
+          (pair.contains('sun') || pair.contains('moon')) &&
+          (aspect.aspect == MajorAspect.square ||
+              aspect.aspect == MajorAspect.opposition);
+    });
+    if (saturnContact) {
+      paragraphs.add(
+        'Eine deiner möglichen Entwicklungsaufgaben liegt darin, nicht '
+        'jeden Anspruch allein erfüllen zu müssen. Stärke darf auch bedeuten, '
+        'Grenzen zu setzen, Hilfe anzunehmen und dir rechtzeitig Ruhe zu gönnen.',
+      );
+    } else if (moon != null) {
+      final sign = _signs[_signIndex(moon.longitudeDegrees)];
+      paragraphs.add(
+        'Dein Mond im Zeichen $sign lenkt den Blick darauf, dass dein weiterer '
+        'Weg nicht nur von Zielen lebt. Auch das, was dir emotional guttut '
+        'und dir ein Gefühl von innerer Sicherheit gibt, verdient einen festen Platz.',
+      );
+    }
+    if (ascendant != null) {
+      paragraphs.add(
+        'Vielleicht besteht ein wichtiger Schritt für dich darin, deinem '
+        'eigenen Tempo zu vertrauen und immer wieder zu prüfen, ob der Weg, '
+        'den du nach außen gehst, sich auch innerlich richtig anfühlt.',
+      );
+    }
+    paragraphs.add(
+      'Nimm diese Deutung nicht als Urteil über deine Vergangenheit oder '
+      'als Vorschrift für deine Zukunft. Vielleicht findest du darin aber '
+      'einen Gedanken, der dich begleitet: Du darfst aus dem, was dich geprägt '
+      'hat, Kraft schöpfen – und trotzdem selbst entscheiden, was du daraus '
+      'für deinen weiteren Weg machen möchtest.',
+    );
+    return InterpretationSection(
+      title: 'Dein Weg nach vorn',
+      subtitle: 'Was du mitnehmen und worauf du dich ausrichten kannst',
+      body: paragraphs.join('\\n\\n'),
+    );
   }
 
   String _luminary(String name, CelestialPosition p, String theme) {
