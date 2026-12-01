@@ -1,8 +1,14 @@
 import 'dart:typed_data';
-import 'dart:ui' as ui;\n\nimport 'package:flutter/material.dart';\nimport 'package:flutter/rendering.dart';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import '../domain/astrology/chart_calculation_result.dart';
-import '../domain/astrology/radix_interpreter.dart';\nimport '../domain/astrology/radix_visual_style.dart';\nimport '../models/birth_profile.dart';\nimport '../services/radix_pdf_exporter.dart';
+import '../domain/astrology/radix_interpreter.dart';
+import '../domain/astrology/radix_visual_style.dart';
+import '../models/birth_profile.dart';
+import '../services/radix_pdf_exporter.dart';
 import '../widgets/radix_preview.dart';
 
 class RadixScreen extends StatelessWidget {
@@ -13,7 +19,8 @@ class RadixScreen extends StatelessWidget {
   });
 
   final ChartCalculationResult? result;
-  final bool isApproximateBirthTime;\n  final BirthProfile? profile;
+  final bool isApproximateBirthTime;
+  final BirthProfile? profile;
 
   @override
   Widget build(BuildContext context) {
@@ -164,7 +171,11 @@ class RadixScreen extends StatelessWidget {
             ],
             if (chart != null) ...[
               const SizedBox(height: 12),
-              _RadixInterpretationPanel(\n                chart: chart,\n                profile: profile,\n                isApproximateBirthTime: isApproximateBirthTime,\n              ),
+              _RadixInterpretationPanel(
+                chart: chart,
+                profile: profile,
+                isApproximateBirthTime: isApproximateBirthTime,
+              ),
             ],
             const SizedBox(height: 12),
             const Card(
