@@ -101,7 +101,7 @@ void main() {
       ],
       aspects: const [
         CalculatedAspect(
-          firstBodyId: 'sun',
+          firstBodyId: 'moon',
           secondBodyId: 'saturn',
           aspect: MajorAspect.square,
           exactAngleDegrees: 90,
@@ -123,7 +123,8 @@ void main() {
       (section) => section.title == 'Was deine Konstellation verbindet',
     );
     expect(synthesis.body, contains('Saturn'));
-    expect(synthesis.body, contains('Verantwortung, Grenzen, Ausdauer und Reifung'));
+    expect(synthesis.body, contains('Verantwortung, Grenzen und hohe Ansprüche'));
+    expect(synthesis.body, contains('Erholung nicht erst dann zuzulassen'));
     expect(synthesis.body, contains('Entwicklungschance'));
   });
 
