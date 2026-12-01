@@ -21,6 +21,7 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   timezone: ^0.11.2
   pdf: ^3.11.3
+  pdf_manipulator: 6.0.1
   printing: ^5.14.2
 
 dev_dependencies:
