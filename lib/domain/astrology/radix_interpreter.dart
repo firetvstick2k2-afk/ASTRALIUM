@@ -527,13 +527,12 @@ class RadixInterpreter {
       }
     }
     final dynamicText = aspectInsights.isEmpty
-        ? 'Aus den hier vorliegenden Grunddaten lässt sich zunächst ein '
-            'Spannungsfeld zwischen bewusster Ausrichtung und emotionalem '
-            'Bedürfnis beschreiben. Ob daraus im Alltag eher Druck, Rückzug '
-            'oder ein produktiver Ausgleich entsteht, lässt sich ohne einen '
-            'entsprechenden berechneten Aspekt nicht zuverlässig enger '
-            'bestimmen. Beobachte deshalb, in welchen Situationen du mehr '
-            'Ruhe brauchst und wann es dir guttut, trotzdem aktiv zu werden.'
+        ? 'Die Grundpfeiler zeigen bereits unterschiedliche Seiten deiner '
+            'Persönlichkeit. In den vorliegenden Hauptaspekten findet sich '
+            'jedoch kein zusätzlicher Kontakt zu Sonne oder Mond, aus dem '
+            'sich ein konkretes Spannungs- oder Unterstützungsmuster ableiten '
+            'ließe. Deshalb bleibt dieser Teil bewusst offen, statt dir ein '
+            'allgemeines Verhaltensmuster zuzuschreiben.'
         : aspectInsights.join('\n\n');
     final reflection = depth == InterpretationDepth.professional
         ? 'Für eine vollständige astrologische Einordnung müssen zusätzlich '
