@@ -504,24 +504,24 @@ class RadixInterpreter {
       switch (aspect.aspect) {
         case MajorAspect.square:
         case MajorAspect.opposition:
-          aspectInsights.add('Der Kontakt zu \${_bodyName(otherId)} kann '
-              'diesen Bereich spürbar fordern. Wenn \${luminary} und '
-              '\${personalTheme} in deinem Alltag unterschiedliche '
+          aspectInsights.add('Der Kontakt zu ${_bodyName(otherId)} kann '
+              'diesen Bereich spürbar fordern. Wenn ${luminary} und '
+              '${personalTheme} in deinem Alltag unterschiedliche '
               'Richtungen einzuschlagen scheinen, könnte es hilfreich sein, '
               'nicht sofort eine Seite zu unterdrücken. Nimm dir Zeit, beide '
               'Bedürfnisse zu erkennen und einen Umgang zu finden, der ihnen '
               'gerecht wird.');
         case MajorAspect.conjunction:
-          aspectInsights.add('Der enge Kontakt zu \${_bodyName(otherId)} '
-              'verbindet \${luminary} stark mit \${personalTheme}. Das kann '
+          aspectInsights.add('Der enge Kontakt zu ${_bodyName(otherId)} '
+              'verbindet ${luminary} stark mit ${personalTheme}. Das kann '
               'diesem Thema viel Gewicht geben. Hilfreich kann sein, bewusst '
               'zu unterscheiden, was gerade dein eigener Wunsch ist und '
               'welcher Impuls aus dem verbundenen Themenbereich hinzukommt.');
         case MajorAspect.sextile:
         case MajorAspect.trine:
           aspectInsights.add('Der unterstützende Kontakt zu '
-              '\${_bodyName(otherId)} kann dir einen leichter zugänglichen '
-              'Weg eröffnen, \${luminary} mit \${personalTheme} zu verbinden. '
+              '${_bodyName(otherId)} kann dir einen leichter zugänglichen '
+              'Weg eröffnen, ${luminary} mit ${personalTheme} zu verbinden. '
               'Diese Möglichkeit wird besonders wertvoll, wenn du sie im '
               'Alltag bewusst nutzt.');
       }
