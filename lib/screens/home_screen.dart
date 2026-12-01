@@ -178,7 +178,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return _Greeting(neutralTitle, greeting.quote);
   }
 
-  Future<void>> _editWelcome() async {
+  Future<void> _editWelcome() async {
     final prefs = await SharedPreferences.getInstance();
     final result = await _askForName();
     if (result == null) return;
