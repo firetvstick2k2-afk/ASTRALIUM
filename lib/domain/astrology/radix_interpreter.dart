@@ -308,6 +308,10 @@ class RadixInterpreter {
                   : ''),
         ));
       }
+      final networkSynthesis = _networkSynthesis(chart);
+      if (networkSynthesis != null) {
+        sections.add(networkSynthesis);
+      }
       final patterns = const AspectPatternDetector().detect(chart.positions);
       if (patterns.isNotEmpty) {
         final patternLines = patterns.map((pattern) {
@@ -863,6 +867,74 @@ class RadixInterpreter {
       current = rulerPosition;
     }
     return parts.join(' → ');
+  }
+
+  /// Connects factors that participate in multiple independently calculated
+  /// aspects. This is a chart-level relationship summary, not a new calculation.
+  InterpretationSection? _networkSynthesis(ChartCalculationResult chart) {
+    if (chart.aspects.length < 2) return null;
+
+    final connections = <String, Map<String, CalculatedAspect>>{};
+    for (final aspect in chart.aspects) {
+      connections.putIfAbsent(aspect.firstBodyId, () => {})[aspect.secondBodyId] = aspect;
+      connections.putIfAbsent(aspect.secondBodyId, () => {})[aspect.firstBodyId] = aspect;
+    }
+
+    final hubs = connections.entries
+        .where((entry) => entry.value.length >= 2)
+        .toList()
+      ..sort((a, b) => _order(a.key).compareTo(_order(b.key)));
+    if (hubs.isEmpty) return null;
+
+    String placement(String bodyId) {
+      final position = _find(chart, bodyId);
+      if (position == null) return '';
+      final house = _houseOf(position.longitudeDegrees, chart.houseCuspsDegrees);
+      return ' im Zeichen ' + _sign(position.longitudeDegrees) +
+          (house == null ? '' : ', Haus ' + house.toString());
+    }
+
+    String aspectName(MajorAspect aspect) => switch (aspect) {
+      MajorAspect.conjunction => 'Konjunktion',
+      MajorAspect.sextile => 'Sextil',
+      MajorAspect.square => 'Quadrat',
+      MajorAspect.trine => 'Trigon',
+      MajorAspect.opposition => 'Opposition',
+    };
+
+    final paragraphs = <String>[];
+    for (final hub in hubs) {
+      final neighbors = hub.value.entries.toList()
+        ..sort((a, b) => _order(a.key).compareTo(_order(b.key)));
+      final links = neighbors.map((entry) {
+        final aspect = entry.value;
+        return _bodyName(entry.key) + placement(entry.key) +
+            ' (' + aspectName(aspect.aspect) +
+            ', Orb ' + aspect.orbDegrees.toStringAsFixed(2) + '°)';
+      }).join('; ');
+      final themes = neighbors
+          .map((entry) => _roles[entry.key] ?? _bodyName(entry.key))
+          .toSet()
+          .join(', ');
+      final hubTheme = _roles[hub.key] ?? _bodyName(hub.key);
+      paragraphs.add(
+        _bodyName(hub.key) + placement(hub.key) +
+        ' ist mehrfach in das Aspektgefüge eingebunden: ' + links + '. ' +
+        'Damit verbindet ' + hubTheme + ' mehrere Themenfelder miteinander: ' +
+        themes + '. Die Aspekte zeigen, an welchen konkreten Stellen diese ' +
+        'Themen symbolisch zusammenwirken; unterstützende Verbindungen und ' +
+        'Spannungsaspekte bleiben dabei unterscheidbar.',
+      );
+    }
+
+    return InterpretationSection(
+      title: 'Verknüpfte Themenfelder',
+      subtitle: 'Faktoren mit mehreren tatsächlich berechneten Aspektverbindungen',
+      body: paragraphs.join('\\n\\n') +
+          '\\n\\nDiese Übersicht fasst vorhandene Aspektbeziehungen zusammen. ' +
+          'Sie berechnet keine zusätzlichen Aspekte und bewertet keinen Faktor ' +
+          'pauschal als stärker oder wichtiger.',
+    );
   }
 
   String _aspectText(CalculatedAspect aspect, ChartCalculationResult chart) {
