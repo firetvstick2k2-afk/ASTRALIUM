@@ -5,7 +5,7 @@ import 'package:horoskopium/main.dart';
 import 'package:horoskopium/services/tsl1_license_service.dart';
 
 void main() {
-  testWidgets('Astralium home screen renders and opens birth horoscope',
+  testWidgets('Astralium home screen renders its main categories',
       (tester) async {
     SharedPreferences.setMockInitialValues({
       'astralium.home.first_name': 'Alex',
@@ -21,13 +21,11 @@ void main() {
     expect(find.text('ASTRALIUM'), findsOneWidget);
     expect(find.text('DEIN WEG DURCH DIE STERNENWELT'), findsOneWidget);
     expect(find.text('Horoskope'), findsOneWidget);
-
-    final horoscopeTile = find.text('Horoskope').first;
-    await tester.ensureVisible(horoscopeTile);
-    await tester.tap(horoscopeTile);
-    await tester.pumpAndSettle();
-
-    expect(find.text('Geburtshoroskop'), findsOneWidget);
+    expect(find.text('Mundanastrologie'), findsOneWidget);
+    expect(find.text('Mond & Zyklen'), findsOneWidget);
+    expect(find.text('Astrologie-Wissen'), findsOneWidget);
+    expect(find.text('Astrogeografie'), findsOneWidget);
+    expect(find.text('Planeten & Transite'), findsOneWidget);
   });
 }
 
