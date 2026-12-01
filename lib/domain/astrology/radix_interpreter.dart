@@ -930,8 +930,8 @@ class RadixInterpreter {
     return InterpretationSection(
       title: 'Verknüpfte Themenfelder',
       subtitle: 'Faktoren mit mehreren tatsächlich berechneten Aspektverbindungen',
-      body: paragraphs.join('\\n\\n') +
-          '\\n\\nDiese Übersicht fasst vorhandene Aspektbeziehungen zusammen. ' +
+      body: paragraphs.join('\n\n') +
+          '\n\nDiese Übersicht fasst vorhandene Aspektbeziehungen zusammen. ' +
           'Sie berechnet keine zusätzlichen Aspekte und bewertet keinen Faktor ' +
           'pauschal als stärker oder wichtiger.',
     );
