@@ -272,7 +272,6 @@ class _RadixInterpretationPanelState extends State<_RadixInterpretationPanel> {
               ],
               onChanged: (value) { if (value != null) setState(() => _depth = value); },
             ),
-            const SizedBox(height: 12),
             const SizedBox(height: 14),
             for (var i = 0; i < interpretation.sections.length; i++) ...[
               if (i > 0) const Divider(color: Color(0xFF526078), height: 24),
