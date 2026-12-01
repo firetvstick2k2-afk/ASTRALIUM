@@ -322,11 +322,15 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
                 TextFormField(
                   controller: _name,
                   decoration: _decoration('Name deines Tieres', hint: 'z. B. Gizmo'),
-                  validator: (value) => value == null || value.trim().isEmpty
-                      ? 'Bitte den Namen eingeben'
-                      : null,
+                  validator: (value) {
+                    final time = value?.trim() ?? '';
+                    if (time.isEmpty) return null;
+                    final valid = RegExp(r'^([01]\\d|2[0-3]):[0-5]\\d$');
+                    return valid.hasMatch(time)
+                        ? null
+                        : 'Bitte eine gültige Uhrzeit im Format HH:MM eingeben';
+                  },
                 ),
-                const SizedBox(height: 10),
                 TextFormField(
                   controller: _species,
                   decoration: _decoration('Tierart', hint: 'z. B. Katze, Hund, Pferd'),
