@@ -233,7 +233,7 @@ class RadixPdfExporter {
                   ],
                   pw.SizedBox(height: 6),
                   pw.Text(
-                    section.body.replaceAll(r'\\n', '\n'),
+                    section.body.replaceAll(r'\n', '\n'),
                     style: pw.TextStyle(color: colors.foreground, fontSize: 10.5, lineSpacing: 4),
                   ),
                 ],
