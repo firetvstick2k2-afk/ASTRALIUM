@@ -7,15 +7,6 @@ import 'package:printing/printing.dart';
 import '../domain/astrology/chart_calculation_result.dart';
 import '../domain/astrology/radix_visual_style.dart';
 import '../domain/astrology/radix_interpreter.dart';
-import '../domain/astrology/celestial_position.dart';
-
-enum RadixPdfVisualStyle {
-  celestialNoir,
-  classicAstrologica,
-  modernMinimal,
-  mysticCosmos,
-  astralAtlas,
-}
 
 enum RadixPdfEdition { dark, light, both }
 
@@ -69,7 +60,7 @@ class RadixPdfExporter {
         interpretation: interpretation,
         metadata: metadata,
         style: style,
-        wheelPng: wheelPng,
+        wheelPng: wheelPngLight,
         dark: false,
       );
       await Printing.sharePdf(
@@ -194,6 +185,12 @@ class RadixPdfExporter {
       pw.MultiPage(
         pageFormat: PdfPageFormat.a4,
         margin: const pw.EdgeInsets.fromLTRB(42, 44, 42, 48),
+        pageTheme: pw.PageTheme(
+          buildBackground: (context) => pw.FullPage(
+            ignoreMargins: true,
+            child: pw.Container(color: colors.background),
+          ),
+        ),
         theme: pw.ThemeData.withFont(
           base: pw.Font.helvetica(),
           bold: pw.Font.helveticaBold(),
