@@ -90,7 +90,7 @@ class _RadixPainter extends CustomPainter {
     final center = Offset(size.width/2,size.height/2);
     final radius = math.min(size.width,size.height)*.47;
     final rect = Rect.fromCircle(center:center,radius:radius);
-    final bg = Paint()..shader = const RadialGradient(
+    final bg = Paint()..shader = RadialGradient(
       colors:[_midBackground,_background,_background],
       stops:[0,.72,1],
     ).createShader(rect);
