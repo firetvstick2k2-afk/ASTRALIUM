@@ -511,3 +511,54 @@ Vom Nutzer ausdrücklich zur Aufnahme in den Funktionsumfang freigegeben; zunäc
 - Tests prüfen eine vorhandene Mars-Position im Zeichen Waage/Haus 7 sowie den fehlenden Venus-Datensatz.
 - Änderungen bleiben auf `development`; Ephemeriden-Engine, Lizenzsystem, TSL1, Licence Studio, Topf Secret und `main` bleiben unangetastet.
 - CI für diesen Schritt: nachfolgender Workflow-Lauf ist maßgeblich.
+
+
+## 17. Startseite und Hauptnavigation – Horoskope als übergeordnete Kategorie
+**Vom Nutzer bestätigtes UX-Konzept; noch nicht implementiert.**
+
+### Startseite
+- Hauptkategorien erscheinen als elegante Symbole/Icons mit kurzen Beschreibungen (keine großen Bildkacheln als Standard).
+- Optik: dunkles Navy-/Schwarzblau mit goldenen Akzenten passend zum ASTRALIUM-Design.
+- Persönlicher Begrüßungsbereich in der Mitte mit Mond-/Sternenhimmel-Motiv als vorgesehene Designidee.
+- Begrüßungsaufbau: Tageszeit + Vorname (z. B. „Guten Abend, Sandra“), darunter ein automatisch wechselnder astrologischer Titel (z. B. „Sternenwanderin ✨“) und darunter ein wechselnder poetischer Sternengedanke.
+- Vorname nur einmal anzeigen. Keine Dopplung wie „Guten Abend, Sandra“ und darunter „Seelenleserin Sandra“.
+- Beim ersten App-Start den Vornamen abfragen, lokal speichern und in den Einstellungen änderbar machen.
+- Titel und Sprüche automatisch rotieren lassen, möglichst ohne unmittelbare Wiederholung. Tageszeitabhängige Begrüßung verwenden.
+- Anredeform für Titel (z. B. Seelenleserin/Seelenleser, Sternenwanderin/Sternenwanderer, Himmelsdeuterin/Himmelsdeuter, Hüterin/Hüter der Sterne) respektvoll und änderbar erfassen; nicht aus dem Vornamen ableiten.
+
+### Hauptkategorie „Horoskope“
+Horoskope ist ein übergeordneter Haupteinstieg, unter dem die konkreten Horoskoparten und persönlichen Auswertungen zusammengefasst werden:
+- Geburtshoroskop / persönliches Radix
+- Partnerhoroskop und Synastrie
+- Composite- und Davison-Horoskop
+- Familienhoroskop
+- Kinderhoroskop
+- Tierhoroskop
+- Mensch-Tier-Horoskop / Mensch-Tier-Synastrie
+- Freundschafts-, Berufs- und weitere Beziehungs-/Gruppenhoroskope
+- Tages-, Wochen-, Monats- und Jahreshoroskop
+- Transit-Horoskop / persönliche aktuelle Zeitqualität
+- Solar Return / Solarhoroskop und Lunar Return
+- Berufung, Beruf und Finanzen
+- Seelenplan und „Warum bin ich hier?“ als später fachlich auszuarbeitende persönliche/spirituelle Auswertungsangebote
+
+Die Synastrie ist eine Vergleichsmethode, die aus dem Partnerhoroskop erreichbar sein soll; sie kann auch für Familie, Freundschaft und Mensch-Tier-Vergleiche eingesetzt werden. Composite und Davison bleiben getrennte Methoden.
+
+### Weitere geplante Hauptbereiche / Navigation
+- Mundanastrologie bleibt ein eigener Hauptbereich und wird nicht in „Horoskope“ versteckt.
+- Astrologie-Wissen als Nachschlagebereich.
+- Mond & Zyklen als Kalender-/Wissensbereich.
+- Astrogeografie/Astrokartografie als eigener Bereich oder späterer Navigationseinstieg; Relokation und Local Space methodisch getrennt.
+- Planeten & Transite nur als eigener Wissens-/aktueller-Himmel-Bereich, klar getrennt von persönlichen Transit-Horoskopen unter „Horoskope“.
+- Endgültige Anzahl und Reihenfolge der Hauptkategorien wird gemeinsam festgelegt.
+
+### Drei-Striche-Menü (Drawer)
+- Meine Profile
+- Gespeicherte Radixe
+- Meine Horoskop-Auswertungen / Berichte
+- Favoriten
+- Einstellungen
+- Erscheinungsbild
+- Über ASTRALIUM
+
+Verwaltungs- und Komfortfunktionen gehören in den Drawer; die astrologischen Hauptfunktionen gehören in die Icon-Hauptnavigation. Dieses Konzept ist Planung und keine Aussage über bereits implementierte Funktionen.
