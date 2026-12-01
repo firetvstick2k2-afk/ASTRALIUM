@@ -22,7 +22,9 @@ void main() {
     expect(find.text('DEIN WEG DURCH DIE STERNENWELT'), findsOneWidget);
     expect(find.text('Horoskope'), findsOneWidget);
 
-    await tester.tap(find.text('Horoskope').first);
+    final horoscopeTile = find.text('Horoskope').first;
+    await tester.ensureVisible(horoscopeTile);
+    await tester.tap(horoscopeTile);
     await tester.pumpAndSettle();
 
     expect(find.text('Geburtshoroskop'), findsOneWidget);
