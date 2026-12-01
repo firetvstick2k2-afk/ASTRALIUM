@@ -494,65 +494,95 @@ class RadixInterpreter {
     }).toList();
     final aspectInsights = <String>[];
     for (final aspect in relevantAspects) {
-      final otherId = aspect.firstBodyId == 'sun' || aspect.firstBodyId == 'moon'
-          ? aspect.secondBodyId
+      final hasSun = aspect.firstBodyId == 'sun' || aspect.secondBodyId == 'sun';
+      final hasMoon = aspect.firstBodyId == 'moon' || aspect.secondBodyId == 'moon';
+      final otherId = hasSun || hasMoon
+          ? (aspect.firstBodyId == 'sun' || aspect.firstBodyId == 'moon'
+              ? aspect.secondBodyId
+              : aspect.firstBodyId)
           : aspect.firstBodyId;
-      final personalTheme = _roles[otherId] ?? _bodyName(otherId);
-      final luminary = aspect.firstBodyId == 'sun' || aspect.secondBodyId == 'sun'
-          ? 'deine bewusste Ausrichtung'
-          : 'deine emotionalen Bedürfnisse';
       final isTension = aspect.aspect == MajorAspect.square ||
           aspect.aspect == MajorAspect.opposition;
-      if (isTension && otherId == 'saturn' &&
-          (aspect.firstBodyId == 'moon' || aspect.secondBodyId == 'moon')) {
-        final saturn = _find(chart, 'saturn');
-        final saturnHouse = saturn == null
-            ? null
-            : _houseOf(saturn.longitudeDegrees, chart.houseCuspsDegrees);
-        final saturnPlace = saturn == null
-            ? ''
-            : ' Saturn steht dabei im Zeichen ${_sign(saturn.longitudeDegrees)}' +
-                (saturnHouse == null ? '' : ' und im ${saturnHouse}. Haus') +
-                '.';
-        aspectInsights.add('Deine emotionalen Bedürfnisse und dein Wunsch '
-            'nach Sicherheit treffen auf Themen wie Verantwortung, Grenzen '
-            'und hohe Ansprüche.${saturnPlace} Das kann sich manchmal so '
-            'anfühlen, als müsstest du erst alles erledigen oder im Griff '
-            'haben, bevor du dir Ruhe erlaubst. Eine mögliche Lernbewegung '
-            'liegt darin, Belastung früher wahrzunehmen und Erholung nicht '
-            'erst dann zuzulassen, wenn alles geschafft ist. Verantwortung '
-            'und Selbstfürsorge müssen keine Gegensätze sein.');
-      } else if (isTension && otherId == 'mars' &&
-          (aspect.firstBodyId == 'moon' || aspect.secondBodyId == 'moon')) {
-        aspectInsights.add('Dein Bedürfnis nach emotionaler Sicherheit kann '
-            'mit einem starken Impuls zusammenkommen, sofort zu handeln oder '
-            'dich zu behaupten. In angespannten Momenten könnte es helfen, '
-            'erst wahrzunehmen, was dich innerlich aufwühlt, bevor du reagierst. '
-            'So kann aus unmittelbarem Druck eine bewusstere Entscheidung werden.');
+
+      if (hasSun && hasMoon) {
+        aspectInsights.add(
+          'Sonne und Mond stehen sich in deinem Radix gegenüber. Das kann '
+          'einen inneren Wechsel zwischen dem Wunsch, deinen eigenen Weg zu '
+          'gehen, und dem Bedürfnis nach unmittelbarer emotionaler Resonanz '
+          'beschreiben. Vielleicht kennst du Situationen, in denen du genau '
+          'weißt, was du erreichen möchtest, aber erst spüren musst, ob es '
+          'sich auch innerlich richtig anfühlt. Beides verdient Platz: Du '
+          'musst dich nicht zwischen Selbstständigkeit und Nähe entscheiden.',
+        );
+      } else if (otherId == 'jupiter' && isTension && hasSun) {
+        aspectInsights.add(
+          'Deine Sonne steht in Spannung zu Jupiter. Große Ziele, Zuversicht '
+          'und der Wunsch, Möglichkeiten auszuschöpfen, können dich weit '
+          'tragen. Zugleich könnte es passieren, dass du dir mehr vornimmst, '
+          'als auf Dauer gut für dich ist. Eine hilfreiche Frage wäre: '
+          'Welche Ziele fühlen sich wirklich nach deinen eigenen an – und '
+          'wo entsteht Druck, noch mehr leisten oder erreichen zu müssen?',
+        );
+      } else if (otherId == 'jupiter' && isTension && hasMoon) {
+        aspectInsights.add(
+          'Auch dein Mond steht in Spannung zu Jupiter. Gefühle können '
+          'dadurch manchmal größer werden, als die Situation es zunächst '
+          'vermuten lässt: Hoffnung, Begeisterung oder Enttäuschung nehmen '
+          'möglicherweise viel Raum ein. Vielleicht hilft dir, nicht jede '
+          'Stimmung sofort in eine große Entscheidung zu verwandeln, sondern '
+          'ihr erst einmal zuzuhören.',
+        );
+      } else if (otherId == 'pluto' && hasMoon && isTension) {
+        aspectInsights.add(
+          'Der Kontakt zwischen Mond und Pluto führt in der Symbolik tief '
+          'liegende Gefühle, Vertrauen und das Bedürfnis nach innerer '
+          'Sicherheit zusammen. Es könnte sein, dass du Stimmungen sehr '
+          'intensiv wahrnimmst oder erst dann loslassen kannst, wenn du '
+          'wirklich verstanden hast, was dahintersteckt. Nähe und Vertrauen '
+          'dürfen wachsen; du musst nicht alles kontrollieren, um dich '
+          'geschützt zu fühlen.',
+        );
+      } else if (otherId == 'lilith' && hasSun && isTension) {
+        aspectInsights.add(
+          'Die Verbindung von Sonne und Lilith berührt die Frage, wie viel '
+          'Raum du deinen eigenen, vielleicht unbequemen Bedürfnissen gibst. '
+          'Möglicherweise möchtest du dazugehören und zugleich nicht das '
+          'Gefühl haben, dich dafür verbiegen zu müssen. Ein wichtiger '
+          'Entwicklungsschritt kann sein, deine Eigenständigkeit nicht erst '
+          'dann zu zeigen, wenn sich innerlich schon Widerstand aufgebaut hat.',
+        );
       } else {
+        final personalTheme = _roles[otherId] ?? _bodyName(otherId);
+        final luminary = hasSun
+            ? 'deiner bewussten Ausrichtung'
+            : 'deiner emotionalen Bedürfnisse';
         switch (aspect.aspect) {
           case MajorAspect.square:
           case MajorAspect.opposition:
-            aspectInsights.add('Der Kontakt zu ${_bodyName(otherId)} kann '
-                'diesen Bereich spürbar fordern. Wenn ${luminary} und '
-                '${personalTheme} in deinem Alltag unterschiedliche '
-                'Richtungen einzuschlagen scheinen, könnte es hilfreich sein, '
-                'nicht sofort eine Seite zu unterdrücken. Nimm dir Zeit, beide '
-                'Bedürfnisse zu erkennen und einen Umgang zu finden, der ihnen '
-                'gerecht wird.');
+            aspectInsights.add(
+              'Der Kontakt zu ' + _bodyName(otherId) +
+              ' kann Spannung zwischen ' + luminary + ' und dem Thema ' +
+              personalTheme + ' sichtbar machen. Vielleicht erlebst du das '
+              'als inneres Hin und Her. Statt eine Seite sofort zu '
+              'unterdrücken, kann es helfen, beide Bedürfnisse ernst zu '
+              'nehmen und bewusst auszubalancieren.',
+            );
           case MajorAspect.conjunction:
-            aspectInsights.add('Der enge Kontakt zu ${_bodyName(otherId)} '
-                'verbindet ${luminary} stark mit ${personalTheme}. Das kann '
-                'diesem Thema viel Gewicht geben. Hilfreich kann sein, bewusst '
-                'zu unterscheiden, was gerade dein eigener Wunsch ist und '
-                'welcher Impuls aus dem verbundenen Themenbereich hinzukommt.');
+            aspectInsights.add(
+              'Der enge Kontakt zu ' + _bodyName(otherId) +
+              ' verbindet ' + luminary + ' stark mit ' + personalTheme +
+              '. Das Thema kann dadurch besonders viel Gewicht bekommen. '
+              'Hilfreich ist, wahrzunehmen, welcher Anteil gerade spricht '
+              'und was du in diesem Moment wirklich brauchst.',
+            );
           case MajorAspect.sextile:
           case MajorAspect.trine:
-            aspectInsights.add('Der unterstützende Kontakt zu '
-                '${_bodyName(otherId)} kann dir einen leichter zugänglichen '
-                'Weg eröffnen, ${luminary} mit ${personalTheme} zu verbinden. '
-                'Diese Möglichkeit wird besonders wertvoll, wenn du sie im '
-                'Alltag bewusst nutzt.');
+            aspectInsights.add(
+              'Der unterstützende Kontakt zu ' + _bodyName(otherId) +
+              ' kann einen leichteren Zugang eröffnen, ' + luminary +
+              ' mit ' + personalTheme + ' zu verbinden. Diese Stärke '
+              'entfaltet sich besonders dann, wenn du sie im Alltag bewusst nutzt.',
+            );
         }
       }
     }
