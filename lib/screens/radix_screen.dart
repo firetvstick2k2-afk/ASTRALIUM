@@ -263,6 +263,28 @@ class _RadixInterpretationPanelState extends State<_RadixInterpretationPanel> {
               ],
               onChanged: (value) { if (value != null) setState(() => _depth = value); },
             ),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () => showDialog<void>(
+                  context: context,
+                  builder: (_) => _RadixPdfExportDialog(
+                    chart: widget.chart,
+                    interpretation: interpretation,
+                    profile: widget.profile,
+                    isApproximateBirthTime: widget.isApproximateBirthTime,
+                  ),
+                ),
+                icon: const Icon(Icons.picture_as_pdf_outlined),
+                label: const Text('PDF erstellen'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: const Color(0xFFE5C98F),
+                  side: const BorderSide(color: Color(0xFFC7A66A)),
+                  padding: const EdgeInsets.symmetric(vertical: 13),
+                ),
+              ),
+            ),
             const SizedBox(height: 14),
             for (var i = 0; i < interpretation.sections.length; i++) ...[
               if (i > 0) const Divider(color: Color(0xFF526078), height: 24),
