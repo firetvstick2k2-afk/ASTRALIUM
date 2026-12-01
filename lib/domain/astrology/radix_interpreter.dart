@@ -568,7 +568,7 @@ class RadixInterpreter {
             'Erkennst du dich in diesem Wechsel zwischen dem, was du nach '
             'außen zeigst, dem, was du erreichen möchtest, und dem, was du '
             'emotional brauchst, ein Stück weit wieder?'
-        : aspectInsights.join('\\n\\n');
+        : aspectInsights.join('\n\n');
     final reflection = depth == InterpretationDepth.professional
         ? 'Für eine vollständige astrologische Einordnung müssen zusätzlich '
             'die Herrscher der Zeichen, die konkreten Aspekte und ihre '
