@@ -410,7 +410,7 @@ void main() {
     expect(jupiter.body, contains('Mars durch den Aspekt Trigon'));
     expect(jupiter.body, contains('Zeichenherrscher von Jupiter ist Sonne'));
     expect(jupiter.body, contains('Jupiter ist zugleich traditioneller Zeichenherrscher von Mars im Schütze'));
-    expect(jupiter.body, contains('im 12. Haus'));
+    expect(jupiter.body, contains('Im 12. Haus'));
   });
 
 }
