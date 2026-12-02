@@ -168,6 +168,8 @@ class RadixInterpreter {
         body += ' Das Element ' + _elements[i] + ' gibt der Symbolik eine zusätzliche Färbung.';
         if (house != null) body += ' Im ' + house.toString() + '. Haus richtet sich dieser Themenbereich besonders auf ' + _houses[house - 1] + '.';
         if (p.isRetrograde) body += ' Die Position ist als rückläufig markiert; astrologisch wird dies häufig als stärker nach innen gerichtete oder überprüfende Ausdrucksweise gelesen.';
+        final relationshipContext = _factorRelationshipContext(p, chart, positions);
+        if (relationshipContext != null) body += '\\n\\n' + relationshipContext;
         if (depth == InterpretationDepth.professional) {
           body += '\n\nPersönliche Reflexionsfrage: ' + _reflectionPrompt(p.bodyId);
         }
@@ -867,6 +869,76 @@ class RadixInterpreter {
       current = rulerPosition;
     }
     return parts.join(' → ');
+  }
+
+  /// Adds only chart relationships that are present in the supplied result.
+  /// No aspects or positions are recalculated here.
+  String? _factorRelationshipContext(
+    CelestialPosition factor,
+    ChartCalculationResult chart,
+    List<CelestialPosition> positions,
+  ) {
+    final paragraphs = <String>[];
+    final relatedAspects = chart.aspects.where((aspect) =>
+        aspect.firstBodyId == factor.bodyId ||
+        aspect.secondBodyId == factor.bodyId).toList()
+      ..sort((a, b) => a.orbDegrees.compareTo(b.orbDegrees));
+
+    for (final aspect in relatedAspects) {
+      final otherId = aspect.firstBodyId == factor.bodyId
+          ? aspect.secondBodyId
+          : aspect.firstBodyId;
+      final factorTheme = _roles[factor.bodyId] ?? _bodyName(factor.bodyId);
+      final otherTheme = _roles[otherId] ?? _bodyName(otherId);
+      final dynamic = switch (aspect.aspect) {
+        MajorAspect.conjunction => 'Die Themen greifen eng ineinander und können sich gegenseitig färben.',
+        MajorAspect.sextile => 'Zwischen beiden Themen besteht ein unterstützendes Potenzial, das bewusste Nutzung begünstigt.',
+        MajorAspect.square => 'Beide Themen stellen unterschiedliche Anforderungen und können einen konkreten inneren Spannungsbereich bilden.',
+        MajorAspect.trine => 'Beide Themen unterstützen einander und können vergleichsweise leicht zusammenwirken.',
+        MajorAspect.opposition => 'Beide Themen bilden eine Polarität, die nach bewusster Abstimmung statt nach einseitiger Entscheidung verlangt.',
+      };
+      paragraphs.add(
+        _bodyName(factor.bodyId) + ' verbindet ' + factorTheme + ' mit ' +
+        otherTheme + ' von ' + _bodyName(otherId) + ' durch ein ' +
+        aspect.aspect.displayName + ' (Orb ' +
+        aspect.orbDegrees.toStringAsFixed(2) + '°). ' + dynamic,
+      );
+    }
+
+    final rulerId = _traditionalRulers[_signIndex(factor.longitudeDegrees)];
+    final ruler = _find(chart, rulerId);
+    if (ruler != null) {
+      final rulerHouse = _houseOf(ruler.longitudeDegrees, chart.houseCuspsDegrees);
+      paragraphs.add(
+        'Der traditionelle Zeichenherrscher von ' + _bodyName(factor.bodyId) +
+        ' ist ' + _bodyName(rulerId) + '. Er steht im Zeichen ' +
+        _sign(ruler.longitudeDegrees) +
+        (rulerHouse == null ? '' : ' und im ' + rulerHouse.toString() + '. Haus') +
+        '. Damit ist die Deutung von ' + _bodyName(factor.bodyId) +
+        ' symbolisch an die konkrete Stellung seines Herrschers angebunden.',
+      );
+    }
+
+    final ruledFactors = positions.where((candidate) =>
+        candidate.bodyId != factor.bodyId &&
+        _classicalBodies.contains(candidate.bodyId) &&
+        _traditionalRulers[_signIndex(candidate.longitudeDegrees)] == factor.bodyId)
+      .toList()
+      ..sort((a, b) => _order(a.bodyId).compareTo(_order(b.bodyId)));
+    if (ruledFactors.isNotEmpty) {
+      final names = ruledFactors.map((candidate) =>
+          _bodyName(candidate.bodyId) + ' im ' +
+          _sign(candidate.longitudeDegrees)).join(', ');
+      paragraphs.add(
+        _bodyName(factor.bodyId) + ' ist zugleich traditioneller Zeichenherrscher von ' +
+        names + '. Diese Faktoren sind über ihre Zeichenstellung symbolisch an ' +
+        'die Stellung von ' + _bodyName(factor.bodyId) + ' gebunden; seine ' +
+        'Aspekte und sein eigener Dispositor prägen deshalb auch ihre Einordnung mit.',
+      );
+    }
+
+    if (paragraphs.isEmpty) return null;
+    return 'Konkrete Einbindung in dein Radix:\\n' + paragraphs.join('\\n\\n');
   }
 
   /// Connects factors that participate in multiple independently calculated
