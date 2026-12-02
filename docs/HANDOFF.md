@@ -472,3 +472,13 @@ Bei „Jupiter im Löwen im 12. Haus“ darf ASTRALIUM nicht bei einer allgemein
 - Test-Commit: `5c27086669128b2e3ca699573009ca6d5950f9c9`.
 - **CI für diesen Stand noch ausstehend.** Actions-Lauf abwarten und Analyze, Tests sowie Android-Artefakte konkret prüfen.
 - Nächster fachlicher Schritt nach grüner CI: wiederkehrende Themen über mehrere Faktoren und Dispositor-Verbindungen stärker in die Synthese integrieren, ohne dieselben Aspektinformationen mehrfach aufzuzählen.
+
+## Radix-Ausbau – wiederkehrende Themen und zusammenlaufende Dispositorwege (02.12.2026)
+
+- Die professionelle und detaillierte Radix-Auswertung ergänzt eine datengetriebene Synthese wiederkehrender Themen.
+- Mehrere klassische Planeten im selben Haus werden als gemeinsamer Lebensbereich ausgewiesen, aber nur bei vollständig vorhandenen zwölf Hausspitzen.
+- Dispositorwege klassischer Planeten werden anhand der traditionellen Zeichenherrscher verfolgt. Wenn mehrere Wege denselben tatsächlich vorhandenen Herrscher erreichen, wird dieser als gemeinsamer symbolischer Deutungsknoten dargestellt.
+- Fehlende Herrscherpositionen werden nicht ergänzt; Zyklen werden begrenzt und nicht als lineare Kausalität dargestellt.
+- Die Synthese verwendet nur vorhandene Positionen und Hausspitzen. Ephemeriden-Engine, Aspektberechnung und Berechnungsvertrag bleiben unverändert.
+- Regressionstests decken eine Hauskonzentration, zusammenlaufende Dispositorwege und fehlende Hausdaten ab.
+- **CI für diesen Stand ausstehend.** Analyze, Tests und Android-Artefakte müssen im neuen Actions-Lauf verifiziert werden.
