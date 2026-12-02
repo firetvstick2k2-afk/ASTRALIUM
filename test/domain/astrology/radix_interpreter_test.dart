@@ -101,6 +101,11 @@ void main() {
     expect(synthesis.body, contains('Quadrat'));
     expect(synthesis.body, contains('Trigon'));
     expect(synthesis.body, contains('mehrfach in das Aspektgefüge eingebunden'));
+    expect(synthesis.body, contains('1 unterstützende Verbindung'));
+    expect(synthesis.body, contains('1 Spannungsverbindung'));
+    expect(synthesis.body, contains('engste Verbindung in dieser Gruppe'));
+    expect(synthesis.body, contains('0.00° Orb'));
+    expect(synthesis.subtitle, contains('Horoskopweite Knotenpunkte'));
   });
 
   test('detailed interpretation uses calculated signs and house placement', () {
