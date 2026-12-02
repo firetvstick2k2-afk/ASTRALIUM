@@ -482,3 +482,16 @@ Bei „Jupiter im Löwen im 12. Haus“ darf ASTRALIUM nicht bei einer allgemein
 - Die Synthese verwendet nur vorhandene Positionen und Hausspitzen. Ephemeriden-Engine, Aspektberechnung und Berechnungsvertrag bleiben unverändert.
 - Regressionstests decken eine Hauskonzentration, zusammenlaufende Dispositorwege und fehlende Hausdaten ab.
 - **CI für diesen Stand ausstehend.** Analyze, Tests und Android-Artefakte müssen im neuen Actions-Lauf verifiziert werden.
+
+
+## Radix-Ausbau – integrierte Gesamtsynthese aus Aspektnetz und Dispositorstruktur (02.12.2026)
+
+- Die neue Sektion **„Gesamtsynthese des Radix“** wird ausschließlich in der ausführlichen und professionellen Deutung ausgegeben. Die kompakte/persönliche Ausgabe bleibt bewusst unverändert.
+- Die Synthese verbindet einen Faktor dann ausdrücklich, wenn er sowohl ein horoskopweiter Aspekt-Knotenpunkt (mindestens zwei tatsächlich gelieferte Aspektverbindungen) als auch Ziel mehrerer traditioneller Dispositorwege ist.
+- Die Aussage benennt die konkreten Aspektpartner, die Faktoren, deren Dispositorwege zusammenlaufen, sowie die tatsächliche Zeichen- und – sofern verfügbar – Hausstellung des gemeinsamen Faktors.
+- Wenn Aspektnetz und Dispositorwege zwar jeweils Schwerpunkte zeigen, aber keinen gemeinsamen Faktor haben, wird diese fehlende Überschneidung ausdrücklich benannt. Es wird keine nicht vorhandene Verbindung konstruiert.
+- Es werden nur bestehende Positionen und Aspekte verwendet; keine neue Berechnung, keine Ephemeridenänderung.
+- Regressionstest prüft die tatsächliche Verbindung Jupiter–Sonne/Mars und stellt sicher, dass die neue Sektion in der persönlichen/kompakten Ausgabe nicht erscheint.
+- Code-Commits: `49ae458b169032d620f03c2cb5c04a8c5d6ea1c8`, `d384aa517a2e57b178e5f8f36c3ebf74ea612bc6`.
+- Test-Commit: `de0523aee27b4f44683ba06e5a25017cd916a687`.
+- **CI ausstehend:** Analyze, Tests sowie Debug- und signierter Release-APK-Build müssen im Actions-Lauf verifiziert werden.
