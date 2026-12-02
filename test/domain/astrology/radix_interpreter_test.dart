@@ -370,6 +370,59 @@ void main() {
     );
     expect(interpreter.interpret(invalid).sections, isEmpty);
   });
+  test('recurring themes group shared houses and converging dispositor paths', () {
+    final recurringChart = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'sun', longitudeDegrees: 10),
+        CelestialPosition(bodyId: 'moon', longitudeDegrees: 20),
+        CelestialPosition(bodyId: 'mars', longitudeDegrees: 190),
+        CelestialPosition(bodyId: 'jupiter', longitudeDegrees: 130),
+        CelestialPosition(bodyId: 'venus', longitudeDegrees: 160),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+      ascendantLongitudeDegrees: 0,
+      houseCuspsDegrees: const [
+        0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330,
+      ],
+      requestedHouseSystem: 'Equal',
+      effectiveHouseSystem: 'Equal',
+    );
+
+    final result = interpreter.interpret(recurringChart);
+    final synthesis = result.sections.firstWhere(
+      (section) => section.title == 'Wiederkehrende Themen und Dispositor-Verbindungen',
+    );
+
+    expect(synthesis.body, contains('1. Haus'));
+    expect(synthesis.body, contains('Sonne, Mond'));
+    expect(synthesis.body, contains('führen zu Mars'));
+    expect(synthesis.body, contains('Jupiter'));
+    expect(synthesis.body, contains('Sonne'));
+  });
+
+  test('recurring theme synthesis does not invent house emphasis without cusps', () {
+    final noCusps = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'sun', longitudeDegrees: 10),
+        CelestialPosition(bodyId: 'moon', longitudeDegrees: 20),
+        CelestialPosition(bodyId: 'mars', longitudeDegrees: 190),
+        CelestialPosition(bodyId: 'jupiter', longitudeDegrees: 130),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+    );
+
+    final result = interpreter.interpret(noCusps);
+    final synthesis = result.sections.firstWhere(
+      (section) => section.title == 'Wiederkehrende Themen und Dispositor-Verbindungen',
+    );
+    expect(synthesis.body, isNot(contains('Lebensbereich ist das')));
+    expect(synthesis.body, contains('Dispositorenwege'));
+  });
+
   test('factor interpretation integrates its actual aspects and rulership network', () {
     final jupiterChart = ChartCalculationResult(
       positions: const [
