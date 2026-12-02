@@ -316,6 +316,8 @@ class RadixInterpreter {
       if (networkSynthesis != null) {
         sections.add(networkSynthesis);
       }
+      final wholeChartSynthesis = _wholeChartSynthesis(chart, positions);
+      if (wholeChartSynthesis != null) sections.add(wholeChartSynthesis);
       final patterns = const AspectPatternDetector().detect(chart.positions);
       if (patterns.isNotEmpty) {
         final patternLines = patterns.map((pattern) {
@@ -1150,6 +1152,115 @@ class RadixInterpreter {
           'Aspektverbindungen. Zeichen, Häuser, Aspektarten und Orben stammen aus ' +
           'dem Berechnungsergebnis. Es werden keine zusätzlichen Aspekte oder ' +
           'Positionen ergänzt; die Orb-Reihenfolge beschreibt nur die geometrische Nähe.',
+    );
+  }
+
+
+  /// Connects aspect-network hubs with converging traditional dispositor paths.
+  /// This is deliberately part of detailed/professional output only.
+  InterpretationSection? _wholeChartSynthesis(
+    ChartCalculationResult chart,
+    List<CelestialPosition> positions,
+  ) {
+    final classical = positions
+        .where((position) => _classicalBodies.contains(position.bodyId))
+        .toList();
+    final links = <String, List<CalculatedAspect>>{};
+    for (final aspect in chart.aspects) {
+      links.putIfAbsent(aspect.firstBodyId, () => []).add(aspect);
+      links.putIfAbsent(aspect.secondBodyId, () => []).add(aspect);
+    }
+    final hubs = links.entries
+        .where((entry) => entry.value.length >= 2)
+        .map((entry) => entry.key)
+        .toSet();
+
+    final byId = <String, CelestialPosition>{
+      for (final position in classical) position.bodyId: position,
+    };
+    final routedThrough = <String, Set<String>>{};
+    for (final start in classical) {
+      final visited = <String>{start.bodyId};
+      var current = start;
+      for (var depth = 0; depth < 7; depth++) {
+        final rulerId = _traditionalRulers[_signIndex(current.longitudeDegrees)];
+        final ruler = byId[rulerId];
+        if (ruler == null) break;
+        routedThrough.putIfAbsent(rulerId, () => <String>{}).add(start.bodyId);
+        if (!visited.add(rulerId)) break;
+        current = ruler;
+      }
+    }
+    final convergentRulers = routedThrough.entries
+        .where((entry) => entry.value.length >= 2)
+        .map((entry) => entry.key)
+        .toSet();
+
+    final paragraphs = <String>[];
+    final sharedCenters = hubs.intersection(convergentRulers).toList()
+      ..sort((a, b) => _order(a).compareTo(_order(b)));
+    for (final centerId in sharedCenters) {
+      final center = byId[centerId];
+      if (center == null) continue;
+      final aspects = links[centerId] ?? const <CalculatedAspect>[];
+      final aspectPartners = <String>{};
+      for (final aspect in aspects) {
+        aspectPartners.add(
+          aspect.firstBodyId == centerId
+              ? aspect.secondBodyId
+              : aspect.firstBodyId,
+        );
+      }
+      final partnerNames = aspectPartners.map(_bodyName).join(', ');
+      final sources = routedThrough[centerId]!
+          .where((source) => source != centerId)
+          .toList()
+        ..sort((a, b) => _order(a).compareTo(_order(b)));
+      final sourceNames = sources.map(_bodyName).join(', ');
+      final house = _houseOf(center.longitudeDegrees, chart.houseCuspsDegrees);
+      paragraphs.add(
+        _bodyName(centerId) + ' bildet einen gemeinsamen Schwerpunkt auf '
+        'zwei Ebenen: Der Faktor ist mit ' + partnerNames +
+        ' durch mehrere tatsächlich vorhandene Aspektverbindungen in das '
+        'Radix-Netz eingebunden und zugleich der traditionelle Dispositor '
+        'der Themen von ' + sourceNames + '. ' +
+        'Seine Stellung im Zeichen ' + _sign(center.longitudeDegrees) +
+        (house == null ? '' : ' und im ' + house.toString() + '. Haus') +
+        ' verbindet damit die Aspektbeziehungen und die zusammenlaufenden '
+        'Herrscherwege. Für die Gesamtauslegung ist dieser Faktor deshalb '
+        'nicht nur ein einzelnes Planetenthema: Seine konkrete Zeichen-, '
+        'Haus- und Aspektstellung färbt mehrere miteinander verbundene '
+        'Bereiche des Horoskops.',
+      );
+    }
+
+    if (paragraphs.isEmpty) {
+      if (hubs.isNotEmpty && convergentRulers.isNotEmpty) {
+        final hubNames = hubs.map(_bodyName).join(', ');
+        final rulerNames = convergentRulers.map(_bodyName).join(', ');
+        paragraphs.add(
+          'Das Aspektnetz und die Dispositorwege zeigen beide wiederkehrende '
+          'Schwerpunkte, führen in den vorliegenden Daten jedoch nicht zum '
+          'selben Faktor zusammen. Die Aspektknoten sind ' + hubNames +
+          '; die zusammenlaufenden traditionellen Herrscherwege führen zu ' +
+          rulerNames + '. Diese Ebenen sollten gemeinsam gelesen, aber nicht '
+          'zu einer direkten Verbindung erklärt werden, die das Radix nicht zeigt.',
+        );
+      } else {
+        return null;
+      }
+    }
+
+    return InterpretationSection(
+      title: 'Gesamtsynthese des Radix',
+      subtitle: 'Zusammenführung von Aspektnetz und Dispositorstruktur',
+      body: paragraphs.join('\\n\\n') +
+          '\\n\\nDiese Synthese verbindet nur Faktoren, die sowohl im '
+          'gelieferten Aspektgefüge als auch in den nachvollziehbaren '
+          'traditionellen Dispositorwegen tatsächlich eine gemeinsame Rolle '
+          'spielen. Wo diese Überschneidung fehlt, wird keine Verbindung '
+          'behauptet. Die Aussagen sind astrologische Deutungen der '
+          'Berechnungsdaten und keine Kausalbehauptungen oder Vorhersagen.',
     );
   }
 
