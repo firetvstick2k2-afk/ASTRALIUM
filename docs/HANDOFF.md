@@ -495,3 +495,15 @@ Bei „Jupiter im Löwen im 12. Haus“ darf ASTRALIUM nicht bei einer allgemein
 - Code-Commits: `49ae458b169032d620f03c2cb5c04a8c5d6ea1c8`, `d384aa517a2e57b178e5f8f36c3ebf74ea612bc6`.
 - Test-Commit: `de0523aee27b4f44683ba06e5a25017cd916a687`.
 - **CI ausstehend:** Analyze, Tests sowie Debug- und signierter Release-APK-Build müssen im Actions-Lauf verifiziert werden.
+
+
+## Radix-Ausbau – konkrete Häuser der Aspektpartner in Faktor-Deutungen (02.12.2026)
+
+- Die individuelle Faktor-Deutung nennt bei jedem tatsächlich gelieferten Aspekt nun zusätzlich die konkrete Zeichen- und – sofern die zwölf Hausspitzen vorliegen – Hausstellung des Partnerfaktors.
+- Damit werden nicht nur die beteiligten astrologischen Themen und der Aspekttyp beschrieben, sondern auch die beiden konkret verbundenen Lebensbereiche sichtbar gemacht.
+- Von einem Faktor traditionell beherrschte klassische Planeten werden ebenfalls mit ihrem tatsächlichen Zeichen und, sofern berechenbar, Haus ausgegeben.
+- Es werden ausschließlich vorhandene Positionen, Aspekte und Hausspitzen verwendet. Keine neue Berechnung und keine Änderung an der Ephemeriden-Engine.
+- Regressionstest erweitert: Jupiter im Löwen/Haus 12 muss die konkreten Zeichen-/Hausstellungen von Sonne und Mars sowie Mars als beherrschten Faktor ausweisen.
+- Code-Commit: `8fc61a07d554d2a8cb7c52c86e4affe35b5af6b1`.
+- Test-Commit: `1c4ca9a0cdab44032b17ade5a6022a75bef6b0b9`.
+- **CI ausstehend:** Analyze, Tests sowie Debug- und signierter Release-APK-Build im nächsten Actions-Lauf verifizieren.
