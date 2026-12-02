@@ -403,7 +403,7 @@ void main() {
 
     final result = interpreter.interpret(jupiterChart);
     final jupiter = result.sections.firstWhere(
-      (section) => section.title == 'Jupiter im Löwen · Haus 12',
+      (section) => section.title == 'Jupiter im Löwe · Haus 12',
     );
 
     expect(jupiter.body, contains('Sonne durch den Aspekt Trigon'));
