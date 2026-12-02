@@ -123,6 +123,8 @@ class RadixInterpreter {
         ));
       }
 
+      final recurringThemes = _recurringThemesSynthesis(chart, positions);
+      if (recurringThemes != null) sections.add(recurringThemes);
       if (chart.aspects.isNotEmpty) {
         sections.add(InterpretationSection(title: 'Auffällige Verbindungen', subtitle: 'Berechnete Hauptaspekte', body: chart.aspects.take(3).map((aspect) => _aspectText(aspect, chart)).join('\n\n')));
       }
@@ -840,6 +842,109 @@ class RadixInterpreter {
     }
     if (signIndex == fall) parts.add('im Fall (Gegenzeichen der Erhöhung)');
     return parts.isEmpty ? null : parts.join(' und ');
+  }
+
+  /// Finds recurring house emphases and shared paths through traditional
+  /// dispositors using only the positions and house cusps already in the chart.
+  InterpretationSection? _recurringThemesSynthesis(
+    ChartCalculationResult chart,
+    List<CelestialPosition> positions,
+  ) {
+    final classical = positions
+        .where((position) => _classicalBodies.contains(position.bodyId))
+        .toList()
+      ..sort((a, b) => _order(a.bodyId).compareTo(_order(b.bodyId)));
+    if (classical.length < 2) return null;
+
+    final paragraphs = <String>[];
+    if (chart.houseCuspsDegrees.length == 12) {
+      final byHouse = <int, List<CelestialPosition>>{};
+      for (final position in classical) {
+        final house = _houseOf(position.longitudeDegrees, chart.houseCuspsDegrees);
+        if (house != null) byHouse.putIfAbsent(house, () => []).add(position);
+      }
+      final concentrations = byHouse.entries
+          .where((item) => item.value.length >= 2)
+          .toList()
+        ..sort((a, b) {
+          final count = b.value.length.compareTo(a.value.length);
+          return count != 0 ? count : a.key.compareTo(b.key);
+        });
+      for (final item in concentrations) {
+        final names = item.value.map((position) => _bodyName(position.bodyId)).join(', ');
+        paragraphs.add(
+          'Ein wiederkehrender Lebensbereich ist das ' + item.key.toString() +
+          '. Haus (' + _houses[item.key - 1] + '): Hier stehen ' + names +
+          '. Mehrere klassische Planeten bündeln ihre Themen damit im selben ' +
+          'Lebensfeld. Das ist ein Schwerpunkt der Radix-Struktur, keine ' +
+          'Aussage darüber, dass dort zwangsläufig bestimmte Ereignisse eintreten.',
+        );
+      }
+    }
+
+    final byId = <String, CelestialPosition>{
+      for (final position in classical) position.bodyId: position,
+    };
+    final routedThrough = <String, Set<String>>{};
+    final routeDescriptions = <String, List<String>>{};
+    for (final start in classical) {
+      final visited = <String>{start.bodyId};
+      var current = start;
+      final route = <String>[];
+      for (var depth = 0; depth < 7; depth++) {
+        final rulerId = _traditionalRulers[_signIndex(current.longitudeDegrees)];
+        final ruler = byId[rulerId];
+        if (ruler == null) break;
+        route.add(rulerId);
+        routedThrough.putIfAbsent(rulerId, () => <String>{}).add(start.bodyId);
+        if (!visited.add(rulerId)) break;
+        current = ruler;
+      }
+      routeDescriptions[start.bodyId] = route;
+    }
+
+    final convergences = routedThrough.entries
+        .where((item) => item.value.length >= 2)
+        .toList()
+      ..sort((a, b) {
+        final count = b.value.length.compareTo(a.value.length);
+        return count != 0 ? count : _order(a.key).compareTo(_order(b.key));
+      });
+    for (final convergence in convergences) {
+      final ruler = byId[convergence.key]!;
+      final sources = convergence.value.toList()
+        ..sort((a, b) => _order(a).compareTo(_order(b)));
+      final paths = sources.map((sourceId) {
+        final route = routeDescriptions[sourceId] ?? const <String>[];
+        final names = <String>[sourceId, ...route].map(_bodyName).join(' → ');
+        return _bodyName(sourceId) + ': ' + names;
+      }).join('; ');
+      final rulerHouse = _houseOf(ruler.longitudeDegrees, chart.houseCuspsDegrees);
+      paragraphs.add(
+        'Mehrere Dispositorenwege führen zu ' + _bodyName(convergence.key) +
+        ' im Zeichen ' + _sign(ruler.longitudeDegrees) +
+        (rulerHouse == null ? '' : ', Haus ' + rulerHouse.toString()) +
+        '. Betroffen sind ' + sources.map(_bodyName).join(', ') +
+        '. Die vorhandenen Wege lauten: ' + paths +
+        '. Damit laufen unterschiedliche Planetenthemen in der traditionellen ' +
+        'Herrscherlogik über denselben Faktor zusammen. Seine Zeichenstellung ' +
+        'und seine tatsächlich vorhandenen Aspekte sind deshalb ein gemeinsamer ' +
+        'Deutungsknoten dieser Themen.',
+      );
+    }
+
+    if (paragraphs.isEmpty) return null;
+    return InterpretationSection(
+      title: 'Wiederkehrende Themen und Dispositor-Verbindungen',
+      subtitle: 'Gemeinsame Lebensbereiche und zusammenlaufende Herrscherwege',
+      body: paragraphs.join('\n\n') +
+          '\n\nDiese Zusammenfassung berücksichtigt nur die vorhandenen ' +
+          'Positionen klassischer Planeten, die tatsächlich gelieferten zwölf ' +
+          'Hausspitzen und traditionelle Zeichenherrscher. Fehlt eine benötigte ' +
+          'Herrscherposition, wird der betreffende Weg nicht weitergeführt. ' +
+          'Die Verbindungen sind astrologische Strukturhinweise, keine ' +
+          'Kausalbehauptungen oder Vorhersagen.',
+    );
   }
 
   String _dispositorChain(
