@@ -459,3 +459,16 @@ Bei „Jupiter im Löwen im 12. Haus“ darf ASTRALIUM nicht bei einer allgemein
 - Test-Commit: `c3a6bf4f08a84e613a952c099c6fcbb5d104165d`.
 - **CI für diesen Stand noch ausstehend.** Der neue Actions-Lauf muss Analyze, Tests und Android-Build bestätigen.
 - Nächster fachlicher Schritt nach grüner CI: die faktorbezogenen Aussagen zu einer echten horoskopweiten Gesamtsynthese verdichten, die dominante Verbindungen, wiederkehrende Themen und Spannungs-/Unterstützungsachsen zusammenführt. Die aktuelle Änderung ist ein erster Integrationsschritt, noch nicht die vollständige Gesamtauswertung.
+
+
+## Radix-Ausbau – horoskopweite Aspekt-Knotenpunkte (02.12.2026)
+
+- Die bestehende Netzwerk-Synthese wurde vertieft: Faktoren mit mindestens zwei tatsächlich gelieferten Aspektverbindungen werden als Knotenpunkte zusammengeführt.
+- Verbindungen werden nach Orb sortiert; Zeichen und – sofern die Hausspitzen vollständig vorliegen – Häuser der beteiligten Faktoren werden genannt.
+- Unterstützende Aspekte (Sextil/Trigon), Spannungsaspekte (Quadrat/Opposition) und Konjunktionen werden getrennt gezählt und im selben Zusammenhang beschrieben. Der engste Orb wird als geometrische Nähe ausgewiesen, ausdrücklich nicht als objektive Wirkungsstärke.
+- Die Synthese verwendet ausschließlich vorhandene Aspekte und Positionen. Keine neue Aspekt- oder Ephemeridenberechnung.
+- Regressionstest erweitert: ein Knotenpunkt mit Sonne-Mond-Quadrat und Sonne-Mars-Trigon muss beide Seiten des Netzwerks, Orb-Sortierung und den gemischten Unterstützungs-/Spannungscharakter ausweisen.
+- Code-Commit: `eddeecbda9e52ccdb08bbbd771af4a1fed9a8c55`.
+- Test-Commit: `5c27086669128b2e3ca699573009ca6d5950f9c9`.
+- **CI für diesen Stand noch ausstehend.** Actions-Lauf abwarten und Analyze, Tests sowie Android-Artefakte konkret prüfen.
+- Nächster fachlicher Schritt nach grüner CI: wiederkehrende Themen über mehrere Faktoren und Dispositor-Verbindungen stärker in die Synthese integrieren, ohne dieselben Aspektinformationen mehrfach aufzuzählen.
