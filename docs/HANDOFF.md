@@ -445,3 +445,17 @@ Bei „Jupiter im Löwen im 12. Haus“ darf ASTRALIUM nicht bei einer allgemein
 - Code-Commit: `1019bc08475c5cb390fc4b805db666ac41ed2394`.
 - Der Commit über die GitHub-Inhalts-API hat keinen neuen Actions-Lauf ausgelöst. Diese Handoff-Aktualisierung dient zugleich als regulärer Push-Trigger für die CI-Prüfung.
 - Ausstehend: Analyze, Tests und Android-Build anhand des neuen Actions-Laufs verifizieren.
+
+
+## Radix-Ausbau – faktorbezogene Verknüpfung von Aspekten und Herrschern (02.12.2026)
+
+- In `radix_interpreter.dart` wurde eine faktorbezogene Beziehungseinordnung ergänzt.
+- Jeder Planet/Faktor, für den ein Interpretationsabschnitt erzeugt wird, erhält nun zusätzlich die im `ChartCalculationResult` tatsächlich vorhandenen Aspekte zu anderen Faktoren, sortiert nach Orb und mit der jeweiligen Dynamik (Verbindung, Unterstützung, Spannung oder Polarität).
+- Die traditionelle Zeichenherrschaft des Faktors wird in dessen Stellung eingebunden, sofern die Position des Dispositors tatsächlich vorhanden ist.
+- Zusätzlich wird sichtbar gemacht, welche vorhandenen klassischen Planeten über ihre Zeichenstellung traditionell von diesem Faktor disponiert werden. Damit wird z. B. Jupiter als Herrscher eines tatsächlich in Schütze stehenden Mars mit diesem Faktor verbunden.
+- Es werden ausschließlich bereits gelieferte Positionen und Aspekte verwendet. Keine neuen Aspekte, Häuser oder Ephemeridenpositionen werden berechnet.
+- Ein Regressionstest deckt Jupiter im Löwen im 12. Haus mit tatsächlichem Trigon zu Sonne und Mars sowie die Dispositor-Beziehung Jupiter → Mars in Schütze ab.
+- Code-Commit: `68efeabcb962fa4bc8226942b8895bc26438c310`.
+- Test-Commit: `c3a6bf4f08a84e613a952c099c6fcbb5d104165d`.
+- **CI für diesen Stand noch ausstehend.** Der neue Actions-Lauf muss Analyze, Tests und Android-Build bestätigen.
+- Nächster fachlicher Schritt nach grüner CI: die faktorbezogenen Aussagen zu einer echten horoskopweiten Gesamtsynthese verdichten, die dominante Verbindungen, wiederkehrende Themen und Spannungs-/Unterstützungsachsen zusammenführt. Die aktuelle Änderung ist ein erster Integrationsschritt, noch nicht die vollständige Gesamtauswertung.
