@@ -1045,7 +1045,7 @@ class RadixInterpreter {
     }
 
     if (paragraphs.isEmpty) return null;
-    return 'Konkrete Einbindung in dein Radix:\\n' + paragraphs.join('\n\n');
+    return 'Konkrete Einbindung in dein Radix:\n' + paragraphs.join('\n\n');
   }
 
   /// Connects factors that participate in multiple independently calculated
@@ -1254,8 +1254,8 @@ class RadixInterpreter {
     return InterpretationSection(
       title: 'Gesamtsynthese des Radix',
       subtitle: 'Zusammenführung von Aspektnetz und Dispositorstruktur',
-      body: paragraphs.join('\\n\\n') +
-          '\\n\\nDiese Synthese verbindet nur Faktoren, die sowohl im '
+      body: paragraphs.join('\n\n') +
+          '\n\nDiese Synthese verbindet nur Faktoren, die sowohl im '
           'gelieferten Aspektgefüge als auch in den nachvollziehbaren '
           'traditionellen Dispositorwegen tatsächlich eine gemeinsame Rolle '
           'spielen. Wo diese Überschneidung fehlt, wird keine Verbindung '
