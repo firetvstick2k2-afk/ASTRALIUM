@@ -955,7 +955,10 @@ class RadixInterpreter {
     final hubs = connections.entries
         .where((entry) => entry.value.length >= 2)
         .toList()
-      ..sort((a, b) => _order(a.key).compareTo(_order(b.key)));
+      ..sort((a, b) {
+        final degree = b.value.length.compareTo(a.value.length);
+        return degree != 0 ? degree : _order(a.key).compareTo(_order(b.key));
+      });
     if (hubs.isEmpty) return null;
 
     String placement(String bodyId) {
@@ -974,10 +977,18 @@ class RadixInterpreter {
       MajorAspect.opposition => 'Opposition',
     };
 
+    bool isSupportive(MajorAspect aspect) =>
+        aspect == MajorAspect.sextile || aspect == MajorAspect.trine;
+    bool isTension(MajorAspect aspect) =>
+        aspect == MajorAspect.square || aspect == MajorAspect.opposition;
+
     final paragraphs = <String>[];
     for (final hub in hubs) {
       final neighbors = hub.value.entries.toList()
-        ..sort((a, b) => _order(a.key).compareTo(_order(b.key)));
+        ..sort((a, b) {
+          final orb = a.value.orbDegrees.compareTo(b.value.orbDegrees);
+          return orb != 0 ? orb : _order(a.key).compareTo(_order(b.key));
+        });
       final links = neighbors.map((entry) {
         final aspect = entry.value;
         return _bodyName(entry.key) + placement(entry.key) +
@@ -989,23 +1000,51 @@ class RadixInterpreter {
           .toSet()
           .join(', ');
       final hubTheme = _roles[hub.key] ?? _bodyName(hub.key);
+      final supportiveCount = neighbors.where((entry) => isSupportive(entry.value.aspect)).length;
+      final tensionCount = neighbors.where((entry) => isTension(entry.value.aspect)).length;
+      final conjunctionCount = neighbors.where((entry) => entry.value.aspect == MajorAspect.conjunction).length;
+      final closest = neighbors.first;
+      final balance = <String>[];
+      if (supportiveCount > 0) {
+        balance.add(supportiveCount.toString() + ' unterstützende ' +
+            (supportiveCount == 1 ? 'Verbindung' : 'Verbindungen'));
+      }
+      if (tensionCount > 0) {
+        balance.add(tensionCount.toString() + ' Spannungs' +
+            (tensionCount == 1 ? 'verbindung' : 'verbindungen'));
+      }
+      if (conjunctionCount > 0) {
+        balance.add(conjunctionCount.toString() + ' enge ' +
+            (conjunctionCount == 1 ? 'Verbindung' : 'Verbindungen'));
+      }
+      final balanceText = balance.isEmpty
+          ? 'Die Verbindungen dieses Faktors bestehen aus den aufgeführten Konjunktionen.'
+          : 'Im Netzwerk zeigen sich ' + balance.join(' und ') + '.';
       paragraphs.add(
         _bodyName(hub.key) + placement(hub.key) +
-        ' ist mehrfach in das Aspektgefüge eingebunden: ' + links + '. ' +
-        'Damit verbindet ' + hubTheme + ' mehrere Themenfelder miteinander: ' +
-        themes + '. Die Aspekte zeigen, an welchen konkreten Stellen diese ' +
-        'Themen symbolisch zusammenwirken; unterstützende Verbindungen und ' +
-        'Spannungsaspekte bleiben dabei unterscheidbar.',
+        ' ist mehrfach in das Aspektgefüge eingebunden und verbindet damit ' +
+        hubTheme + ' mit mehreren Themenfeldern: ' + themes + '. ' +
+        'Die konkreten Verbindungen sind: ' + links + '. ' +
+        balanceText + ' Die engste Verbindung in dieser Gruppe ist der Kontakt zu ' +
+        _bodyName(closest.key) + ' mit ' +
+        closest.value.orbDegrees.toStringAsFixed(2) + '° Orb. ' +
+        'Das ist eine Aussage über die geometrische Nähe zum exakten Aspekt, ' +
+        'nicht über einen objektiv messbaren Einfluss oder eine pauschale Rangordnung. ' +
+        'In der Deutung bedeutet das Zusammenspiel: Unterstützende Kontakte können ' +
+        'Ressourcen zwischen den Themen zugänglich machen, während Spannungsaspekte ' +
+        'unterschiedliche Anforderungen sichtbar halten. Beides gehört zum selben ' +
+        'Gesamtbild und sollte nicht getrennt voneinander gelesen werden.',
       );
     }
 
     return InterpretationSection(
       title: 'Verknüpfte Themenfelder',
-      subtitle: 'Faktoren mit mehreren tatsächlich berechneten Aspektverbindungen',
+      subtitle: 'Horoskopweite Knotenpunkte aus tatsächlich berechneten Aspekten',
       body: paragraphs.join('\n\n') +
-          '\n\nDiese Übersicht fasst vorhandene Aspektbeziehungen zusammen. ' +
-          'Sie berechnet keine zusätzlichen Aspekte und bewertet keinen Faktor ' +
-          'pauschal als stärker oder wichtiger.',
+          '\n\nDie Übersicht betrachtet Faktoren mit mindestens zwei vorhandenen ' +
+          'Aspektverbindungen. Zeichen, Häuser, Aspektarten und Orben stammen aus ' +
+          'dem Berechnungsergebnis. Es werden keine zusätzlichen Aspekte oder ' +
+          'Positionen ergänzt; die Orb-Reihenfolge beschreibt nur die geometrische Nähe.',
     );
   }
 
