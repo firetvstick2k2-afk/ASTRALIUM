@@ -169,7 +169,7 @@ class RadixInterpreter {
         if (house != null) body += ' Im ' + house.toString() + '. Haus richtet sich dieser Themenbereich besonders auf ' + _houses[house - 1] + '.';
         if (p.isRetrograde) body += ' Die Position ist als rückläufig markiert; astrologisch wird dies häufig als stärker nach innen gerichtete oder überprüfende Ausdrucksweise gelesen.';
         final relationshipContext = _factorRelationshipContext(p, chart, positions);
-        if (relationshipContext != null) body += '\\n\\n' + relationshipContext;
+        if (relationshipContext != null) body += '\n\n' + relationshipContext;
         if (depth == InterpretationDepth.professional) {
           body += '\n\nPersönliche Reflexionsfrage: ' + _reflectionPrompt(p.bodyId);
         }
@@ -890,7 +890,7 @@ class RadixInterpreter {
           : aspect.firstBodyId;
       final factorTheme = _roles[factor.bodyId] ?? _bodyName(factor.bodyId);
       final otherTheme = _roles[otherId] ?? _bodyName(otherId);
-      final dynamic = switch (aspect.aspect) {
+      final relationshipSentence = switch (aspect.aspect) {
         MajorAspect.conjunction => 'Die Themen greifen eng ineinander und können sich gegenseitig färben.',
         MajorAspect.sextile => 'Zwischen beiden Themen besteht ein unterstützendes Potenzial, das bewusste Nutzung begünstigt.',
         MajorAspect.square => 'Beide Themen stellen unterschiedliche Anforderungen und können einen konkreten inneren Spannungsbereich bilden.',
@@ -899,9 +899,9 @@ class RadixInterpreter {
       };
       paragraphs.add(
         _bodyName(factor.bodyId) + ' verbindet ' + factorTheme + ' mit ' +
-        otherTheme + ' von ' + _bodyName(otherId) + ' durch ein ' +
+        otherTheme + ' von ' + _bodyName(otherId) + ' durch den Aspekt ' +
         aspect.aspect.displayName + ' (Orb ' +
-        aspect.orbDegrees.toStringAsFixed(2) + '°). ' + dynamic,
+        aspect.orbDegrees.toStringAsFixed(2) + '°). ' + relationshipSentence,
       );
     }
 
@@ -938,7 +938,7 @@ class RadixInterpreter {
     }
 
     if (paragraphs.isEmpty) return null;
-    return 'Konkrete Einbindung in dein Radix:\\n' + paragraphs.join('\\n\\n');
+    return 'Konkrete Einbindung in dein Radix:\\n' + paragraphs.join('\n\n');
   }
 
   /// Connects factors that participate in multiple independently calculated
