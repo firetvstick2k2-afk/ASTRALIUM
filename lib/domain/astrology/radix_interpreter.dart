@@ -123,8 +123,6 @@ class RadixInterpreter {
         ));
       }
 
-      final recurringThemes = _recurringThemesSynthesis(chart, positions);
-      if (recurringThemes != null) sections.add(recurringThemes);
       if (chart.aspects.isNotEmpty) {
         sections.add(InterpretationSection(title: 'Auffällige Verbindungen', subtitle: 'Berechnete Hauptaspekte', body: chart.aspects.take(3).map((aspect) => _aspectText(aspect, chart)).join('\n\n')));
       }
@@ -162,6 +160,8 @@ class RadixInterpreter {
           p.bodyId != 'north_node_true'
         ).toList()
         ..sort((a,b) => _order(a.bodyId).compareTo(_order(b.bodyId)));
+      final recurringThemes = _recurringThemesSynthesis(chart, positions);
+      if (recurringThemes != null) sections.add(recurringThemes);
       for (final p in positions) {
         final i = _signIndex(p.longitudeDegrees);
         final house = _houseOf(p.longitudeDegrees, chart.houseCuspsDegrees);
