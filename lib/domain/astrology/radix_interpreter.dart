@@ -997,6 +997,15 @@ class RadixInterpreter {
           : aspect.firstBodyId;
       final factorTheme = _roles[factor.bodyId] ?? _bodyName(factor.bodyId);
       final otherTheme = _roles[otherId] ?? _bodyName(otherId);
+      final otherPosition = _find(chart, otherId);
+      final otherHouse = otherPosition == null
+          ? null
+          : _houseOf(otherPosition.longitudeDegrees, chart.houseCuspsDegrees);
+      final otherPlacement = otherPosition == null
+          ? ''
+          : ' Der Partnerfaktor ' + _bodyName(otherId) + ' steht im Zeichen ' +
+              _sign(otherPosition.longitudeDegrees) +
+              (otherHouse == null ? '' : ' und im ' + otherHouse.toString() + '. Haus') + '.';
       final relationshipSentence = switch (aspect.aspect) {
         MajorAspect.conjunction => 'Die Themen greifen eng ineinander und können sich gegenseitig färben.',
         MajorAspect.sextile => 'Zwischen beiden Themen besteht ein unterstützendes Potenzial, das bewusste Nutzung begünstigt.',
@@ -1008,7 +1017,8 @@ class RadixInterpreter {
         _bodyName(factor.bodyId) + ' verbindet ' + factorTheme + ' mit ' +
         otherTheme + ' von ' + _bodyName(otherId) + ' durch den Aspekt ' +
         aspect.aspect.displayName + ' (Orb ' +
-        aspect.orbDegrees.toStringAsFixed(2) + '°). ' + relationshipSentence,
+        aspect.orbDegrees.toStringAsFixed(2) + '°). ' + relationshipSentence +
+        otherPlacement,
       );
     }
 
@@ -1033,9 +1043,12 @@ class RadixInterpreter {
       .toList()
       ..sort((a, b) => _order(a.bodyId).compareTo(_order(b.bodyId)));
     if (ruledFactors.isNotEmpty) {
-      final names = ruledFactors.map((candidate) =>
-          _bodyName(candidate.bodyId) + ' im ' +
-          _sign(candidate.longitudeDegrees)).join(', ');
+      final names = ruledFactors.map((candidate) {
+        final house = _houseOf(candidate.longitudeDegrees, chart.houseCuspsDegrees);
+        return _bodyName(candidate.bodyId) + ' im ' +
+            _sign(candidate.longitudeDegrees) +
+            (house == null ? '' : ' und Haus ' + house.toString());
+      }).join(', ');
       paragraphs.add(
         _bodyName(factor.bodyId) + ' ist zugleich traditioneller Zeichenherrscher von ' +
         names + '. Diese Faktoren sind über ihre Zeichenstellung symbolisch an ' +
