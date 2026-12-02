@@ -471,4 +471,55 @@ void main() {
     expect(jupiter.body, contains('Im 12. Haus'));
   });
 
+
+  test('whole-chart synthesis connects an aspect hub with converging dispositors only in detailed output', () {
+    final integratedChart = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'sun', longitudeDegrees: 10),
+        CelestialPosition(bodyId: 'jupiter', longitudeDegrees: 130),
+        CelestialPosition(bodyId: 'mars', longitudeDegrees: 250),
+      ],
+      aspects: const [
+        CalculatedAspect(
+          firstBodyId: 'jupiter',
+          secondBodyId: 'sun',
+          aspect: MajorAspect.trine,
+          exactAngleDegrees: 120,
+          actualSeparationDegrees: 120,
+          orbDegrees: 0,
+        ),
+        CalculatedAspect(
+          firstBodyId: 'jupiter',
+          secondBodyId: 'mars',
+          aspect: MajorAspect.trine,
+          exactAngleDegrees: 120,
+          actualSeparationDegrees: 120,
+          orbDegrees: 0,
+        ),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+    );
+
+    final detailed = interpreter.interpret(integratedChart);
+    final synthesis = detailed.sections.firstWhere(
+      (section) => section.title == 'Gesamtsynthese des Radix',
+    );
+    expect(synthesis.body, contains('Jupiter bildet einen gemeinsamen Schwerpunkt'));
+    expect(synthesis.body, contains('Sonne, Mars'));
+    expect(synthesis.body, contains('Aspektverbindungen'));
+    expect(synthesis.body, contains('traditionelle Dispositor'));
+
+    final compact = interpreter.interpret(
+      integratedChart,
+      depth: InterpretationDepth.compact,
+    );
+    expect(
+      compact.sections.any((section) => section.title == 'Gesamtsynthese des Radix'),
+      isFalse,
+    );
+  });
+
+
 }
