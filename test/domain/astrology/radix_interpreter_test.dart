@@ -466,8 +466,10 @@ void main() {
 
     expect(jupiter.body, contains('Sonne durch den Aspekt Trigon'));
     expect(jupiter.body, contains('Mars durch den Aspekt Trigon'));
+    expect(jupiter.body, contains('Partnerfaktor Sonne steht im Zeichen Widder und im 8. Haus'));
+    expect(jupiter.body, contains('Partnerfaktor Mars steht im Zeichen Schütze und im 4. Haus'));
     expect(jupiter.body, contains('Zeichenherrscher von Jupiter ist Sonne'));
-    expect(jupiter.body, contains('Jupiter ist zugleich traditioneller Zeichenherrscher von Mars im Schütze'));
+    expect(jupiter.body, contains('Jupiter ist zugleich traditioneller Zeichenherrscher von Mars im Schütze und Haus 4'));
     expect(jupiter.body, contains('Im 12. Haus'));
   });
 
