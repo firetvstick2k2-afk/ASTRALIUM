@@ -365,4 +365,52 @@ void main() {
     );
     expect(interpreter.interpret(invalid).sections, isEmpty);
   });
+  test('factor interpretation integrates its actual aspects and rulership network', () {
+    final jupiterChart = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'sun', longitudeDegrees: 10),
+        CelestialPosition(bodyId: 'jupiter', longitudeDegrees: 130),
+        CelestialPosition(bodyId: 'mars', longitudeDegrees: 250),
+      ],
+      aspects: const [
+        CalculatedAspect(
+          firstBodyId: 'jupiter',
+          secondBodyId: 'sun',
+          aspect: MajorAspect.trine,
+          exactAngleDegrees: 120,
+          actualSeparationDegrees: 120,
+          orbDegrees: 0,
+        ),
+        CalculatedAspect(
+          firstBodyId: 'jupiter',
+          secondBodyId: 'mars',
+          aspect: MajorAspect.trine,
+          exactAngleDegrees: 120,
+          actualSeparationDegrees: 120,
+          orbDegrees: 0,
+        ),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+      ascendantLongitudeDegrees: 150,
+      houseCuspsDegrees: const [
+        150, 180, 210, 240, 270, 300, 330, 0, 30, 60, 90, 120,
+      ],
+      requestedHouseSystem: 'Equal',
+      effectiveHouseSystem: 'Equal',
+    );
+
+    final result = interpreter.interpret(jupiterChart);
+    final jupiter = result.sections.firstWhere(
+      (section) => section.title == 'Jupiter im Löwen · Haus 12',
+    );
+
+    expect(jupiter.body, contains('Sonne durch den Aspekt Trigon'));
+    expect(jupiter.body, contains('Mars durch den Aspekt Trigon'));
+    expect(jupiter.body, contains('Zeichenherrscher von Jupiter ist Sonne'));
+    expect(jupiter.body, contains('Jupiter ist zugleich traditioneller Zeichenherrscher von Mars im Schütze'));
+    expect(jupiter.body, contains('im 12. Haus'));
+  });
+
 }
