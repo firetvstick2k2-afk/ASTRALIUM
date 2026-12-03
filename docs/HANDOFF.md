@@ -507,3 +507,16 @@ Bei „Jupiter im Löwen im 12. Haus“ darf ASTRALIUM nicht bei einer allgemein
 - Code-Commit: `8fc61a07d554d2a8cb7c52c86e4affe35b5af6b1`.
 - Test-Commit: `1c4ca9a0cdab44032b17ade5a6022a75bef6b0b9`.
 - **CI ausstehend:** Analyze, Tests sowie Debug- und signierter Release-APK-Build im nächsten Actions-Lauf verifizieren.
+
+
+
+## Radix-Ausbau – gemeinsam beherrschte Häuser in der Gesamtsynthese (03.12.2026)
+
+- Die Synthese wiederkehrender Themen berücksichtigt nun zusätzlich die traditionellen Herrscher der zwölf Hausspitzen.
+- Wenn mehrere Häuser im Zeichen desselben klassischen Herrschers beginnen und dessen tatsächliche Planetenposition im Berechnungsergebnis vorhanden ist, werden diese Häuser als symbolisch verbundene Lebensbereiche benannt.
+- Die konkrete Zeichen- und – sofern die Hausspitzen vorliegen – Hausstellung des Herrschers wird ergänzt. Seine tatsächlichen Aspekte und seine Dispositorstellung liefern den Radix-Kontext.
+- Es werden nur die vorhandenen zwölf Hausspitzen, traditionellen Zeichenherrscher und tatsächlich gelieferten Planetenpositionen verwendet. Fehlende Herrscherpositionen werden nicht ergänzt; bei unvollständigen Hausdaten wird diese Auswertung ausgelassen.
+- Regressionstest ergänzt: Bei Whole-Sign-Häusern werden u. a. Haus 1 und Haus 8 als Mars-Häuser erkannt; Mars steht im Testhoroskop tatsächlich in Waage/Haus 7.
+- Code-Commit: `08ed0b0a4519ecb71ea634a53cc4c6069d68e7c0`.
+- Test-Commit: `56b8073c1ce45e9dae6050dcc076be2c9161f0b7`.
+- **CI für diesen Stand ausstehend:** Analyze, Tests sowie Debug- und signierter Release-APK-Build müssen im Actions-Lauf verifiziert werden.
