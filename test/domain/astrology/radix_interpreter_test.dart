@@ -400,6 +400,10 @@ void main() {
     expect(synthesis.body, contains('führen zu Mars'));
     expect(synthesis.body, contains('Jupiter'));
     expect(synthesis.body, contains('Sonne'));
+    expect(synthesis.body, contains('Der traditionelle Herrscher Mars verbindet mehrere Hausbereiche'));
+    expect(synthesis.body, contains('Haus 1'));
+    expect(synthesis.body, contains('Haus 8'));
+    expect(synthesis.body, contains('im Zeichen Waage und im 7. Haus'));
   });
 
   test('recurring theme synthesis does not invent house emphasis without cusps', () {
