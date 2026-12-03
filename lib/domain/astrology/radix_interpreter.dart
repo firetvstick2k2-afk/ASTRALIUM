@@ -935,6 +935,37 @@ class RadixInterpreter {
       );
     }
 
+    if (chart.houseCuspsDegrees.length == 12) {
+      final housesByRuler = <String, List<int>>{};
+      for (var index = 0; index < chart.houseCuspsDegrees.length; index++) {
+        final rulerId =
+            _traditionalRulers[_signIndex(chart.houseCuspsDegrees[index])];
+        housesByRuler.putIfAbsent(rulerId, () => <int>[]).add(index + 1);
+      }
+      final sharedHouseRulers = housesByRuler.entries
+          .where((entry) => entry.value.length >= 2 && byId.containsKey(entry.key))
+          .toList()
+        ..sort((a, b) => _order(a.key).compareTo(_order(b.key)));
+      for (final entry in sharedHouseRulers) {
+        final ruler = byId[entry.key]!;
+        final rulerHouse =
+            _houseOf(ruler.longitudeDegrees, chart.houseCuspsDegrees);
+        final houseNames = entry.value.map((house) =>
+            'Haus $house (' + _houses[house - 1] + ')').join(' und ');
+        paragraphs.add(
+          'Der traditionelle Herrscher ' + _bodyName(entry.key) +
+          ' verbindet mehrere Hausbereiche: ' + houseNames + '. ' +
+          'Der Herrscher selbst steht im Zeichen ' +
+          _sign(ruler.longitudeDegrees) +
+          (rulerHouse == null ? '' : ' und im ' + rulerHouse.toString() + '. Haus') +
+          '. Damit werden diese Lebensfelder in der traditionellen ' +
+          'Herrscherlogik über denselben Planeten miteinander verknüpft. ' +
+          'Seine tatsächlichen Aspekte und seine eigene Dispositorstellung ' +
+          'geben dieser Verbindung ihren konkreten Radix-Kontext.',
+        );
+      }
+    }
+
     if (paragraphs.isEmpty) return null;
     return InterpretationSection(
       title: 'Wiederkehrende Themen und Dispositor-Verbindungen',
