@@ -406,6 +406,33 @@ void main() {
     expect(synthesis.body, contains('im Zeichen Waage und im 7. Haus'));
   });
 
+  test('house ruler synthesis follows actual rulers into their occupied houses', () {
+    final houseRulerChart = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'mars', longitudeDegrees: 200),
+        CelestialPosition(bodyId: 'venus', longitudeDegrees: 220),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+      houseCuspsDegrees: const [
+        0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330,
+      ],
+      requestedHouseSystem: 'Whole Sign',
+      effectiveHouseSystem: 'Whole Sign',
+    );
+    final result = interpreter.interpret(houseRulerChart);
+    final synthesis = result.sections.firstWhere(
+      (section) => section.title == 'Herrscher der zwölf Häuser',
+    );
+
+    expect(synthesis.body, contains('Haus 1'));
+    expect(synthesis.body, contains('Haus 8'));
+    expect(synthesis.body, contains('Mars steht im Zeichen Waage und steht im 7. Haus'));
+    expect(synthesis.body, contains('führen über ihre jeweiligen traditionellen Herrscher in das 7. Haus'));
+    expect(synthesis.body, contains('gemeinsamen Zielpunkt'));
+  });
+
   test('recurring theme synthesis does not invent house emphasis without cusps', () {
     final noCusps = ChartCalculationResult(
       positions: const [
