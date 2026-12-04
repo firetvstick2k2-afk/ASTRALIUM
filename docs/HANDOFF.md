@@ -520,3 +520,16 @@ Bei „Jupiter im Löwen im 12. Haus“ darf ASTRALIUM nicht bei einer allgemein
 - Code-Commit: `08ed0b0a4519ecb71ea634a53cc4c6069d68e7c0`.
 - Test-Commit: `56b8073c1ce45e9dae6050dcc076be2c9161f0b7`.
 - **CI für diesen Stand ausstehend:** Analyze, Tests sowie Debug- und signierter Release-APK-Build müssen im Actions-Lauf verifiziert werden.
+
+
+## Radix-Ausbau – Herrscherwege der zwölf Häuser (04.12.2026)
+
+- Neue Synthese `_houseRulerSynthesis` verfolgt für jede der zwölf vorhandenen Hausspitzen den traditionellen Zeichenherrscher bis zu dessen tatsächlicher Radixposition.
+- Pro Haus werden Zeichen der Spitze, Herrscherplanet sowie dessen Zeichen- und – wenn bestimmbar – Hausstellung genannt.
+- Zusätzlich werden Konvergenzen erkannt: Wenn die Herrscher mehrerer Häuser im selben Radixhaus stehen, wird dieses Zielhaus als gemeinsamer symbolischer Themenbereich beschrieben.
+- Die Auswertung läuft nur bei exakt zwölf gelieferten Hausspitzen. Nicht vorhandene Herrscherpositionen werden ausgelassen; es werden keine Positionen, Aspekte oder Hausspitzen berechnet oder ergänzt.
+- Die neue Regression prüft u. a., dass die Herrscher von Haus 1 (Widder) und Haus 8 (Skorpion) beide über Mars ins tatsächlich belegte Haus 7 führen.
+- Code-Commit: `9949f675b74eb0b065f3a80e59b4469b4e7fc5da`.
+- Test-Commit: `5e4f1bad983f8d4ff734f1e9fb8c99ff9f397466`.
+- Formatkorrektur: `fe7e7163435f1acd411a066f1dfbd7e3965dca6e`.
+- **CI für diesen Stand ausstehend:** Analyze, Tests sowie Debug- und signierter Release-APK-Build müssen im Actions-Lauf verifiziert werden.
