@@ -162,6 +162,8 @@ class RadixInterpreter {
         ..sort((a,b) => _order(a.bodyId).compareTo(_order(b.bodyId)));
       final recurringThemes = _recurringThemesSynthesis(chart, positions);
       if (recurringThemes != null) sections.add(recurringThemes);
+      final houseRulers = _houseRulerSynthesis(chart, positions);
+      if (houseRulers != null) sections.add(houseRulers);
       for (final p in positions) {
         final i = _signIndex(p.longitudeDegrees);
         final house = _houseOf(p.longitudeDegrees, chart.houseCuspsDegrees);
@@ -844,6 +846,72 @@ class RadixInterpreter {
     }
     if (signIndex == fall) parts.add('im Fall (Gegenzeichen der Erhöhung)');
     return parts.isEmpty ? null : parts.join(' und ');
+  }
+
+  /// Follows the traditional ruler of each house cusp to its actual natal
+  /// house, then identifies house topics routed into the same life area.
+  /// Uses only supplied cusps and planetary positions; it calculates no chart data.
+  InterpretationSection? _houseRulerSynthesis(
+    ChartCalculationResult chart,
+    List<CelestialPosition> positions,
+  ) {
+    if (chart.houseCuspsDegrees.length != 12) return null;
+    final byId = <String, CelestialPosition>{
+      for (final position in positions)
+        if (_classicalBodies.contains(position.bodyId))
+          position.bodyId: position,
+    };
+    final routedToHouse = <int, List<int>>{};
+    final lines = <String>[];
+    for (var index = 0; index < 12; index++) {
+      final houseNumber = index + 1;
+      final cusp = chart.houseCuspsDegrees[index];
+      final sign = _sign(cusp);
+      final rulerId = _traditionalRulers[_signIndex(cusp)];
+      final ruler = byId[rulerId];
+      if (ruler == null) continue;
+      final destinationHouse =
+          _houseOf(ruler.longitudeDegrees, chart.houseCuspsDegrees);
+      final destination = destinationHouse == null
+          ? ''
+          : ' und steht im $destinationHouse. Haus';
+      lines.add(
+        'Haus $houseNumber (' + _houses[index] + ') beginnt im Zeichen ' +
+        sign + '. Sein traditioneller Herrscher ' + _bodyName(rulerId) +
+        ' steht im Zeichen ' + _sign(ruler.longitudeDegrees) +
+        destination + '. Das verknüpft die Themen dieses Hauses symbolisch ' +
+        'mit den Angelegenheiten des Hauses, in dem sein Herrscher steht.',
+      );
+      if (destinationHouse != null) {
+        routedToHouse.putIfAbsent(destinationHouse, () => <int>[]).add(houseNumber);
+      }
+    }
+
+    final convergences = routedToHouse.entries
+        .where((entry) => entry.value.length >= 2)
+        .toList()
+      ..sort((a, b) => a.key.compareTo(b.key));
+    for (final entry in convergences) {
+      final sources = entry.value.map((house) => 'Haus ' + house.toString()).join(' und ');
+      lines.add(
+        'Mehrere Hausbereiche – ' + sources +
+        ' – führen über ihre jeweiligen traditionellen Herrscher in das ' +
+        entry.key.toString() + '. Haus (' + _houses[entry.key - 1] +
+        '). Dieses Haus wird dadurch zu einem gemeinsamen Zielpunkt der ' +
+        'betreffenden Herrscherwege. Die Verbindung beschreibt eine ' +
+        'astrologische Themenverknüpfung, keine festgelegte Ereigniskette.',
+      );
+    }
+    if (lines.isEmpty) return null;
+    return InterpretationSection(
+      title: 'Herrscher der zwölf Häuser',
+      subtitle: 'Welche Lebensbereiche über ihre Herrscher miteinander verbunden sind',
+      body: lines.join('\\n\\n') +
+          '\\n\\nDie Zuordnung verwendet die traditionellen Zeichenherrscher ' +
+          'der Hausspitzen und deren tatsächlich vorhandene Positionen. ' +
+          'Fehlende Herrscherpositionen werden ausgelassen. Die Hausstellung ' +
+          'eines Herrschers ist eine symbolische Verknüpfung, keine Kausalbehauptung.',
+    );
   }
 
   /// Finds recurring house emphases and shared paths through traditional
