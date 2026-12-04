@@ -906,8 +906,8 @@ class RadixInterpreter {
     return InterpretationSection(
       title: 'Herrscher der zwölf Häuser',
       subtitle: 'Welche Lebensbereiche über ihre Herrscher miteinander verbunden sind',
-      body: lines.join('\\n\\n') +
-          '\\n\\nDie Zuordnung verwendet die traditionellen Zeichenherrscher ' +
+      body: lines.join('\n\n') +
+          '\n\nDie Zuordnung verwendet die traditionellen Zeichenherrscher ' +
           'der Hausspitzen und deren tatsächlich vorhandene Positionen. ' +
           'Fehlende Herrscherpositionen werden ausgelassen. Die Hausstellung ' +
           'eines Herrschers ist eine symbolische Verknüpfung, keine Kausalbehauptung.',
