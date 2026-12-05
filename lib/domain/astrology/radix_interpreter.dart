@@ -1344,6 +1344,29 @@ class RadixInterpreter {
         'Haus- und Aspektstellung färbt mehrere miteinander verbundene '
         'Bereiche des Horoskops.',
       );
+      if (chart.houseCuspsDegrees.length == 12) {
+        final routedHouses = <int>[];
+        for (var index = 0; index < 12; index++) {
+          final cuspRuler =
+              _traditionalRulers[_signIndex(chart.houseCuspsDegrees[index])];
+          if (cuspRuler == centerId) routedHouses.add(index + 1);
+        }
+        if (routedHouses.isNotEmpty) {
+          final houseNames = routedHouses
+              .map((number) => 'Haus ' + number.toString() +
+                  ' (' + _houses[number - 1] + ')')
+              .join(', ');
+          paragraphs.add(
+            'Auch die Häuserherrschaft bindet diesen Schwerpunkt konkret '
+            'ein: ' + _bodyName(centerId) + ' ist traditioneller Herrscher von ' +
+            houseNames + '. Da derselbe Faktor zugleich die genannten '
+            'Aspektverbindungen trägt und mehrere Dispositorwege aufnimmt, '
+            'laufen diese Hausbereiche symbolisch in seinem tatsächlichen '
+            'Zeichen- und Hausstand zusammen. Das beschreibt eine gemeinsame '
+            'Deutungsebene, keine Ursache-Wirkungs-Kette.',
+          );
+        }
+      }
     }
 
     if (paragraphs.isEmpty) {
