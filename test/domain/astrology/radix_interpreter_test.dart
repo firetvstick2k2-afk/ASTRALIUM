@@ -506,7 +506,10 @@ void main() {
       effectiveHouseSystem: 'Equal',
     );
 
-    final result = interpreter.interpret(jupiterChart);
+    final result = interpreter.interpret(
+      jupiterChart,
+      depth: InterpretationDepth.professional,
+    );
     final jupiter = result.sections.firstWhere(
       (section) => section.title == 'Jupiter im Löwe · Haus 12',
     );
@@ -518,6 +521,50 @@ void main() {
     expect(jupiter.body, contains('Zeichenherrscher von Jupiter ist Sonne'));
     expect(jupiter.body, contains('Jupiter ist zugleich traditioneller Zeichenherrscher von Mars im Schütze und Haus 4'));
     expect(jupiter.body, contains('Im 12. Haus'));
+  });
+
+
+  test('medium factor context names actual aspect partners without repeating full explanations', () {
+    final medium = interpreter.interpret(
+      ChartCalculationResult(
+        positions: const [
+          CelestialPosition(bodyId: 'sun', longitudeDegrees: 10),
+          CelestialPosition(bodyId: 'jupiter', longitudeDegrees: 130),
+          CelestialPosition(bodyId: 'mars', longitudeDegrees: 250),
+        ],
+        aspects: const [
+          CalculatedAspect(
+            firstBodyId: 'jupiter',
+            secondBodyId: 'sun',
+            aspect: MajorAspect.trine,
+            exactAngleDegrees: 120,
+            actualSeparationDegrees: 120,
+            orbDegrees: 0,
+          ),
+          CalculatedAspect(
+            firstBodyId: 'jupiter',
+            secondBodyId: 'mars',
+            aspect: MajorAspect.trine,
+            exactAngleDegrees: 120,
+            actualSeparationDegrees: 120,
+            orbDegrees: 0,
+          ),
+        ],
+        engineId: 'test-engine',
+        engineVersion: '1.0',
+        calculatedAtUtc: DateTime.utc(2000, 1, 1),
+      ),
+    );
+    final jupiter = medium.sections.firstWhere(
+      (section) => section.title == 'Jupiter im Löwe',
+    );
+
+    expect(jupiter.body, contains('Verbindungen im Horoskop'));
+    expect(jupiter.body, contains('Sonne (Trigon)'));
+    expect(jupiter.body, contains('Mars (Trigon)'));
+    expect(jupiter.body, isNot(contains('Orb 0.00°')));
+    expect(jupiter.body, isNot(contains('Partnerfaktor')));
+    expect(jupiter.body, isNot(contains('traditioneller Zeichenherrscher')));
   });
 
 
