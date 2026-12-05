@@ -505,6 +505,91 @@ void main() {
   });
 
 
+  test('whole-chart synthesis integrates house topics routed through its shared center', () {
+    final routedChart = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'sun', longitudeDegrees: 10),
+        CelestialPosition(bodyId: 'jupiter', longitudeDegrees: 130),
+        CelestialPosition(bodyId: 'mars', longitudeDegrees: 250),
+      ],
+      aspects: const [
+        CalculatedAspect(
+          firstBodyId: 'jupiter',
+          secondBodyId: 'sun',
+          aspect: MajorAspect.trine,
+          exactAngleDegrees: 120,
+          actualSeparationDegrees: 120,
+          orbDegrees: 0,
+        ),
+        CalculatedAspect(
+          firstBodyId: 'jupiter',
+          secondBodyId: 'mars',
+          aspect: MajorAspect.trine,
+          exactAngleDegrees: 120,
+          actualSeparationDegrees: 120,
+          orbDegrees: 0,
+        ),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+      houseCuspsDegrees: const [
+        0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330,
+      ],
+      requestedHouseSystem: 'Whole Sign',
+      effectiveHouseSystem: 'Whole Sign',
+    );
+
+    final result = interpreter.interpret(routedChart);
+    final synthesis = result.sections.firstWhere(
+      (section) => section.title == 'Gesamtsynthese des Radix',
+    );
+
+    expect(synthesis.body, contains('Jupiter bildet einen gemeinsamen Schwerpunkt'));
+    expect(synthesis.body, contains('traditioneller Herrscher von Haus 9'));
+    expect(synthesis.body, contains('Haus 12'));
+    expect(synthesis.body, contains('laufen diese Hausbereiche symbolisch'));
+  });
+
+  test('whole-chart synthesis does not invent house links without complete cusps', () {
+    final chartWithoutCusps = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'sun', longitudeDegrees: 10),
+        CelestialPosition(bodyId: 'jupiter', longitudeDegrees: 130),
+        CelestialPosition(bodyId: 'mars', longitudeDegrees: 250),
+      ],
+      aspects: const [
+        CalculatedAspect(
+          firstBodyId: 'jupiter',
+          secondBodyId: 'sun',
+          aspect: MajorAspect.trine,
+          exactAngleDegrees: 120,
+          actualSeparationDegrees: 120,
+          orbDegrees: 0,
+        ),
+        CalculatedAspect(
+          firstBodyId: 'jupiter',
+          secondBodyId: 'mars',
+          aspect: MajorAspect.trine,
+          exactAngleDegrees: 120,
+          actualSeparationDegrees: 120,
+          orbDegrees: 0,
+        ),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+    );
+
+    final result = interpreter.interpret(chartWithoutCusps);
+    final synthesis = result.sections.firstWhere(
+      (section) => section.title == 'Gesamtsynthese des Radix',
+    );
+
+    expect(synthesis.body, contains('Jupiter bildet einen gemeinsamen Schwerpunkt'));
+    expect(synthesis.body, isNot(contains('Auch die Häuserherrschaft bindet')));
+  });
+
   test('whole-chart synthesis connects an aspect hub with converging dispositors only in detailed output', () {
     final integratedChart = ChartCalculationResult(
       positions: const [
