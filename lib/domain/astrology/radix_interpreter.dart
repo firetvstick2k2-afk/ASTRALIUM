@@ -475,6 +475,60 @@ class RadixInterpreter {
     final sunHouse = _houseOf(sun.longitudeDegrees, chart.houseCuspsDegrees);
     final moonHouse = _houseOf(moon.longitudeDegrees, chart.houseCuspsDegrees);
 
+    if (depth == InterpretationDepth.detailed) {
+      final opening = 'Deine Sonne steht im Zeichen ${_signs[sunIndex]} und beschreibt, '
+          'was dich bewusst antreibt und wie du deinen eigenen Weg gestalten möchtest. '
+          'Der Mond steht im Zeichen ${_signs[moonIndex]} und lenkt den Blick darauf, '
+          'was du emotional brauchst, um dich sicher und angenommen zu fühlen. '
+          'Dein Aszendent im Zeichen ${_signs[ascIndex]} ergänzt, wie du auf neue '
+          'Menschen und Situationen zugehst.';
+      final relationship = sunElement == moonElement
+          ? 'Sonne und Mond gehören beide zum Element ${sunElement.toLowerCase()}. '
+              'Deine bewusste Ausrichtung und deine emotionalen Bedürfnisse haben '
+              'damit eine ähnliche symbolische Grundfärbung. Das kann es erleichtern, '
+              'beide Seiten miteinander in Einklang zu bringen.'
+          : 'Sonne und Mond gehören unterschiedlichen Elementen an '
+              '(${sunElement.toLowerCase()} und ${moonElement.toLowerCase()}). '
+              'Was du bewusst erreichen möchtest, muss deshalb nicht immer genau '
+              'dem entsprechen, was dir emotional guttut. Darin liegt kein Fehler, '
+              'sondern eine Aufgabe: Beide Bedürfnisse wahrzunehmen und einen '
+              'passenden Ausgleich zu finden.';
+      final ascendantText = ascElement == sunElement
+          ? 'Dein Aszendent teilt das Element deiner Sonne. Die Art, wie du auf '
+              'Neues zugehst, kann deine bewusste Ausrichtung dadurch gut nach '
+              'außen tragen.'
+          : 'Der Aszendent bringt mit dem Element ${ascElement.toLowerCase()} '
+              'eine weitere Färbung hinein. Dein erster Eindruck und dein inneres '
+              'Erleben müssen deshalb nicht immer deckungsgleich sein.';
+      final houseNotes = <String>[];
+      if (sunHouse != null) {
+        houseNotes.add('Deine Sonne steht im ${sunHouse}. Haus und verbindet '
+            'deine bewusste Ausrichtung besonders mit ${_houses[sunHouse - 1]}.');
+      }
+      if (moonHouse != null) {
+        houseNotes.add('Dein Mond steht im ${moonHouse}. Haus. Auch deine '
+            'emotionalen Bedürfnisse sind dadurch mit ${_houses[moonHouse - 1]} '
+            'verbunden.');
+      }
+      final houseText = houseNotes.isEmpty
+          ? ''
+          : '\n\nDie Häuser zeigen, in welchen Lebensbereichen diese Themen '
+              'besonders anklingen: ' + houseNotes.join(' ');
+      final relevantAspects = chart.aspects.where((aspect) =>
+          aspect.firstBodyId == 'sun' || aspect.secondBodyId == 'sun' ||
+          aspect.firstBodyId == 'moon' || aspect.secondBodyId == 'moon');
+      final aspectText = relevantAspects.isEmpty
+          ? ''
+          : '\n\nAuch die tatsächlichen Aspekte von Sonne und Mond geben '
+              'dieser Grundsignatur zusätzliche Dynamik:\n' +
+              relevantAspects.map((aspect) => _aspectText(aspect, chart)).join('\n\n');
+      return opening + '\n\n' + relationship + ' ' + ascendantText +
+          houseText + aspectText +
+          '\n\nEntscheidend ist das Zusammenspiel: Keine dieser drei Seiten '
+          'muss für sich allein stehen. Die Deutung beschreibt mögliche '
+          'Erfahrungsweisen, keine festgelegten Eigenschaften.';
+    }
+
     if (depth != InterpretationDepth.compact) {
       final technical = <String>[
         'Die Sonne steht im Zeichen ${_signs[sunIndex]} (Element ${sunElement.toLowerCase()}) und beschreibt in der astrologischen Systematik Identität, Vitalität und bewusste Ausrichtung. Der Mond steht im Zeichen ${_signs[moonIndex]} (Element ${moonElement.toLowerCase()}) und wird den emotionalen Bedürfnissen und unbewussten Reaktionsmustern zugeordnet. Der Aszendent liegt im Zeichen ${_signs[ascIndex]} (Element ${ascElement.toLowerCase()}) und kennzeichnet die Schnittstelle zwischen Horoskop und unmittelbarer Umwelt.',
