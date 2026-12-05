@@ -172,7 +172,7 @@ class RadixInterpreter {
         body += ' Das Element ' + _elements[i] + ' gibt der Symbolik eine zusätzliche Färbung.';
         if (house != null) body += ' Im ' + house.toString() + '. Haus richtet sich dieser Themenbereich besonders auf ' + _houses[house - 1] + '.';
         if (p.isRetrograde) body += ' Die Position ist als rückläufig markiert; astrologisch wird dies häufig als stärker nach innen gerichtete oder überprüfende Ausdrucksweise gelesen.';
-        final relationshipContext = _factorRelationshipContext(p, chart, positions);
+        final relationshipContext = _factorRelationshipContext(p, chart, positions, depth);
         if (relationshipContext != null) body += '\n\n' + relationshipContext;
         if (depth == InterpretationDepth.professional) {
           body += '\n\nPersönliche Reflexionsfrage: ' + _reflectionPrompt(p.bodyId);
@@ -1137,13 +1137,33 @@ class RadixInterpreter {
     CelestialPosition factor,
     ChartCalculationResult chart,
     List<CelestialPosition> positions,
+    InterpretationDepth depth,
   ) {
-    final paragraphs = <String>[];
     final relatedAspects = chart.aspects.where((aspect) =>
         aspect.firstBodyId == factor.bodyId ||
         aspect.secondBodyId == factor.bodyId).toList()
       ..sort((a, b) => a.orbDegrees.compareTo(b.orbDegrees));
 
+    if (depth == InterpretationDepth.detailed) {
+      if (relatedAspects.isEmpty) return null;
+      final conciseLinks = relatedAspects.map((aspect) {
+        final otherId = aspect.firstBodyId == factor.bodyId
+            ? aspect.secondBodyId
+            : aspect.firstBodyId;
+        final phrase = switch (aspect.aspect) {
+          MajorAspect.conjunction => 'eng verbunden',
+          MajorAspect.sextile => 'unterstützend verbunden',
+          MajorAspect.square => 'in Spannung verbunden',
+          MajorAspect.trine => 'harmonisch verbunden',
+          MajorAspect.opposition => 'einander gegenübergestellt',
+        };
+        return _bodyName(otherId) + ' (' + aspect.aspect.displayName +
+            ') ist mit diesem Themenbereich ' + phrase + '.';
+      }).join(' ');
+      return 'Verbindungen im Horoskop: ' + conciseLinks;
+    }
+
+    final paragraphs = <String>[];
     for (final aspect in relatedAspects) {
       final otherId = aspect.firstBodyId == factor.bodyId
           ? aspect.secondBodyId
