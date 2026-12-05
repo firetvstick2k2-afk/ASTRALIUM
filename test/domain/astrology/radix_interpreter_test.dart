@@ -125,7 +125,7 @@ void main() {
     expect(synthesis.body, contains('Mond steht im Zeichen Stier'));
     expect(synthesis.body, contains('Aszendent im Zeichen Widder'));
     expect(synthesis.body, contains('unterschiedlichen Elementen'));
-    expect(synthesis.body, contains('Deine bewusste Ausrichtung'));
+    expect(synthesis.body, contains('deine bewusste Ausrichtung'));
     expect(synthesis.body, contains('Deine Sonne steht im 1. Haus'));
     expect(synthesis.body, isNot(contains('dreiteilige Grundstruktur')));
     expect(synthesis.body, isNot(contains('Fachliche Einordnung')));
