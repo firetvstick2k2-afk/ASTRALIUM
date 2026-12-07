@@ -606,7 +606,10 @@ void main() {
       effectiveHouseSystem: 'Whole Sign',
     );
 
-    final result = interpreter.interpret(routedChart);
+    final result = interpreter.interpret(
+      routedChart,
+      depth: InterpretationDepth.professional,
+    );
     final synthesis = result.sections.firstWhere(
       (section) => section.title == 'Gesamtsynthese des Radix',
     );
@@ -647,7 +650,10 @@ void main() {
       calculatedAtUtc: DateTime.utc(2000, 1, 1),
     );
 
-    final result = interpreter.interpret(chartWithoutCusps);
+    final result = interpreter.interpret(
+      chartWithoutCusps,
+      depth: InterpretationDepth.professional,
+    );
     final synthesis = result.sections.firstWhere(
       (section) => section.title == 'Gesamtsynthese des Radix',
     );
