@@ -314,12 +314,16 @@ class RadixInterpreter {
                   : ''),
         ));
       }
-      final networkSynthesis = _networkSynthesis(chart);
-      if (networkSynthesis != null) {
-        sections.add(networkSynthesis);
+      // The medium reading already explains each actual aspect in the
+      // factor chapters and the aspect section. Keep the network overview
+      // and cross-layer synthesis for the professional reading to avoid
+      // repeating the same links at several levels.
+      if (depth == InterpretationDepth.professional) {
+        final networkSynthesis = _networkSynthesis(chart);
+        if (networkSynthesis != null) sections.add(networkSynthesis);
+        final wholeChartSynthesis = _wholeChartSynthesis(chart, positions);
+        if (wholeChartSynthesis != null) sections.add(wholeChartSynthesis);
       }
-      final wholeChartSynthesis = _wholeChartSynthesis(chart, positions);
-      if (wholeChartSynthesis != null) sections.add(wholeChartSynthesis);
       final patterns = const AspectPatternDetector().detect(chart.positions);
       if (patterns.isNotEmpty) {
         final patternLines = patterns.map((pattern) {
