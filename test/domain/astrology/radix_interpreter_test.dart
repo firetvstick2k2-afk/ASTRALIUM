@@ -91,7 +91,10 @@ void main() {
       effectiveHouseSystem: 'Whole Sign',
     );
 
-    final result = interpreter.interpret(networkChart);
+    final result = interpreter.interpret(
+      networkChart,
+      depth: InterpretationDepth.professional,
+    );
     final synthesis = result.sections.firstWhere(
       (section) => section.title == 'Verknüpfte Themenfelder',
     );
@@ -653,7 +656,7 @@ void main() {
     expect(synthesis.body, isNot(contains('Auch die Häuserherrschaft bindet')));
   });
 
-  test('whole-chart synthesis connects an aspect hub with converging dispositors only in detailed output', () {
+  test('whole-chart synthesis connects an aspect hub with converging dispositors only in professional output', () {
     final integratedChart = ChartCalculationResult(
       positions: const [
         CelestialPosition(bodyId: 'sun', longitudeDegrees: 10),
@@ -683,8 +686,21 @@ void main() {
       calculatedAtUtc: DateTime.utc(2000, 1, 1),
     );
 
-    final detailed = interpreter.interpret(integratedChart);
-    final synthesis = detailed.sections.firstWhere(
+    final medium = interpreter.interpret(integratedChart);
+    expect(
+      medium.sections.any((section) => section.title == 'Verknüpfte Themenfelder'),
+      isFalse,
+    );
+    expect(
+      medium.sections.any((section) => section.title == 'Gesamtsynthese des Radix'),
+      isFalse,
+    );
+
+    final professional = interpreter.interpret(
+      integratedChart,
+      depth: InterpretationDepth.professional,
+    );
+    final synthesis = professional.sections.firstWhere(
       (section) => section.title == 'Gesamtsynthese des Radix',
     );
     expect(synthesis.body, contains('Jupiter bildet einen gemeinsamen Schwerpunkt'));
