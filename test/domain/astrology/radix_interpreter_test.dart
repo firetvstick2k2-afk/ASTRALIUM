@@ -235,7 +235,7 @@ void main() {
           secondBodyId: 'venus',
           aspect: MajorAspect.opposition,
           exactAngleDegrees: 180,
-          actualSeparationDegrees: 181,
+          actualSeparationDegrees: 179,
           orbDegrees: 1,
         ),
       ],
