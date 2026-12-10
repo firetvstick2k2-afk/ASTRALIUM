@@ -196,6 +196,77 @@ void main() {
     expect(mercury.body, isNot(contains('Die Stellung allein legt keine feste Verhaltensweise fest')));
   });
 
+  test('compact highlights select the three closest aspects by orb', () {
+    final aspectChart = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'sun', longitudeDegrees: 10),
+        CelestialPosition(bodyId: 'moon', longitudeDegrees: 100),
+        CelestialPosition(bodyId: 'mars', longitudeDegrees: 130),
+        CelestialPosition(bodyId: 'jupiter', longitudeDegrees: 160),
+        CelestialPosition(bodyId: 'venus', longitudeDegrees: 190),
+      ],
+      aspects: const [
+        CalculatedAspect(
+          firstBodyId: 'sun',
+          secondBodyId: 'moon',
+          aspect: MajorAspect.square,
+          exactAngleDegrees: 90,
+          actualSeparationDegrees: 95,
+          orbDegrees: 5,
+        ),
+        CalculatedAspect(
+          firstBodyId: 'sun',
+          secondBodyId: 'mars',
+          aspect: MajorAspect.trine,
+          exactAngleDegrees: 120,
+          actualSeparationDegrees: 120.2,
+          orbDegrees: 0.2,
+        ),
+        CalculatedAspect(
+          firstBodyId: 'sun',
+          secondBodyId: 'jupiter',
+          aspect: MajorAspect.sextile,
+          exactAngleDegrees: 60,
+          actualSeparationDegrees: 62,
+          orbDegrees: 2,
+        ),
+        CalculatedAspect(
+          firstBodyId: 'sun',
+          secondBodyId: 'venus',
+          aspect: MajorAspect.opposition,
+          exactAngleDegrees: 180,
+          actualSeparationDegrees: 181,
+          orbDegrees: 1,
+        ),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+    );
+
+    final compact = interpreter.interpret(
+      aspectChart,
+      depth: InterpretationDepth.compact,
+    );
+    final highlights = compact.sections.firstWhere(
+      (section) => section.title == 'Auffällige Verbindungen',
+    );
+
+    expect(highlights.subtitle, 'Die drei engsten berechneten Hauptaspekte');
+    expect(highlights.body, contains('Mars'));
+    expect(highlights.body, contains('Venus'));
+    expect(highlights.body, contains('Jupiter'));
+    expect(highlights.body, isNot(contains('Mond')));
+    expect(
+      highlights.body.indexOf('Mars'),
+      lessThan(highlights.body.indexOf('Venus')),
+    );
+    expect(
+      highlights.body.indexOf('Venus'),
+      lessThan(highlights.body.indexOf('Jupiter')),
+    );
+  });
+
   test('compact interpretation is shorter and focuses on chart highlights', () {
     final compact = interpreter.interpret(chart, depth: InterpretationDepth.compact);
     final professional = interpreter.interpret(chart, depth: InterpretationDepth.professional);
