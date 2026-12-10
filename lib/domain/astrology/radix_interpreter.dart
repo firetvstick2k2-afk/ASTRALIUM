@@ -124,7 +124,18 @@ class RadixInterpreter {
       }
 
       if (chart.aspects.isNotEmpty) {
-        sections.add(InterpretationSection(title: 'Auffällige Verbindungen', subtitle: 'Berechnete Hauptaspekte', body: chart.aspects.take(3).map((aspect) => _aspectText(aspect, chart)).join('\n\n')));
+        // Compact highlights should show the geometrically closest aspects,
+        // not whichever aspects happen to arrive first in the calculation list.
+        final highlightedAspects = chart.aspects.toList()
+          ..sort((a, b) => a.orbDegrees.compareTo(b.orbDegrees));
+        sections.add(InterpretationSection(
+          title: 'Auffällige Verbindungen',
+          subtitle: 'Die drei engsten berechneten Hauptaspekte',
+          body: highlightedAspects
+              .take(3)
+              .map((aspect) => _aspectText(aspect, chart))
+              .join('\\n\\n'),
+        ));
       }
       final outlook = _personalClosing(chart, sun, moon, asc);
       if (outlook != null) sections.add(outlook);
