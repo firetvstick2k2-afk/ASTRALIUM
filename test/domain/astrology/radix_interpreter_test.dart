@@ -270,7 +270,8 @@ void main() {
   test('compact interpretation is shorter and focuses on chart highlights', () {
     final compact = interpreter.interpret(chart, depth: InterpretationDepth.compact);
     final professional = interpreter.interpret(chart, depth: InterpretationDepth.professional);
-    expect(compact.sections.first.title, 'Ein Blick auf deine Wurzeln');
+    expect(compact.sections.first.title, 'Dein erster Überblick');
+    expect(compact.sections.any((s) => s.title == 'Ein Blick auf deine Wurzeln'), isFalse);
     expect(compact.sections.any((s) => s.title == 'Dein erster Überblick'), isTrue);
     expect(compact.sections.any((s) => s.title == 'Dein Weg nach vorn'), isTrue);
     expect(compact.sections.any((s) => s.title.contains('Merkur im Widder')), isFalse);
@@ -285,6 +286,9 @@ void main() {
     expect(synthesis.body, contains('Sonne im Widder'));
     expect(synthesis.body, contains('Mond im Stier'));
     expect(synthesis.body, contains('Entwicklungschance'));
+    final compactText = compact.sections.map((section) => section.body).join('\\n');
+    expect(compactText, isNot(contains('Deine Sonne steht im Zeichen Widder. Sie erinnert')));
+    expect(compactText, isNot(contains('Dein Mond im Zeichen Stier lenkt den Blick')));
   });
 
   test('luminary synthesis uses actual Saturn aspects for a specific reflection', () {
