@@ -777,27 +777,12 @@ class RadixInterpreter {
     final moonHouse = moon == null
         ? null
         : _houseOf(moon.longitudeDegrees, chart.houseCuspsDegrees);
-    if (moon == null && fourthHouse.isEmpty) return null;
+    if (fourthHouse.isEmpty) return null;
     final paragraphs = <String>[
-      'Manche Seiten unserer Persönlichkeit entstehen nicht erst im Heute. '
-          'Sie können auch davon geprägt sein, was wir früh als Sicherheit, '
-          'Nähe und Zugehörigkeit erlebt haben. Dein Radix lädt dazu ein, '
-          'diesen inneren Ausgangspunkt behutsam zu betrachten – nicht als '
-          'festgeschriebene Geschichte, sondern als Frage danach, was dich '
-          'bis heute trägt.',
+      'In deinem Radix ist das vierte Haus tatsächlich besetzt. Damit erhält '
+          'das Thema Herkunft, Zuhause und persönliche Wurzeln einen konkreten '
+          'Platz in der Deutung – nicht nur als allgemeines Lebensthema.',
     ];
-    if (moon != null) {
-      final sign = _signs[_signIndex(moon.longitudeDegrees)];
-      paragraphs.add(
-        'Dein Mond steht im Zeichen $sign'
-        '${moonHouse == null ? '' : ' und im $moonHouse. Haus'}. '
-        'In der astrologischen Symbolik verweist er auf emotionale Bedürfnisse '
-        'und das Gefühl von Geborgenheit. Vielleicht lohnt sich für dich die '
-        'Frage, welche Erfahrungen dir früh vermittelt haben, wann du dich '
-        'sicher und angenommen fühlst – und wann du lieber alles mit dir '
-        'selbst ausmachst.',
-      );
-    }
     if (fourthHouse.isNotEmpty) {
       final names = fourthHouse.map((position) => _bodyName(position.bodyId)).join(', ');
       paragraphs.add(
@@ -823,14 +808,6 @@ class RadixInterpreter {
   ) {
     if (sun == null && moon == null && ascendant == null) return null;
     final paragraphs = <String>[];
-    if (sun != null) {
-      final sign = _signs[_signIndex(sun.longitudeDegrees)];
-      paragraphs.add(
-        'Deine Sonne steht im Zeichen $sign. Sie erinnert in dieser '
-        'symbolischen Lesart daran, welche Kräfte du entwickeln und auf '
-        'welche Weise du deinen eigenen Weg gestalten kannst.',
-      );
-    }
     final saturnContact = chart.aspects.any((aspect) {
       final pair = {aspect.firstBodyId, aspect.secondBodyId};
       return pair.contains('saturn') &&
@@ -843,13 +820,6 @@ class RadixInterpreter {
         'Eine deiner möglichen Entwicklungsaufgaben liegt darin, nicht '
         'jeden Anspruch allein erfüllen zu müssen. Stärke darf auch bedeuten, '
         'Grenzen zu setzen, Hilfe anzunehmen und dir rechtzeitig Ruhe zu gönnen.',
-      );
-    } else if (moon != null) {
-      final sign = _signs[_signIndex(moon.longitudeDegrees)];
-      paragraphs.add(
-        'Dein Mond im Zeichen $sign lenkt den Blick darauf, dass dein weiterer '
-        'Weg nicht nur von Zielen lebt. Auch das, was dir emotional guttut '
-        'und dir ein Gefühl von innerer Sicherheit gibt, verdient einen festen Platz.',
       );
     }
     if (ascendant != null) {
