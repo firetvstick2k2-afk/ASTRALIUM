@@ -101,7 +101,7 @@ class RadixInterpreter {
     final asc = chart.ascendantLongitudeDegrees;
 
     if (depth == InterpretationDepth.compact) {
-      final roots = _personalOpening(chart, moon);
+      final roots = _personalOpening(chart);
       if (roots != null) sections.add(roots);
       final lines = <String>[];
       if (sun != null) lines.add('Die Sonne ' + _signPhrase(sun.longitudeDegrees) + ' beleuchtet symbolisch Identität, Lebenskraft und bewusste Selbstentfaltung.');
@@ -768,15 +768,11 @@ class RadixInterpreter {
 
   InterpretationSection? _personalOpening(
     ChartCalculationResult chart,
-    CelestialPosition? moon,
   ) {
     final fourthHouse = chart.positions
         .where((position) =>
             _houseOf(position.longitudeDegrees, chart.houseCuspsDegrees) == 4)
         .toList();
-    final moonHouse = moon == null
-        ? null
-        : _houseOf(moon.longitudeDegrees, chart.houseCuspsDegrees);
     if (fourthHouse.isEmpty) return null;
     final paragraphs = <String>[
       'In deinem Radix ist das vierte Haus tatsächlich besetzt. Damit erhält '
