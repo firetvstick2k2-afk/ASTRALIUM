@@ -253,6 +253,8 @@ void main() {
     );
 
     expect(highlights.subtitle, 'Die drei engsten berechneten Hauptaspekte');
+    expect(highlights.body, contains('\n\n'));
+    expect(highlights.body, isNot(contains(r'\n\n')));
     expect(highlights.body, contains('Mars'));
     expect(highlights.body, contains('Venus'));
     expect(highlights.body, contains('Jupiter'));
@@ -273,6 +275,25 @@ void main() {
     expect(compact.sections.first.title, 'Dein erster Überblick');
     expect(compact.sections.any((s) => s.title == 'Ein Blick auf deine Wurzeln'), isFalse);
     expect(compact.sections.any((s) => s.title == 'Dein erster Überblick'), isTrue);
+    final rootedChart = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'sun', longitudeDegrees: 15),
+        CelestialPosition(bodyId: 'mars', longitudeDegrees: 105),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+      houseCuspsDegrees: const [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330],
+      requestedHouseSystem: 'Whole Sign',
+      effectiveHouseSystem: 'Whole Sign',
+    );
+    final roots = interpreter.interpret(
+      rootedChart,
+      depth: InterpretationDepth.compact,
+    ).sections.firstWhere((section) => section.title == 'Ein Blick auf deine Wurzeln');
+    expect(roots.body, contains('Mars'));
+    expect(roots.body, isNot(contains('Besonders auffällig ist')));
+    expect(roots.body, isNot(contains('tatsächlich besetzt')));
     expect(compact.sections.any((s) => s.title == 'Dein Weg nach vorn'), isTrue);
     expect(compact.sections.any((s) => s.title.contains('Merkur im Widder')), isFalse);
     expect(professional.sections.length, greaterThan(compact.sections.length));
