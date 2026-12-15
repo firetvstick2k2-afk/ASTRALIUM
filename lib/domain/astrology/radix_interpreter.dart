@@ -134,7 +134,7 @@ class RadixInterpreter {
           body: highlightedAspects
               .take(3)
               .map((aspect) => _aspectText(aspect, chart))
-              .join('\\n\\n'),
+              .join('\n\n'),
         ));
       }
       final outlook = _personalClosing(chart, sun, moon, asc);
@@ -774,21 +774,15 @@ class RadixInterpreter {
             _houseOf(position.longitudeDegrees, chart.houseCuspsDegrees) == 4)
         .toList();
     if (fourthHouse.isEmpty) return null;
+    final names = fourthHouse
+        .map((position) => _bodyName(position.bodyId))
+        .join(', ');
     final paragraphs = <String>[
-      'In deinem Radix ist das vierte Haus tatsächlich besetzt. Damit erhält '
-          'das Thema Herkunft, Zuhause und persönliche Wurzeln einen konkreten '
-          'Platz in der Deutung – nicht nur als allgemeines Lebensthema.',
+      'Im vierten Haus stehen in deinem Radix tatsächlich $names. Damit '
+          'rücken Herkunft, Familie, Zuhause und persönliche Wurzeln in den '
+          'symbolischen Fokus. Welche dieser Themen sich in deinem Leben '
+          'wiederfinden, kannst nur du selbst beurteilen.',
     ];
-    if (fourthHouse.isNotEmpty) {
-      final names = fourthHouse.map((position) => _bodyName(position.bodyId)).join(', ');
-      paragraphs.add(
-        'Besonders auffällig ist, dass $names dein viertes Haus besetzen. '
-        'Damit rücken Herkunft, Familie, Zuhause und die persönliche '
-        'Vergangenheit stärker in den symbolischen Fokus. Welche dieser '
-        'Themen sich in deinem Leben tatsächlich wiederfinden, kannst nur du '
-        'selbst beurteilen.',
-      );
-    }
     return InterpretationSection(
       title: 'Ein Blick auf deine Wurzeln',
       subtitle: 'Herkunft, Geborgenheit und das, was dich geprägt haben könnte',
