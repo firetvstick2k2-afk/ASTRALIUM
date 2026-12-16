@@ -575,21 +575,15 @@ class RadixInterpreter {
       return technical.join('\n\n');
     }
 
-    final opening = 'In deinem Horoskop erzählen Sonne, Mond und Aszendent '
-        'drei miteinander verbundene Seiten deiner Persönlichkeit. Die Sonne '
-        '${_signPhrase(sun.longitudeDegrees)} beschreibt, worüber du Selbstvertrauen und '
-        'Lebenskraft entwickeln kannst. Der Mond im ${_signs[moonIndex]} '
-        'zeigt, was dich emotional nährt und wo du Geborgenheit suchst. '
-        'Dein Aszendent ${_signPhrase(ascendant)} beschreibt, mit welcher '
-        'Grundhaltung du auf neue Menschen und Situationen zugehst.';
-
     final relationship = sunElement == moonElement
-        ? 'Sonne und Mond gehören beide zum Element ${sunElement.toLowerCase()}. '
+        ? 'Deine Sonne im Zeichen ${_signs[sunIndex]} und dein Mond im Zeichen '
+            '${_signs[moonIndex]} gehören beide zum Element ${sunElement.toLowerCase()}. '
             'Das kann dir helfen, bewusste Ziele und emotionale Bedürfnisse '
             'aus einer ähnlichen inneren Richtung heraus zu erleben. '
             'Du musst deshalb nicht immer im Einklang mit dir sein; aber '
             'beide Ebenen können sich gegenseitig verständlicher machen.'
-        : 'Sonne und Mond stehen in unterschiedlichen Elementen '
+        : 'Deine Sonne im Zeichen ${_signs[sunIndex]} und dein Mond im Zeichen '
+            '${_signs[moonIndex]} stehen in unterschiedlichen Elementen '
             '(${sunElement.toLowerCase()} und ${moonElement.toLowerCase()}). '
             'Hier treffen zwei verschiedene Bedürfnisse aufeinander: '
             'Was dich bewusst antreibt, muss nicht automatisch das sein, '
@@ -739,17 +733,10 @@ class RadixInterpreter {
       }
     }
     final dynamicText = aspectInsights.isEmpty
-        ? 'Auch ohne einen zusätzlichen Hauptaspekt erzählen deine drei '
-            'Grundpfeiler bereits eine eigene Geschichte. Sonne, Mond und '
-            'Aszendent verbinden unterschiedliche Bedürfnisse und '
-            'Ausdrucksweisen. Vielleicht kennst du das: Eine Seite von dir '
-            'möchte vorangehen, etwas gestalten und zeigen, was in dir steckt. '
-            'Eine andere Seite braucht vielleicht erst Sicherheit, Ruhe oder '
-            'das Gefühl, wirklich verstanden zu werden. Und nach außen zeigst '
-            'du womöglich nicht immer sofort, was dich innerlich beschäftigt. '
-            'Erkennst du dich in diesem Wechsel zwischen dem, was du nach '
-            'außen zeigst, dem, was du erreichen möchtest, und dem, was du '
-            'emotional brauchst, ein Stück weit wieder?'
+        ? 'In den berechneten Hauptaspekten gibt es keine zusätzliche '
+            'Verbindung zu Sonne oder Mond, die diese Grundsignatur weiter '
+            'zuspitzt. Der Schwerpunkt liegt deshalb auf dem Zusammenspiel '
+            'der beschriebenen Element- und Häuserbezüge.'
         : aspectInsights.join('\n\n');
     final reflection = depth == InterpretationDepth.professional
         ? 'Für eine vollständige astrologische Einordnung müssen zusätzlich '
@@ -762,7 +749,7 @@ class RadixInterpreter {
             'Bedürfnisse früher zu erkennen und bewusster miteinander '
             'abzustimmen.';
 
-    return opening + '\n\n' + relationship + ' ' + ascendantText +
+    return relationship + ' ' + ascendantText +
         houseText + '\n\n' + dynamicText + '\n\n' + reflection;
   }
 
