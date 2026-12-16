@@ -304,12 +304,16 @@ void main() {
     final synthesis = compact.sections.firstWhere(
       (section) => section.title == 'Was deine Konstellation verbindet',
     );
-    expect(synthesis.body, contains('Sonne im Widder'));
-    expect(synthesis.body, contains('Mond im Stier'));
+    expect(synthesis.body, contains('Deine Sonne im Zeichen Widder'));
+    expect(synthesis.body, contains('dein Mond im Zeichen Stier'));
     expect(synthesis.body, contains('Entwicklungschance'));
-    final compactText = compact.sections.map((section) => section.body).join('\\n');
-    expect(compactText, isNot(contains('Deine Sonne steht im Zeichen Widder. Sie erinnert')));
-    expect(compactText, isNot(contains('Dein Mond im Zeichen Stier lenkt den Blick')));
+    expect(synthesis.body, isNot(contains('In deinem Horoskop erzählen Sonne, Mond und Aszendent')));
+    final overview = compact.sections.firstWhere(
+      (section) => section.title == 'Dein erster Überblick',
+    );
+    expect(overview.body, contains('Die Sonne'));
+    expect(overview.body, contains('Der Mond'));
+    expect(overview.body, contains('Der Aszendent'));
   });
 
   test('luminary synthesis uses actual Saturn aspects for a specific reflection', () {
