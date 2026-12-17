@@ -124,12 +124,13 @@ void main() {
     final synthesis = result.sections.firstWhere(
       (section) => section.title == 'Das Zusammenspiel deiner Grundpfeiler',
     );
-    expect(synthesis.body, contains('Sonne steht im Zeichen Widder'));
-    expect(synthesis.body, contains('Mond steht im Zeichen Stier'));
+    expect(synthesis.body, contains('Sonne im Zeichen Widder'));
+    expect(synthesis.body, contains('Mond im Zeichen Stier'));
     expect(synthesis.body, contains('Aszendent im Zeichen Widder'));
     expect(synthesis.body, contains('unterschiedlichen Elementen'));
     expect(synthesis.body, contains('deine bewusste Ausrichtung'));
-    expect(synthesis.body, contains('Deine Sonne steht im 1. Haus'));
+    expect(synthesis.body, isNot(contains('Deine Sonne steht im 1. Haus')));
+    expect(synthesis.body, isNot(contains('Aspekte von Sonne und Mond')));
     expect(synthesis.body, isNot(contains('dreiteilige Grundstruktur')));
     expect(synthesis.body, isNot(contains('Fachliche Einordnung')));
   });
