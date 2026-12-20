@@ -490,6 +490,18 @@ void main() {
     );
     expect(interpreter.interpret(invalid).sections, isEmpty);
   });
+  test('detailed reading introduces individual factors before chart-wide house syntheses', () {
+    final result = interpreter.interpret(chart);
+    final titles = result.sections.map((section) => section.title).toList();
+    final sunIndex = titles.indexWhere((title) => title.startsWith('Sonne im '));
+    final recurringIndex = titles.indexOf('Wiederkehrende Themen und Dispositor-Verbindungen');
+    final houseRulerIndex = titles.indexOf('Herrscher der zwölf Häuser');
+
+    expect(sunIndex, greaterThan(-1));
+    expect(recurringIndex, greaterThan(sunIndex));
+    expect(houseRulerIndex, greaterThan(sunIndex));
+  });
+
   test('recurring themes group shared houses and converging dispositor paths', () {
     final recurringChart = ChartCalculationResult(
       positions: const [
