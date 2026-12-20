@@ -171,10 +171,6 @@ class RadixInterpreter {
           p.bodyId != 'north_node_true'
         ).toList()
         ..sort((a,b) => _order(a.bodyId).compareTo(_order(b.bodyId)));
-      final recurringThemes = _recurringThemesSynthesis(chart, positions);
-      if (recurringThemes != null) sections.add(recurringThemes);
-      final houseRulers = _houseRulerSynthesis(chart, positions);
-      if (houseRulers != null) sections.add(houseRulers);
       for (final p in positions) {
         final i = _signIndex(p.longitudeDegrees);
         final house = _houseOf(p.longitudeDegrees, chart.houseCuspsDegrees);
@@ -190,6 +186,12 @@ class RadixInterpreter {
         }
         sections.add(InterpretationSection(title: title, subtitle: _roles[p.bodyId], body: body));
       }
+      // Chart-wide house and dispositor themes follow the individual factor
+      // chapters so readers first meet the planets before their connections.
+      final recurringThemes = _recurringThemesSynthesis(chart, positions);
+      if (recurringThemes != null) sections.add(recurringThemes);
+      final houseRulers = _houseRulerSynthesis(chart, positions);
+      if (houseRulers != null) sections.add(houseRulers);
       final northNode = _find(chart, 'north_node_mean') ?? _find(chart, 'north_node_true');
       if (northNode != null) {
         final southLongitude = (northNode.longitudeDegrees + 180) % 360;
