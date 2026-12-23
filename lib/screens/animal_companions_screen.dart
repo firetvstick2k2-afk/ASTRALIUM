@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../application/use_cases/companion_reading.dart';
 import '../infrastructure/ephemeris/ephemeris_runtime.dart';
 import '../models/animal_companion.dart';
 import '../models/birth_profile.dart';
@@ -166,6 +167,17 @@ class _AnimalCompanionsScreenState extends State<AnimalCompanionsScreen> {
                       final humanName = human.isEmpty ? 'Menschenprofil nicht gefunden' : human.first.name;
                       return Card(
                         child: ListTile(
+                          onTap: human.isEmpty ? null : () {
+                            final reading = CompanionReading.create(
+                              human.first, animal, widget.runtime.activeEngine,
+                            );
+                            Navigator.of(context).push(MaterialPageRoute<void>(
+                              builder: (_) => _ReadingPage(
+                                title: '$humanName & ${animal.name}',
+                                reading: reading,
+                              ),
+                            ));
+                          },
                           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                           leading: const CircleAvatar(
                             backgroundColor: Color(0xFF293B55),
@@ -175,7 +187,8 @@ class _AnimalCompanionsScreenState extends State<AnimalCompanionsScreen> {
                           title: Text(animal.name, style: const TextStyle(color: Color(0xFFF2E7D2))),
                           subtitle: Text(
                             '${animal.genderedLabel} · mit ${humanName}\n'
-                            'Geburt: ${_date(animal.birthDate)} · Gemeinsamer Anfang: ${_date(animal.sharedStartDate)}',
+                            'Geburt: ${_date(animal.birthDate)} · Gemeinsamer Anfang: ${_date(animal.sharedStartDate)}'
+                            '${human.isEmpty ? '' : '\nEure Geschichte lesen  →'}',
                             style: const TextStyle(color: Color(0xFFC0C9D8), height: 1.4),
                           ),
                           isThreeLine: true,
@@ -491,4 +504,59 @@ class _FormSectionTitle extends StatelessWidget {
           ),
         ),
       );
+}
+
+class _ReadingPage extends StatelessWidget {
+  const _ReadingPage({required this.title, required this.reading});
+
+  final String title;
+  final Future<CompanionReading> reading;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Mensch-Tier-Horoskop')),
+    body: CosmicBackground(
+      child: FutureBuilder<CompanionReading>(
+        future: reading,
+        builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return const Center(child: Text('Die Lesung konnte nicht geöffnet werden.'));
+          }
+          final result = snapshot.data;
+          if (result == null) return const Center(child: CircularProgressIndicator());
+          return SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 700),
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(22, 30, 22, 48),
+                  children: [
+                    const Icon(Icons.pets, color: Color(0xFFE5C98F), size: 32),
+                    const SizedBox(height: 12),
+                    Text(title, textAlign: TextAlign.center, style: const TextStyle(
+                      color: Color(0xFFF2E7D2), fontSize: 28, fontFamily: 'serif',
+                    )),
+                    for (final chapter in result.chapters) ...[
+                      const SizedBox(height: 32),
+                      Text(chapter.title, style: const TextStyle(
+                        color: Color(0xFFE5C98F), fontSize: 21, fontWeight: FontWeight.w600,
+                      )),
+                      const SizedBox(height: 12),
+                      SelectableText(chapter.body, style: const TextStyle(
+                        color: Color(0xFFF2E7D2), height: 1.55, fontSize: 17,
+                      )),
+                    ],
+                    const SizedBox(height: 32),
+                    Text(result.note, style: const TextStyle(
+                      color: Color(0xFFC0C9D8), height: 1.5,
+                    )),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    ),
+  );
 }

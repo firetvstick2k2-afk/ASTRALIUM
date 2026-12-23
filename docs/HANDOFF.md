@@ -563,3 +563,9 @@ Bei „Jupiter im Löwen im 12. Haus“ darf ASTRALIUM nicht bei einer allgemein
 - Eine Mondknotenachse zeigt alle gelieferten Varianten mit jeweils gegenüberliegendem Südpunkt. Die Fragen greifen die Zeichen beider Pole auf. Lilith behält die beiden Methodentitel und erläutert das gemeinsame Thema einmal. Die professionelle Ebene nennt den kürzesten Längenabstand.
 - Die professionelle Planetenbeschreibung verwendet die individuellen Zeichentexte und Hausbezüge. Die Netzbetrachtung erklärt die Orb-Reihenfolge einmal. Der Abschluss benennt Aspektpartner, Wege über traditionelle Dispositoren und verfügbare Häuser.
 - Regressionen für den Übergang 359°/1°, gleiche Lilith-Zeichen und den alleinigen wahren Knoten ohne Häuser ergänzt. Keine Änderungen an Ephemeriden, Kompaktmodus oder Lizenzierung. CI zum neuen Commit in Actions prüfen.
+
+## Mensch-Tier-Horoskop – erste persönliche Lesung
+
+- Unter Horoskope → Mensch-Tier-Horoskop ein verknüpftes Tier antippen. Fünf Kapitel verwenden die eigenen Worte aus dem Profil. Die Auswahl der Motive Trost, Ruhe und Freude ist regelbasiert. Die Texte entstehen lokal.
+- Mit aktiver Ephemeride werden Anfang und gesicherte Geburt getrennt betrachtet. Ausschließlich geozentrische Sonnenzeichen, sofern beide UTC-Randzeiten des möglichen Kalendertags übereinstimmen. Erste Gegenüberstellung der Sonnenzeichen von Mensch und Tier. Keine erfundene Geburtszeit, keine Häuser. Ohne Ephemeride bleibt die persönliche Lesung zugänglich.
+- Offen bleiben der Ausbau der individuellen Erzählungen, vollständiges Tier-Radix, Aspekt-Synastrie, weitere Ereignisfaktoren, PDF und Geräteprüfung. Tests in test/application/use_cases/companion_reading_test.dart.
