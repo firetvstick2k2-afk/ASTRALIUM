@@ -533,3 +533,15 @@ Bei „Jupiter im Löwen im 12. Haus“ darf ASTRALIUM nicht bei einer allgemein
 - Test-Commit: `5e4f1bad983f8d4ff734f1e9fb8c99ff9f397466`.
 - Formatkorrektur: `fe7e7163435f1acd411a066f1dfbd7e3965dca6e`.
 - **CI für diesen Stand ausstehend:** Analyze, Tests sowie Debug- und signierter Release-APK-Build müssen im Actions-Lauf verifiziert werden.
+
+
+## Radix-Textqualität – mittlere Deutung: Kapitel mit konkretem Lebensbezug (23.12.2026)
+
+- Fortsetzung auf development nach geprüftem grünen Run #489 (9b0c20f).
+- Die mittlere Ebene eröffnet jede klassische Planetenpassage mit einer eigenen Reflexionsfrage und verknüpft den berechneten Planeten, dessen Zeichenqualität und das tatsächlich bekannte Haus mit einem passenden Lebensbezug. Fehlende Häuser bleiben ausgelassen.
+- Das repetitive Schema zur Elementfärbung und der gleiche generische Schlusssatz entfallen in diesen Kapiteln; die eigentliche Elementübersicht bleibt erhalten.
+- Die lokalen Aspektverbindungen werden nach enger, unterstützender und spannungsreicher Verbindung gruppiert, ohne für jeden Partner die gleiche Formel zu wiederholen. Die ausführliche Aspektsektion bleibt erhalten.
+- Regressionstests prüfen die individuellen Hausbezüge, den Verzicht auf wiederkehrende Standardformulierungen, fehlende Hausdaten und die Gruppierung der tatsächlichen Aspektpartner. Kompakt und professionell bleiben in diesem Paket unverändert.
+- Keine neue Ephemeriden-, Haus- oder Aspektberechnung. Main, Paket-ID und Lizenzierung unverändert.
+- CI für dieses Paket wurde vor dem Commit noch nicht ausgeführt. Den automatisch gestarteten Run des gemeinsamen Code-/Test-/Dokumentations-Commits prüfen; erst nach grünem Lauf das nächste Textpaket beginnen.
+- Offen: Redundanz in den Herrscher-/Dispositor-Kapiteln der mittleren Ebene, echte zusammenhängende mittlere Gesamtsynthese, professionelle Gesamtprüfung einschließlich Varianten der Mondknoten und Lilith.

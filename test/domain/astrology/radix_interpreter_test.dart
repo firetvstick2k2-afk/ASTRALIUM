@@ -111,6 +111,44 @@ void main() {
     expect(synthesis.subtitle, contains('Horoskopweite Knotenpunkte'));
   });
 
+
+  test('medium planet narratives connect actual house topics and avoid boilerplate', () {
+    final result = interpreter.interpret(chart);
+    final sun = result.sections.firstWhere(
+      (section) => section.title.startsWith('Sonne im'),
+    );
+    final moon = result.sections.firstWhere(
+      (section) => section.title.startsWith('Mond im'),
+    );
+    final mercury = result.sections.firstWhere(
+      (section) => section.title.startsWith('Merkur im'),
+    );
+    expect(sun.body, contains('Auftreten und persönliche Anfänge'));
+    expect(sun.body, contains('eine eigene Richtung zu finden'));
+    expect(moon.body, contains('Werte, Besitz und Selbstwert'));
+    expect(moon.body, contains('das Gefühl von Sicherheit'));
+    expect(mercury.body, contains('Gespräche und Lernen'));
+    expect(mercury.body, contains('rückläufig'));
+    for (final section in [sun, moon, mercury]) {
+      expect(section.body, isNot(contains('Welche Seite davon in deinem Leben sichtbar wird')));
+      expect(section.body, isNot(contains('gibt der Symbolik eine zusätzliche Färbung')));
+    }
+  });
+
+  test('medium planet narrative omits house claims when house data is absent', () {
+    final partial = ChartCalculationResult(
+      positions: const [CelestialPosition(bodyId: 'jupiter', longitudeDegrees: 130)],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+    );
+    final result = interpreter.interpret(partial);
+    final jupiter = result.sections.firstWhere((section) => section.title == 'Jupiter im Löwe');
+    expect(jupiter.body, contains('Jupiter im Zeichen Löwe'));
+    expect(jupiter.body, isNot(contains('konkreten Lebensbezug')));
+    expect(jupiter.body, isNot(contains('. Haus')));
+  });
+
   test('detailed interpretation uses calculated signs and house placement', () {
     final result = interpreter.interpret(chart);
     expect(result.sections.any((s) => s.title == 'Persönliche Grundsignatur'), isTrue);
@@ -678,6 +716,8 @@ void main() {
     expect(jupiter.body, contains('Verbindungen im Horoskop'));
     expect(jupiter.body, contains('Sonne (Trigon)'));
     expect(jupiter.body, contains('Mars (Trigon)'));
+    expect(jupiter.body, contains('Unterstützende Anknüpfungspunkte:'));
+    expect(jupiter.body, isNot(contains('ist mit diesem Themenbereich')));
     expect(jupiter.body, isNot(contains('Orb 0.00°')));
     expect(jupiter.body, isNot(contains('Partnerfaktor')));
     expect(jupiter.body, isNot(contains('traditioneller Zeichenherrscher')));

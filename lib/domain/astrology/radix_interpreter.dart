@@ -175,9 +175,15 @@ class RadixInterpreter {
         final i = _signIndex(p.longitudeDegrees);
         final house = _houseOf(p.longitudeDegrees, chart.houseCuspsDegrees);
         final title = _factorName(p.bodyId) + ' im ' + _signs[i] + (house == null ? '' : ' · Haus ' + house.toString());
-        var body = _positionMeaning(p.bodyId, _signs[i], _qualities[i]);
-        body += ' Das Element ' + _elements[i] + ' gibt der Symbolik eine zusätzliche Färbung.';
-        if (house != null) body += ' Im ' + house.toString() + '. Haus richtet sich dieser Themenbereich besonders auf ' + _houses[house - 1] + '.';
+        final mediumPlanet = depth == InterpretationDepth.detailed &&
+            _classicalBodies.contains(p.bodyId);
+        var body = mediumPlanet
+            ? _mediumPlanetMeaning(p, i, house)
+            : _positionMeaning(p.bodyId, _signs[i], _qualities[i]);
+        if (!mediumPlanet) {
+          body += ' Das Element ' + _elements[i] + ' gibt der Symbolik eine zusätzliche Färbung.';
+          if (house != null) body += ' Im ' + house.toString() + '. Haus richtet sich dieser Themenbereich besonders auf ' + _houses[house - 1] + '.';
+        }
         if (p.isRetrograde) body += ' Die Position ist als rückläufig markiert; astrologisch wird dies häufig als stärker nach innen gerichtete oder überprüfende Ausdrucksweise gelesen.';
         final relationshipContext = _factorRelationshipContext(p, chart, positions, depth);
         if (relationshipContext != null) body += '\n\n' + relationshipContext;
@@ -399,6 +405,59 @@ class RadixInterpreter {
     'lilith_mean' || 'lilith_osculating' => 'Wo möchtest du deine Grenzen und Bedürfnisse ernst nehmen, auch wenn sie nicht den Erwartungen anderer entsprechen?',
     _ => 'Wie zeigt sich dieses Thema in deinem Alltag, und welche bewusste Entscheidung könnte dir dabei guttun?',
   };
+
+  /// Die mittlere Ebene erklärt das Thema im tatsächlich berechneten
+  /// Lebensfeld. Zeichen, Haus und Planet stehen nicht als drei unabhängige
+  /// Definitionsbausteine nebeneinander.
+  String _mediumPlanetMeaning(CelestialPosition position, int signIndex, int? house) {
+    final sign = _signs[signIndex];
+    final quality = _qualities[signIndex];
+    final houseTopic = house == null ? null : _houses[house - 1];
+    final opening = switch (position.bodyId) {
+      'sun' => 'Wofür möchtest du stehen, wenn du nicht nur auf Erwartungen reagierst?',
+      'moon' => 'Was gibt dir Halt, wenn sich um dich herum etwas verändert?',
+      'mercury' => 'Wie bringst du deine Gedanken so zur Sprache, dass andere dich wirklich verstehen können?',
+      'venus' => 'Woran erkennst du, was dir selbst wertvoll ist, unabhängig vom Urteil anderer?',
+      'mars' => 'Welche Impulse verdienen deine Kraft, und wann hilft dir ein Moment Abstand?',
+      'jupiter' => 'Wo eröffnet Zuversicht eine neue Perspektive, ohne dass du dich übernehmen musst?',
+      'saturn' => 'Welche Grenzen geben dir Halt, und welche Verantwortung kannst du bewusst teilen?',
+      'uranus' => 'Wo lohnt es sich, einen vertrauten Weg neu zu denken?',
+      'neptune' => 'Wann bereichert dich Vorstellungskraft, und wann brauchst du mehr Klarheit?',
+      'pluto' => 'Wo könnte ein bewusster Wandel mehr bewirken als das Festhalten am Vertrauten?',
+      _ => 'Was möchtest du in diesem Lebensbereich bewusster gestalten?',
+    };
+    final application = switch (position.bodyId) {
+      'sun' => 'Hier geht es darum, eine eigene Richtung zu finden und sie sichtbar zu leben.',
+      'moon' => 'Hier dürfen persönliche Bedürfnisse und das Gefühl von Sicherheit besondere Beachtung finden.',
+      'mercury' => 'Hier können Fragen, Gespräche und Lernen helfen, unterschiedliche Sichtweisen zu verbinden.',
+      'venus' => 'Hier kannst du entdecken, wie Nähe, Freude und deine persönlichen Werte zusammengehören.',
+      'mars' => 'Hier kann Entschlossenheit etwas bewegen, wenn du zugleich auf deine Grenzen achtest.',
+      'jupiter' => 'Hier kann sich Wachstum durch neue Erfahrungen, Sinnsuche oder einen großzügigeren Blick entfalten.',
+      'saturn' => 'Hier könnten Geduld, verlässliche Strukturen und realistische Schritte besonders wertvoll sein.',
+      'uranus' => 'Hier können Freiraum und ungewohnte Lösungen neue Handlungsmöglichkeiten eröffnen.',
+      'neptune' => 'Hier lohnt es sich, Inspiration mit überprüfbaren Eindrücken zu verbinden.',
+      'pluto' => 'Hier können Vertrauen, Selbstbestimmung und ein veränderter Umgang mit Kontrolle im Mittelpunkt stehen.',
+      _ => 'Hier lädt die Konstellation zu einer persönlichen Auseinandersetzung ein.',
+    };
+    final signContext = switch (position.bodyId) {
+      'sun' => 'Die Sonne im Zeichen $sign macht eine Selbstentfaltung vorstellbar, die $quality sein kann.',
+      'moon' => 'Der Mond im Zeichen $sign verbindet emotionale Bedürfnisse mit einer Reaktionsweise, die als $quality beschrieben wird.',
+      'mercury' => 'Merkur im Zeichen $sign deutet symbolisch darauf hin, dass Denken und Austausch $quality gestaltet werden können.',
+      'venus' => 'Mit Venus im Zeichen $sign können Begegnungen und Entscheidungen $quality erlebt werden.',
+      'mars' => 'Mars im Zeichen $sign zeigt symbolisch eine Art des Handelns, die $quality sein kann.',
+      'jupiter' => 'Jupiter im Zeichen $sign beschreibt eine Weise, neue Horizonte zu erkunden, die $quality sein kann.',
+      'saturn' => 'Saturn im Zeichen $sign regt dazu an, mit Verantwortung und Grenzen $quality umzugehen.',
+      'uranus' => 'Uranus im Zeichen $sign beschreibt einen möglichen Umgang mit Veränderungen, der $quality sein kann.',
+      'neptune' => 'Mit Neptun im Zeichen $sign kann die eigene Vorstellungskraft $quality zum Ausdruck kommen.',
+      'pluto' => 'Pluto im Zeichen $sign stellt Wandlungsprozesse symbolisch in einen Zusammenhang, der $quality sein kann.',
+      _ => '${_bodyName(position.bodyId)} steht im Zeichen $sign.',
+    };
+    return '$opening $signContext' +
+        (houseTopic == null
+            ? ''
+            : ' Im $house. Haus – $houseTopic – erhält dieses Thema '
+                'einen konkreten Lebensbezug. $application');
+  }
 
   String _positionMeaning(String id, String sign, String quality) {
     if (id == 'lilith_mean' || id == 'lilith_osculating') {
@@ -1084,21 +1143,37 @@ class RadixInterpreter {
 
     if (depth == InterpretationDepth.detailed) {
       if (relatedAspects.isEmpty) return null;
-      final conciseLinks = relatedAspects.map((aspect) {
+      final close = <String>[];
+      final supportive = <String>[];
+      final demanding = <String>[];
+      for (final aspect in relatedAspects) {
         final otherId = aspect.firstBodyId == factor.bodyId
             ? aspect.secondBodyId
             : aspect.firstBodyId;
-        final phrase = switch (aspect.aspect) {
-          MajorAspect.conjunction => 'eng verbunden',
-          MajorAspect.sextile => 'unterstützend verbunden',
-          MajorAspect.square => 'in Spannung verbunden',
-          MajorAspect.trine => 'harmonisch verbunden',
-          MajorAspect.opposition => 'einander gegenübergestellt',
-        };
-        return _bodyName(otherId) + ' (' + aspect.aspect.displayName +
-            ') ist mit diesem Themenbereich ' + phrase + '.';
-      }).join(' ');
-      return 'Verbindungen im Horoskop: ' + conciseLinks;
+        final link = _bodyName(otherId) + ' (' + aspect.aspect.displayName + ')';
+        switch (aspect.aspect) {
+          case MajorAspect.conjunction:
+            close.add(link);
+            break;
+          case MajorAspect.sextile:
+          case MajorAspect.trine:
+            supportive.add(link);
+            break;
+          case MajorAspect.square:
+          case MajorAspect.opposition:
+            demanding.add(link);
+            break;
+        }
+      }
+      final connections = <String>[
+        if (close.isNotEmpty)
+          'Besonders eng mit diesem Thema verflochten: ' + close.join(', ') + '.',
+        if (supportive.isNotEmpty)
+          'Unterstützende Anknüpfungspunkte: ' + supportive.join(', ') + '.',
+        if (demanding.isNotEmpty)
+          'Bewusste Abstimmung mit ' + demanding.join(', ') + ' kann hilfreich sein.',
+      ];
+      return 'Verbindungen im Horoskop: ' + connections.join(' ');
     }
 
     final paragraphs = <String>[];
