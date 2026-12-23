@@ -545,3 +545,14 @@ Bei „Jupiter im Löwen im 12. Haus“ darf ASTRALIUM nicht bei einer allgemein
 - Keine neue Ephemeriden-, Haus- oder Aspektberechnung. Main, Paket-ID und Lizenzierung unverändert.
 - CI für dieses Paket wurde vor dem Commit noch nicht ausgeführt. Den automatisch gestarteten Run des gemeinsamen Code-/Test-/Dokumentations-Commits prüfen; erst nach grünem Lauf das nächste Textpaket beginnen.
 - Offen: Redundanz in den Herrscher-/Dispositor-Kapiteln der mittleren Ebene, echte zusammenhängende mittlere Gesamtsynthese, professionelle Gesamtprüfung einschließlich Varianten der Mondknoten und Lilith.
+
+
+## Radix-Textqualität – mittlere Deutung: Deutungsebenen zusammenführen (23.12.2026)
+
+- CI-Gate des ersten mittleren Textpakets: Run #490 (51220861026), Commit 8893834, vollständig grün. Analyze, Tests, Debug-/Release-APK-Build und Upload erfolgreich.
+- Mittlere Herrscherdeutung des Aszendenten erzählt den tatsächlichen Zeichen-/Hausbezug und nennt höchstens die geometrisch engste berechnete Aspektverbindung. Keine erneute Wiedergabe der ausführlichen Aspekttexte.
+- Die zwölf Häuserherrscher werden in der mittleren Ebene knapp mit tatsächlichem Zielhaus und dessen Lebensbereich ausgewiesen. Zusammenlaufende Herrscherwege bleiben sichtbar, ihre vollständigen Ketten stehen ausschließlich in der eigenen Dispositor-Sektion statt zusätzlich in der wiederkehrenden Themenübersicht.
+- Neuer mittlerer Abschluss „Dein Horoskop im Zusammenhang“: wählt einen konkret aspektverbundenen klassischen Planeten als Ausgangspunkt (Anzahl der vorhandenen Verbindungen, dann kleinster Orb, stabile Reihenfolge; keine behauptete objektive Wirkungsstärke), verbindet unterstützende, herausfordernde und eng verflochtene tatsächliche Faktoren mit ihren verfügbaren Häusern sowie der tatsächlich vorhandenen traditionellen Herrscherstellung. Fehlende Faktoren werden nicht ergänzt; bei fehlenden Aspekten keine erfundene Synthese. Kompakt und professionell bleiben in dieser Änderung unverändert.
+- Regression: Jupiter Löwe/Haus 12 mit Sonne in Haus 8 und Mars in Haus 3, Trigon bzw. Quadrat und Zeichenherrscher Sonne. Testet auch fehlende Aspekte und das Entfernen der redundanten Satzschablone in der mittleren Häuserherrscher-Übersicht.
+- CI für dieses Paket noch ausstehend; erst nach grünem Run zur professionellen Deutung wechseln. Keine neue Ephemeriden-, Haus- oder Aspektberechnung. Main, Paket-ID und Lizenzierung unverändert.
+- Nächste Schritte: professionelle Synthese von Wiederholungen entlasten, aber konkrete Faktoren und technische Tiefe erhalten; Varianten von Mondknoten und Lilith korrekt gemeinsam einordnen; Beispieltexte abschließend prüfen.

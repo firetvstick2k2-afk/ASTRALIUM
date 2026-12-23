@@ -598,7 +598,7 @@ void main() {
 
     expect(synthesis.body, contains('Haus 1'));
     expect(synthesis.body, contains('Haus 8'));
-    expect(synthesis.body, contains('Mars steht im Zeichen Waage und steht im 7. Haus'));
+    expect(synthesis.body, contains('Mars steht im Zeichen Waage und im 7. Haus'));
     expect(synthesis.body, contains('führen über ihre jeweiligen traditionellen Herrscher in das 7. Haus'));
     expect(synthesis.body, contains('gemeinsamen Zielpunkt'));
   });
@@ -723,6 +723,60 @@ void main() {
     expect(jupiter.body, isNot(contains('traditioneller Zeichenherrscher')));
   });
 
+
+
+  test('medium chart synthesis connects real aspect partners, houses and ruler', () {
+    final jupiterChart = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'sun', longitudeDegrees: 10),
+        CelestialPosition(bodyId: 'jupiter', longitudeDegrees: 130),
+        CelestialPosition(bodyId: 'mars', longitudeDegrees: 220),
+      ],
+      aspects: const [
+        CalculatedAspect(
+          firstBodyId: 'jupiter', secondBodyId: 'sun',
+          aspect: MajorAspect.trine, exactAngleDegrees: 120,
+          actualSeparationDegrees: 120, orbDegrees: 0,
+        ),
+        CalculatedAspect(
+          firstBodyId: 'jupiter', secondBodyId: 'mars',
+          aspect: MajorAspect.square, exactAngleDegrees: 90,
+          actualSeparationDegrees: 90, orbDegrees: 0,
+        ),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000, 1, 1),
+      ascendantLongitudeDegrees: 150,
+      houseCuspsDegrees: const [150, 180, 210, 240, 270, 300, 330, 0, 30, 60, 90, 120],
+      requestedHouseSystem: 'Equal',
+      effectiveHouseSystem: 'Equal',
+    );
+    final medium = interpreter.interpret(jupiterChart);
+    final synthesis = medium.sections.firstWhere(
+      (section) => section.title == 'Dein Horoskop im Zusammenhang',
+    );
+    expect(synthesis.body, contains('Jupiter im Zeichen Löwe, Haus 12'));
+    expect(synthesis.body, contains('Unterstützung kommt symbolisch von Sonne in Haus 8'));
+    expect(synthesis.body, contains('Eine andere Anforderung bringt Mars in Haus 3'));
+    expect(synthesis.body, contains('Zeichenherrscher von Jupiter ist Sonne'));
+    expect(synthesis.body, isNot(contains('0.00° Orb')));
+    expect(synthesis.body, contains('Rückzug und innere Prozesse'));
+    final compact = interpreter.interpret(jupiterChart, depth: InterpretationDepth.compact);
+    expect(compact.sections.any((s) => s.title == synthesis.title), isFalse);
+  });
+
+  test('medium chart synthesis does not invent a connection without calculated aspects', () {
+    final result = interpreter.interpret(chart);
+    expect(result.sections.any((s) => s.title == 'Dein Horoskop im Zusammenhang'), isFalse);
+  });
+
+  test('medium house summary does not repeat the same explanatory sentence for every house', () {
+    final result = interpreter.interpret(chart);
+    final houses = result.sections.firstWhere((s) => s.title == 'Herrscher der zwölf Häuser');
+    expect(houses.body, isNot(contains('Das verknüpft die Themen dieses Hauses symbolisch')));
+    expect(houses.body, contains('Mars'));
+  });
 
   test('whole-chart synthesis integrates house topics routed through its shared center', () {
     final routedChart = ChartCalculationResult(

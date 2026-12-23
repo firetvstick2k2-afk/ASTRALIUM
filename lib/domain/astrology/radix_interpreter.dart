@@ -152,7 +152,7 @@ class RadixInterpreter {
         }
         sections.add(InterpretationSection(title: 'Persönliche Grundsignatur', subtitle: 'Sonne, Mond und Aszendent', body: parts.join('\n\n')));
         if (asc != null) {
-          final rulerSection = _ascendantRulerInterpretation(chart, asc);
+          final rulerSection = _ascendantRulerInterpretation(chart, asc, depth);
           if (rulerSection != null) sections.add(rulerSection);
         }
         final synthesis = _coreSynthesis(chart, sun, moon, asc, depth);
@@ -194,9 +194,9 @@ class RadixInterpreter {
       }
       // Chart-wide house and dispositor themes follow the individual factor
       // chapters so readers first meet the planets before their connections.
-      final recurringThemes = _recurringThemesSynthesis(chart, positions);
+      final recurringThemes = _recurringThemesSynthesis(chart, positions, depth);
       if (recurringThemes != null) sections.add(recurringThemes);
-      final houseRulers = _houseRulerSynthesis(chart, positions);
+      final houseRulers = _houseRulerSynthesis(chart, positions, depth);
       if (houseRulers != null) sections.add(houseRulers);
       final northNode = _find(chart, 'north_node_mean') ?? _find(chart, 'north_node_true');
       if (northNode != null) {
@@ -333,11 +333,12 @@ class RadixInterpreter {
                   : ''),
         ));
       }
-      // The medium reading already explains each actual aspect in the
-      // factor chapters and the aspect section. Keep the network overview
-      // and cross-layer synthesis for the professional reading to avoid
-      // repeating the same links at several levels.
-      if (depth == InterpretationDepth.professional) {
+      // Medium: one readable cross-layer interpretation. Professional:
+      // technical network and cross-layer relationship sections.
+      if (depth == InterpretationDepth.detailed) {
+        final mediumSynthesis = _mediumWholeChartSynthesis(chart, positions);
+        if (mediumSynthesis != null) sections.add(mediumSynthesis);
+      } else if (depth == InterpretationDepth.professional) {
         final networkSynthesis = _networkSynthesis(chart);
         if (networkSynthesis != null) sections.add(networkSynthesis);
         final wholeChartSynthesis = _wholeChartSynthesis(chart, positions);
@@ -487,6 +488,7 @@ class RadixInterpreter {
   InterpretationSection? _ascendantRulerInterpretation(
     ChartCalculationResult chart,
     double ascendant,
+    InterpretationDepth depth,
   ) {
     final ascSignIndex = _signIndex(ascendant);
     final rulerId = _traditionalRulers[ascSignIndex];
@@ -508,6 +510,38 @@ class RadixInterpreter {
     final house = _houseOf(ruler.longitudeDegrees, chart.houseCuspsDegrees);
     final rulerAspects = chart.aspects.where((aspect) =>
         aspect.firstBodyId == rulerId || aspect.secondBodyId == rulerId).toList();
+    if (depth == InterpretationDepth.detailed) {
+      final ordered = rulerAspects.toList()
+        ..sort((a, b) => a.orbDegrees.compareTo(b.orbDegrees));
+      final nearest = ordered.isEmpty ? null : ordered.first;
+      final partner = nearest == null
+          ? null
+          : nearest.firstBodyId == rulerId
+              ? nearest.secondBodyId
+              : nearest.firstBodyId;
+      final body = 'Der Aszendent im Zeichen $ascSign weist auf die Art hin, '
+          'wie du neuen Situationen begegnest. Sein traditioneller Herrscher ist '
+          '$rulerName im Zeichen $rulerSign' +
+          (house == null ? '.' : ' und im $house. Haus.') +
+          (house == null
+              ? ''
+              : ' Dadurch bekommt dein Auftreten im Lebensbereich '
+                  '${_houses[house - 1]} eine besondere Verbindung zu '
+                  '${_roles[rulerId] ?? rulerName}.') +
+          (nearest == null || partner == null
+              ? ''
+              : ' Die geometrisch engste berechnete Verbindung des Herrschers '
+                  'führt über ${nearest.aspect.displayName} zu ${_bodyName(partner)}. '
+                  'Sie ergänzt die Frage, wie du diesen ersten Zugang gestaltest.') +
+          (ruler.isRetrograde
+              ? ' Die rückläufige Stellung lädt dazu ein, eigene Impulse bewusst zu überprüfen.'
+              : '');
+      return InterpretationSection(
+        title: 'Herrscher des Aszendenten',
+        subtitle: rulerName + ' · ' + ascSign,
+        body: body,
+      );
+    }
     final aspectText = rulerAspects.isEmpty
         ? 'Im gelieferten Aspektbestand ist kein Hauptaspekt dieses Herrschers ausgewiesen.'
         : 'Zu den berechneten Hauptaspekten gehören: ' +
@@ -905,6 +939,7 @@ class RadixInterpreter {
   InterpretationSection? _houseRulerSynthesis(
     ChartCalculationResult chart,
     List<CelestialPosition> positions,
+    InterpretationDepth depth,
   ) {
     if (chart.houseCuspsDegrees.length != 12) return null;
     final byId = <String, CelestialPosition>{
@@ -926,13 +961,21 @@ class RadixInterpreter {
       final destination = destinationHouse == null
           ? ''
           : ' und steht im $destinationHouse. Haus';
-      lines.add(
-        'Haus $houseNumber (' + _houses[index] + ') beginnt im Zeichen ' +
-        sign + '. Sein traditioneller Herrscher ' + _bodyName(rulerId) +
-        ' steht im Zeichen ' + _sign(ruler.longitudeDegrees) +
-        destination + '. Das verknüpft die Themen dieses Hauses symbolisch ' +
-        'mit den Angelegenheiten des Hauses, in dem sein Herrscher steht.',
-      );
+      lines.add(depth == InterpretationDepth.detailed
+          ? 'Haus $houseNumber (' + _houses[index] + ') · ' + sign +
+              ': ' + _bodyName(rulerId) + ' steht im Zeichen ' +
+              _sign(ruler.longitudeDegrees) +
+              (destinationHouse == null
+                  ? '.'
+                  : destinationHouse == houseNumber
+                      ? ', im selben Haus.'
+                      : ' und im $destinationHouse. Haus (' +
+                          _houses[destinationHouse - 1] + ').')
+          : 'Haus $houseNumber (' + _houses[index] + ') beginnt im Zeichen ' +
+              sign + '. Sein traditioneller Herrscher ' + _bodyName(rulerId) +
+              ' steht im Zeichen ' + _sign(ruler.longitudeDegrees) +
+              destination + '. Das verknüpft die Themen dieses Hauses symbolisch ' +
+              'mit den Angelegenheiten des Hauses, in dem sein Herrscher steht.');
       if (destinationHouse != null) {
         routedToHouse.putIfAbsent(destinationHouse, () => <int>[]).add(houseNumber);
       }
@@ -970,6 +1013,7 @@ class RadixInterpreter {
   InterpretationSection? _recurringThemesSynthesis(
     ChartCalculationResult chart,
     List<CelestialPosition> positions,
+    InterpretationDepth depth,
   ) {
     final classical = positions
         .where((position) => _classicalBodies.contains(position.bodyId))
@@ -1046,11 +1090,14 @@ class RadixInterpreter {
         ' im Zeichen ' + _sign(ruler.longitudeDegrees) +
         (rulerHouse == null ? '' : ', Haus ' + rulerHouse.toString()) +
         '. Betroffen sind ' + sources.map(_bodyName).join(', ') +
-        '. Die vorhandenen Wege lauten: ' + paths +
-        '. Damit laufen unterschiedliche Planetenthemen in der traditionellen ' +
-        'Herrscherlogik über denselben Faktor zusammen. Seine Zeichenstellung ' +
-        'und seine tatsächlich vorhandenen Aspekte sind deshalb ein gemeinsamer ' +
-        'Deutungsknoten dieser Themen.',
+        (depth == InterpretationDepth.detailed
+            ? '. Die Themen dieser Planeten treffen sich symbolisch in ' +
+                (_roles[convergence.key] ?? _bodyName(convergence.key)) + '.'
+            : '. Die vorhandenen Wege lauten: ' + paths +
+                '. Damit laufen unterschiedliche Planetenthemen in der traditionellen ' +
+                'Herrscherlogik über denselben Faktor zusammen. Seine Zeichenstellung ' +
+                'und seine tatsächlich vorhandenen Aspekte sind deshalb ein gemeinsamer ' +
+                'Deutungsknoten dieser Themen.'),
       );
     }
 
@@ -1355,8 +1402,122 @@ class RadixInterpreter {
   }
 
 
+  /// A medium reading connects one actual aspect focus with its life areas
+  /// and traditional sign ruler. It does not duplicate the technical aspect
+  /// table, invent missing placements or equate aspect count with strength.
+  InterpretationSection? _mediumWholeChartSynthesis(
+    ChartCalculationResult chart,
+    List<CelestialPosition> positions,
+  ) {
+    final byId = <String, CelestialPosition>{
+      for (final p in positions)
+        if (_classicalBodies.contains(p.bodyId)) p.bodyId: p,
+    };
+    final links = <String, List<CalculatedAspect>>{};
+    for (final aspect in chart.aspects) {
+      if (!byId.containsKey(aspect.firstBodyId) ||
+          !byId.containsKey(aspect.secondBodyId)) continue;
+      links.putIfAbsent(aspect.firstBodyId, () => []).add(aspect);
+      links.putIfAbsent(aspect.secondBodyId, () => []).add(aspect);
+    }
+    if (links.isEmpty) return null;
+    final ordered = links.entries.toList()
+      ..sort((a, b) {
+        final byCount = b.value.length.compareTo(a.value.length);
+        if (byCount != 0) return byCount;
+        final aOrb = a.value.map((x) => x.orbDegrees).reduce((x, y) => x < y ? x : y);
+        final bOrb = b.value.map((x) => x.orbDegrees).reduce((x, y) => x < y ? x : y);
+        final byOrb = aOrb.compareTo(bOrb);
+        return byOrb != 0 ? byOrb : _order(a.key).compareTo(_order(b.key));
+      });
+    final centerId = ordered.first.key;
+    final center = byId[centerId]!;
+    final centerName = _bodyName(centerId);
+    final centerTheme = _roles[centerId] ?? centerName;
+    final centerHouse = _houseOf(center.longitudeDegrees, chart.houseCuspsDegrees);
+    final related = ordered.first.value.toList()
+      ..sort((a, b) {
+        final byOrb = a.orbDegrees.compareTo(b.orbDegrees);
+        if (byOrb != 0) return byOrb;
+        String partner(CalculatedAspect x) =>
+            x.firstBodyId == centerId ? x.secondBodyId : x.firstBodyId;
+        return _order(partner(a)).compareTo(_order(partner(b)));
+      });
+    final supportive = <String>{};
+    final demanding = <String>{};
+    final joined = <String>{};
+    for (final aspect in related) {
+      final otherId = aspect.firstBodyId == centerId
+          ? aspect.secondBodyId : aspect.firstBodyId;
+      final other = byId[otherId]!;
+      final h = _houseOf(other.longitudeDegrees, chart.houseCuspsDegrees);
+      final description = _bodyName(otherId) +
+          (h == null ? '' : ' in Haus $h (${_houses[h - 1]})') +
+          ' – ' + (_roles[otherId] ?? _bodyName(otherId));
+      switch (aspect.aspect) {
+        case MajorAspect.sextile:
+        case MajorAspect.trine:
+          supportive.add(description);
+          break;
+        case MajorAspect.square:
+        case MajorAspect.opposition:
+          demanding.add(description);
+          break;
+        case MajorAspect.conjunction:
+          joined.add(description);
+          break;
+      }
+    }
+    final paragraphs = <String>[
+      '$centerName im Zeichen ${_sign(center.longitudeDegrees)}' +
+          (centerHouse == null
+              ? ''
+              : ', Haus $centerHouse (${_houses[centerHouse - 1]})') +
+          ' ist in den berechneten Aspekten ein guter Ausgangspunkt, um '
+          '$centerTheme mit anderen Themen deines Horoskops zusammenzulesen.',
+      if (supportive.isNotEmpty)
+        'Unterstützung kommt symbolisch von ' + supportive.join('; ') +
+            '. Diese Fähigkeiten oder Bedürfnisse können dir helfen, '
+            'das Thema von $centerName konstruktiv zu gestalten.',
+      if (demanding.isNotEmpty)
+        'Eine andere Anforderung bringt ' + demanding.join('; ') +
+            ' ein. Es lohnt sich, beide Anliegen aufeinander abzustimmen, '
+            'statt eines auf Kosten des anderen durchzusetzen.',
+      if (joined.isNotEmpty)
+        'Eng mit diesem Anliegen verflochten ist ' + joined.join('; ') +
+            '. Beobachte, wie Entscheidungen in einem dieser Bereiche '
+            'auch die jeweils anderen Themen mitberühren.',
+    ];
+    final rulerId = _traditionalRulers[_signIndex(center.longitudeDegrees)];
+    final ruler = byId[rulerId];
+    if (ruler != null && rulerId != centerId) {
+      final rulerHouse = _houseOf(ruler.longitudeDegrees, chart.houseCuspsDegrees);
+      paragraphs.add(
+        'Eine weitere Verbindung ergibt sich aus der traditionellen '
+        'Zeichenherrschaft: Der Zeichenherrscher von $centerName ist '
+        '${_bodyName(rulerId)} im Zeichen ${_sign(ruler.longitudeDegrees)}' +
+        (rulerHouse == null
+            ? '.'
+            : ', Haus $rulerHouse (${_houses[rulerHouse - 1]}).') +
+        ' Damit begegnet das Anliegen von $centerName symbolisch auch '
+        '${_roles[rulerId] ?? _bodyName(rulerId)}. Dieser Herrscherbezug '
+        'ist eine eigene Verbindung, kein zusätzlich berechneter Aspekt.',
+      );
+    }
+    paragraphs.add(centerHouse == null
+        ? 'Welche dieser unterstützenden und herausfordernden Themen erkennst du '
+            'in deinem eigenen Erleben wieder?'
+        : 'Wenn du an ${_houses[centerHouse - 1]} denkst: Was könnte dir '
+            'helfen, diese unterschiedlichen Anliegen gemeinsam zu gestalten?');
+    return InterpretationSection(
+      title: 'Dein Horoskop im Zusammenhang',
+      subtitle: 'Eine persönliche Verbindung von Aspekten und Lebensbereichen',
+      body: paragraphs.join('\n\n'),
+    );
+  }
+
   /// Connects aspect-network hubs with converging traditional dispositor paths.
-  /// This is deliberately part of detailed/professional output only.
+  /// This technical synthesis is deliberately professional-only.
   InterpretationSection? _wholeChartSynthesis(
     ChartCalculationResult chart,
     List<CelestialPosition> positions,
