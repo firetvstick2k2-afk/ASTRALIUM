@@ -50,7 +50,9 @@ void main() {
     final result = await CompanionReading.create(human, animal(AnimalDateAccuracy.approximate), engine);
     expect(result.chapters.first.body, contains('Stier'));
     expect(result.chapters[2].body, isNot(contains('Geburtssonne')));
-    expect(engine.samples, hasLength(2));
+    expect(result.chapters[1].body, contains('Deine Sonne im Zeichen Krebs'));
+    expect(result.chapters[1].body, isNot(contains('Geburtssonne')));
+    expect(engine.samples, isEmpty);
   });
 
   test('uncertain event leaves a separate birth comparison intact', () async {
@@ -60,5 +62,16 @@ void main() {
     expect(result.chapters.first.body, isNot(contains('Sonne')));
     expect(result.chapters[2].body, contains('Fische'));
     expect(result.chapters[2].body, contains('Wassermann'));
+  });
+
+  test('both gifts are interpreted without prompting for answers', () async {
+    const pet = AnimalCompanion(
+      id: 'a', humanProfileId: 'h', name: 'Gismo', species: 'Katze',
+    );
+    final result = await CompanionReading.create(human, pet, null);
+    final text = result.chapters[1].body;
+    expect(text, contains('Du könntest Gismo'));
+    expect(text, contains('Und Gismo könnte dir'));
+    expect(text, isNot(contains('?')));
   });
 }

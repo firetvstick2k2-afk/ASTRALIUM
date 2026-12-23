@@ -54,7 +54,7 @@ class CompanionReading {
         : null;
     final event = start == null || engine == null ? null : await _sun(engine, start);
     final pet = birth == null || engine == null ? null : await _sun(engine, birth);
-    final person = pet == null || engine == null ? null : await _sun(engine, human.birthDate);
+    final person = engine == null ? null : await _sun(engine, human.birthDate);
     const signs = [
       'Widder', 'Stier', 'Zwillinge', 'Krebs', 'Löwe', 'Jungfrau',
       'Waage', 'Skorpion', 'Schütze', 'Steinbock', 'Wassermann', 'Fische',
@@ -131,29 +131,61 @@ class CompanionReading {
         'wohin würdest du schauen? Auf $name oder auf dich selbst, '
         'damals, als du noch so wenig über euch beide wusstest?',
     ]);
+    final gifts = [
+      'Du könntest $name Mut schenken. Wenn du dich auf etwas Neues einlässt '
+          'und dabei in der Nähe bleibst, darf $name im eigenen Tempo folgen.',
+      'Deine Stärke könnte in der Verlässlichkeit liegen. Für dich ist es '
+          'vielleicht nur derselbe Handgriff jeden Morgen. Für $name kann '
+          'er bedeuten, dass die Welt wieder in Ordnung ist.',
+      'Du könntest $name das Gefühl geben, gehört zu werden. Du hältst kurz '
+          'inne, weil du eine kleine Veränderung bemerkst, und gibst $name '
+          'Zeit für eine Antwort.',
+      'Du schenkst $name vielleicht einen sicheren Rückzugsort. Auch wenn '
+          'du selbst Nähe suchst, lässt du Raum, bis $subject von sich aus kommt.',
+    ];
+    final returns = [
+      '$name könnte dir ein Stück Unbeschwertheit zurückgeben. Mitten in '
+          'deinen Plänen ist plötzlich Platz für ein paar Minuten Spiel.',
+      '$name könnte dich zurück in den Augenblick holen. Ein vertrautes '
+          'Geräusch genügt vielleicht, und du merkst, wie sich deine Schultern entspannen.',
+      '$name könnte dir einen neuen Blick auf Vertrautes schenken. Du bleibst '
+          'stehen, weil $subject etwas entdeckt hat, an dem du sonst vorbeigehst.',
+      'Bei $name darfst du vielleicht aufhören, für alle stark zu sein. '
+          'Du musst nichts erklären, um in diesem Moment Nähe zu spüren.',
+    ];
     add('Was ihr euch gegenseitig gebt', [
-      if (give.isNotEmpty)
-        'Für das, was du $name schenkst, hast du diese Worte gewählt: „$give“'
+      if (person != null)
+        'Deine Sonne im Zeichen ${signs[person]} legt dieses Bild nahe. ${gifts[person % 4]}'
       else
-        'Was tust du für $name so selbstverständlich, dass du es selbst kaum noch bemerkst?',
-      if (receive.isNotEmpty)
-        'Und wenn du beschreibst, was von $name zu dir zurückkommt, schreibst du: „$receive“'
+        'Du könntest $name etwas schenken, das leicht übersehen wird. '
+        'Indem du auf die kleinen Zeichen achtest und darauf reagierst, '
+        'lässt du $name spüren, dass es einen Unterschied macht, was $subject braucht.',
+      if (pet != null)
+        'Zur Geburtssonne von $name im Zeichen ${signs[pet]} passt ein zweites Bild. '
+        '${returns[pet % 4]}'
+      else if (event != null)
+        'Die Sonne im Zeichen ${signs[event]} am Tag eures Anfangs gibt '
+        'eurer Verbindung eine eigene Farbe. ${returns[event % 4]}'
+      else if (joy)
+        '$name schenkt dir vielleicht die Freiheit, für einen Moment '
+        'alles stehen zu lassen und von Herzen zu lachen.'
+      else if (comfort || quiet)
+        'Im Gegenzug könnte $name dir einen Ort der Ruhe schenken. '
+        'Gerade an schweren Tagen darfst du hier einfach da sein.'
       else
-        'Und was verändert sich in dir, sobald du die Nähe von $name spürst?',
-      if (give.isNotEmpty && receive.isNotEmpty)
-        'Lies deine beiden Antworten einmal hintereinander. Gibt es einen '
-        'Augenblick, in dem beides zugleich geschieht?',
+        'Und $name könnte dir das Gefühl schenken, erwartet zu werden. '
+        'Wie viel es bedeuten kann, dass jemand ausgerechnet deine Schritte kennt.',
+      if (give.isNotEmpty) 'So hast du es selbst beschrieben: „$give“',
+      if (receive.isNotEmpty) 'Was du von $name empfängst, nennst du „$receive“.',
     ]);
     add('Eure unsichtbare Verbindung', [
       if (character.isNotEmpty) 'So beschreibst du $name in deinen eigenen Worten: „$character“',
       connection,
       if (pet != null)
-        'Die Geburtssonne von $name steht im Zeichen ${signs[pet]}. '
-        'Zum Element ${elements[pet % 4]} passt als Bild ${gestures[pet % 4]}. '
+        'Zu ${signs[pet]} und dem Element ${elements[pet % 4]} passt als Bild ${gestures[pet % 4]}. '
         'Erkennst du darin etwas von $name wieder?',
       if (person != null && pet != null)
-        'Deine Sonne steht im Zeichen ${signs[person]}. '
-        '${person % 4 == pet % 4 ? 'Ihr teilt in dieser Symbolik das Element ${elements[person % 4]}. Wann findet ihr ganz von selbst denselben Takt?' : 'Für dich steht hier ${gestures[person % 4]} als Bild. Wie antwortet $name darauf?'}',
+        '${signs[person]} und ${signs[pet]} – ${person % 4 == pet % 4 ? 'Ihr teilt in dieser Symbolik das Element ${elements[person % 4]}. Wann findet ihr ganz von selbst denselben Takt?' : 'Für dich steht hier ${gestures[person % 4]} als Bild. Wie antwortet $name darauf?'}',
     ]);
     add('Was ihr voneinander lernen könnt', [
       'Wie zeigt dir $name, dass es für heute genug ist? Vielleicht liegt '

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../application/use_cases/companion_reading.dart';
 import '../infrastructure/ephemeris/ephemeris_runtime.dart';
+import '../infrastructure/location/open_meteo_birth_place_geocoder.dart';
+import '../widgets/companion_inputs.dart';
 import '../models/animal_companion.dart';
 import '../models/birth_profile.dart';
 import '../services/animal_companion_store.dart';
@@ -224,16 +226,15 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
   final _birthCountry = TextEditingController();
   final _startPlace = TextEditingController();
   final _character = TextEditingController();
-  final _humanGives = TextEditingController();
-  final _animalGives = TextEditingController();
+  final _geocoder = OpenMeteoBirthPlaceGeocoder();
+  final _birthDate = TextEditingController();
+  final _startDate = TextEditingController();
   final _story = TextEditingController();
 
   late String _humanId;
   AnimalSex _sex = AnimalSex.unknown;
   AnimalDateAccuracy _birthAccuracy = AnimalDateAccuracy.unknown;
   SharedStartType _startType = SharedStartType.firstMet;
-  DateTime? _birthDate;
-  DateTime? _startDate;
 
   @override
   void initState() {
@@ -245,7 +246,7 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
   void dispose() {
     for (final controller in [
       _name, _species, _birthTime, _birthPlace, _birthCountry, _startPlace,
-      _character, _humanGives, _animalGives, _story,
+      _character, _birthDate, _startDate, _story,
     ]) {
       controller.dispose();
     }
@@ -269,7 +270,7 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
 
   void _save() {
     if (!_formKey.currentState!.validate()) return;
-    if (_birthAccuracy == AnimalDateAccuracy.unknown) _birthDate = null;
+    if (_birthAccuracy == AnimalDateAccuracy.unknown) _birthDate.clear();
     final time = _birthTime.text.trim();
     Navigator.of(context).pop(AnimalCompanion(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
@@ -277,17 +278,15 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
       name: _name.text.trim(),
       species: _species.text.trim(),
       sex: _sex,
-      birthDate: _birthDate,
-      birthDateAccuracy: _birthDate == null ? AnimalDateAccuracy.unknown : _birthAccuracy,
+      birthDate: GermanDateFormatter.parse(_birthDate.text),
+      birthDateAccuracy: _birthAccuracy,
       birthTime: time.isEmpty ? null : time,
       birthPlace: _birthPlace.text.trim().isEmpty ? null : _birthPlace.text.trim(),
       birthCountry: _birthCountry.text.trim().isEmpty ? null : _birthCountry.text.trim(),
-      sharedStartDate: _startDate,
+      sharedStartDate: GermanDateFormatter.parse(_startDate.text),
       sharedStartType: _startType,
       sharedStartPlace: _startPlace.text.trim().isEmpty ? null : _startPlace.text.trim(),
       characterDescription: _character.text.trim(),
-      whatHumanGives: _humanGives.text.trim(),
-      whatAnimalGives: _animalGives.text.trim(),
       relationshipStory: _story.text.trim(),
     ));
   }
@@ -313,17 +312,35 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
         ),
       );
 
-  Widget _dateTile(String title, DateTime? date, VoidCallback onTap, {String? subtitle}) =>
-      ListTile(
-        contentPadding: EdgeInsets.zero,
-        title: Text(title, style: const TextStyle(color: Color(0xFFF2E7D2))),
-        subtitle: Text(
-          subtitle ?? _formatDate(date),
-          style: const TextStyle(color: Color(0xFFC0C9D8)),
+  Widget _dateField(String title, TextEditingController controller) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const SizedBox(height: 12),
+      _question(title),
+      TextFormField(
+        controller: controller,
+        keyboardType: TextInputType.number,
+        inputFormatters: [GermanDateFormatter()],
+        decoration: InputDecoration(
+          hintText: 'TT.MM.JJJJ',
+          suffixIcon: IconButton(
+            tooltip: 'Kalender öffnen',
+            icon: const Icon(Icons.calendar_month),
+            onPressed: () async {
+              final date = await _pickDate(GermanDateFormatter.parse(controller.text), title);
+              if (mounted && date != null) controller.text = _formatDate(date);
+            },
+          ),
         ),
-        trailing: const Icon(Icons.calendar_month, color: Color(0xFFE5C98F)),
-        onTap: onTap,
-      );
+        validator: (value) {
+          if (controller == _startDate && (value ?? '').isEmpty) return null;
+          return GermanDateFormatter.parse(value ?? '') == null
+              ? 'Bitte ein gültiges Datum ab 1900 bis heute eingeben.'
+              : null;
+        },
+      ),
+    ],
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -352,7 +369,7 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
                 const SizedBox(height: 12),
                 TextFormField(
                   controller: _name,
-                  decoration: _decoration('Name deines Tieres', hint: 'z. B. Gizmo'),
+                  decoration: _decoration('Name deines Tieres', hint: 'z. B. Gismo'),
                   validator: (value) => value == null || value.trim().isEmpty
                       ? 'Bitte den Namen deines Tieres eingeben'
                       : null,
@@ -391,19 +408,11 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
                   ],
                   onChanged: (value) => setState(() {
                     _birthAccuracy = value ?? AnimalDateAccuracy.unknown;
-                    if (_birthAccuracy == AnimalDateAccuracy.unknown) _birthDate = null;
+                    if (_birthAccuracy == AnimalDateAccuracy.unknown) _birthDate.clear();
                   }),
                 ),
                 if (_birthAccuracy != AnimalDateAccuracy.unknown)
-                  _dateTile(
-                    'Geburtsdatum',
-                    _birthDate,
-                    () async {
-                      final date = await _pickDate(_birthDate, 'Geburtsdatum auswählen');
-                      if (date != null) setState(() => _birthDate = date);
-                    },
-                    subtitle: _birthDate == null ? 'Bitte auswählen' : _formatDate(_birthDate),
-                  ),
+                  _dateField('Geburtsdatum', _birthDate),
                 const SizedBox(height: 12),
                 TextFormField(
                   controller: _birthTime,
@@ -419,9 +428,11 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
                   },
                 ),
                 const SizedBox(height: 8),
-                TextFormField(
+                CompanionPlaceField(
+                  geocoder: _geocoder,
                   controller: _birthPlace,
-                  decoration: _decoration('Geburtsort (optional)', hint: 'Ort oder Region'),
+                  country: _birthCountry,
+                  label: 'Geburtsort (optional)',
                 ),
                 const SizedBox(height: 8),
                 TextFormField(
@@ -434,15 +445,8 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
                   'Das Datum eures Einzugs, der Adoption, Übergabe oder ersten Begegnung ist eine eigene Ebene – kein Ersatz für das Geburtsdatum.',
                   style: TextStyle(color: Color(0xFFC0C9D8), height: 1.4, fontSize: 12),
                 ),
-                _dateTile(
-                  'Datum eures gemeinsamen Anfangs',
-                  _startDate,
-                  () async {
-                    final date = await _pickDate(_startDate, 'Gemeinsamen Anfang auswählen');
-                    if (date != null) setState(() => _startDate = date);
-                  },
-                  subtitle: _startDate == null ? 'Optional – kann später ergänzt werden' : _formatDate(_startDate),
-                ),
+                _dateField('Datum eures gemeinsamen Anfangs (optional)', _startDate),
+                const SizedBox(height: 14),
                 DropdownButtonFormField<SharedStartType>(
                   isExpanded: true,
                   value: _startType,
@@ -457,9 +461,10 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
                   onChanged: (value) => setState(() => _startType = value ?? SharedStartType.firstMet),
                 ),
                 const SizedBox(height: 8),
-                TextFormField(
+                CompanionPlaceField(
+                  geocoder: _geocoder,
                   controller: _startPlace,
-                  decoration: _decoration('Ort eures gemeinsamen Anfangs (optional)'),
+                  label: 'Ort eures gemeinsamen Anfangs (optional)',
                 ),
                 const SizedBox(height: 18),
                 const _FormSectionTitle('Was macht euch aus?'),
@@ -468,20 +473,6 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
                   decoration: _decoration('Wie ist dein Tier?', hint: 'Sein / ihr Wesen, Eigenheiten, Vorlieben …'),
                   minLines: 2,
                   maxLines: 4,
-                ),
-                const SizedBox(height: 8),
-                TextFormField(
-                  controller: _humanGives,
-                  decoration: _decoration('Was schenkst du deinem Tier?', hint: 'Sicherheit, Fürsorge, Freiheit …'),
-                  minLines: 2,
-                  maxLines: 3,
-                ),
-                const SizedBox(height: 8),
-                TextFormField(
-                  controller: _animalGives,
-                  decoration: _decoration('Was schenkt dein Tier dir?', hint: 'Nähe, Trost, Freude, Vertrauen …'),
-                  minLines: 2,
-                  maxLines: 3,
                 ),
                 const SizedBox(height: 8),
                 TextFormField(

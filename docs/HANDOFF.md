@@ -569,3 +569,8 @@ Bei „Jupiter im Löwen im 12. Haus“ darf ASTRALIUM nicht bei einer allgemein
 - Unter Horoskope → Mensch-Tier-Horoskop ein verknüpftes Tier antippen. Fünf Kapitel verwenden die eigenen Worte aus dem Profil. Die Auswahl der Motive Trost, Ruhe und Freude ist regelbasiert. Die Texte entstehen lokal.
 - Mit aktiver Ephemeride werden Anfang und gesicherte Geburt getrennt betrachtet. Ausschließlich geozentrische Sonnenzeichen, sofern beide UTC-Randzeiten des möglichen Kalendertags übereinstimmen. Erste Gegenüberstellung der Sonnenzeichen von Mensch und Tier. Keine erfundene Geburtszeit, keine Häuser. Ohne Ephemeride bleibt die persönliche Lesung zugänglich.
 - Offen bleiben der Ausbau der individuellen Erzählungen, vollständiges Tier-Radix, Aspekt-Synastrie, weitere Ereignisfaktoren, PDF und Geräteprüfung. Tests in test/application/use_cases/companion_reading_test.dart.
+
+## Tierprofil – Rückmeldung zum ersten Praxistest
+
+- Namensbeispiel Gismo. Beide Daten unterstützen Zifferneingabe mit automatischen Punkten und Kalender. Geburtsort und gemeinsamer Anfang nutzen ab drei Zeichen die Online-Suche von Open-Meteo mit Region und verfügbaren Postleitzahlen. Freitext bleibt möglich.
+- Die beiden Fragen zum gegenseitigen Geben entfallen ausdrücklich. Die Lesung deutet beide Richtungen eigenständig. Frühere Angaben bleiben als Zitate lesbar. Die menschliche Sonne kann auch bei unbekannter Tiergeburt berücksichtigt werden. Ein Ereigniszeichen wird nur der Beziehung zugeordnet.

@@ -26,7 +26,7 @@ class OpenMeteoBirthPlaceGeocoder implements BirthPlaceGeocoder {
     final uri = Uri.https(
       'geocoding-api.open-meteo.com',
       '/v1/search',
-      {'name': normalized, 'count': '10', 'language': 'en', 'format': 'json'},
+      {'name': normalized, 'count': '10', 'language': 'de', 'format': 'json'},
     );
     final json = await _getJson(uri);
     final rawResults = json['results'];
@@ -52,6 +52,11 @@ class OpenMeteoBirthPlaceGeocoder implements BirthPlaceGeocoder {
       }
       final place = GeocodedBirthPlace(
         name: name,
+        region: item['admin1']?.toString(),
+        district: item['admin2']?.toString(),
+        postcodes: item['postcodes'] is List
+            ? (item['postcodes'] as List).map((code) => code.toString()).toList()
+            : const [],
         latitudeDegrees: latitude.toDouble(),
         longitudeDegrees: longitude.toDouble(),
         timeZoneId: timezone,
