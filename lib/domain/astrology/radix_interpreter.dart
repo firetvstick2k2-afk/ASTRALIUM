@@ -175,19 +175,15 @@ class RadixInterpreter {
         final i = _signIndex(p.longitudeDegrees);
         final house = _houseOf(p.longitudeDegrees, chart.houseCuspsDegrees);
         final title = _factorName(p.bodyId) + ' im ' + _signs[i] + (house == null ? '' : ' · Haus ' + house.toString());
-        final mediumPlanet = depth == InterpretationDepth.detailed &&
-            _classicalBodies.contains(p.bodyId);
-        var body = mediumPlanet
-            ? _mediumPlanetMeaning(p, i, house)
-            : _positionMeaning(p.bodyId, _signs[i], _qualities[i]);
-        if (!mediumPlanet) {
-          body += ' Das Element ' + _elements[i] + ' gibt der Symbolik eine zusätzliche Färbung.';
-          if (house != null) body += ' Im ' + house.toString() + '. Haus richtet sich dieser Themenbereich besonders auf ' + _houses[house - 1] + '.';
-        }
-        if (p.isRetrograde) body += ' Die Position ist als rückläufig markiert; astrologisch wird dies häufig als stärker nach innen gerichtete oder überprüfende Ausdrucksweise gelesen.';
+        final lilith = p.bodyId == 'lilith_mean' || p.bodyId == 'lilith_osculating';
+        final mean = p.bodyId == 'lilith_osculating' ? _find(chart, 'lilith_mean') : null;
+        var body = lilith
+            ? _lilithMeaning(p, mean, chart, depth, house)
+            : _planetMeaning(p, i, house, depth);
+        if (p.isRetrograde && !lilith) body += ' Die Position ist als rückläufig markiert; astrologisch wird dies häufig als stärker nach innen gerichtete oder überprüfende Ausdrucksweise gelesen.';
         final relationshipContext = _factorRelationshipContext(p, chart, positions, depth);
         if (relationshipContext != null) body += '\n\n' + relationshipContext;
-        if (depth == InterpretationDepth.professional) {
+        if (depth == InterpretationDepth.professional && mean == null) {
           body += '\n\nPersönliche Reflexionsfrage: ' + _reflectionPrompt(p.bodyId);
         }
         sections.add(InterpretationSection(title: title, subtitle: _roles[p.bodyId], body: body));
@@ -198,28 +194,8 @@ class RadixInterpreter {
       if (recurringThemes != null) sections.add(recurringThemes);
       final houseRulers = _houseRulerSynthesis(chart, positions, depth);
       if (houseRulers != null) sections.add(houseRulers);
-      final northNode = _find(chart, 'north_node_mean') ?? _find(chart, 'north_node_true');
-      if (northNode != null) {
-        final southLongitude = (northNode.longitudeDegrees + 180) % 360;
-        final northHouse = _houseOf(northNode.longitudeDegrees, chart.houseCuspsDegrees);
-        final southHouse = _houseOf(southLongitude, chart.houseCuspsDegrees);
-        final method = northNode.bodyId == 'north_node_mean'
-            ? 'Mittlerer nördlicher Mondknoten'
-            : 'Wahrer nördlicher Mondknoten';
-        final southLine = 'Südlicher Mondknoten: ' + _sign(southLongitude) +
-            (southHouse == null ? '' : ' · Haus ' + southHouse.toString());
-        final northLine = method + ': ' + _sign(northNode.longitudeDegrees) +
-            (northHouse == null ? '' : ' · Haus ' + northHouse.toString());
-        sections.add(InterpretationSection(
-          title: 'Mondknotenachse',
-          subtitle: 'Gegenüberliegende Punkte · ' + (northNode.bodyId == 'north_node_mean' ? 'mittlere' : 'wahre') + ' Berechnung',
-          body: northLine + '\n' + southLine +
-              '\n\nDie Mondknoten sind die Schnittpunkte der Mondbahn mit der Ekliptik. In der astrologischen Symbolik wird der nördliche Knoten oft mit neuen Erfahrungen und Entwicklungsschritten verbunden, der südliche mit vertrauten Mustern und bereits verfügbaren Fähigkeiten. Beide Pole gehören zusammen: Es geht nicht darum, eine Seite abzuwerten, sondern um ein bewusstes Gleichgewicht. Diese Deutung beschreibt keine festgelegte Lebensaufgabe und kein Schicksal.' +
-              (depth == InterpretationDepth.professional
-                  ? '\n\nDie Achse wird aus dem tatsächlich gelieferten nördlichen Knoten und seinem geometrisch gegenüberliegenden Punkt gebildet. Ein südlicher Knoten wird nicht als unabhängige Ephemeridenposition vorausgesetzt.'
-                  : ''),
-        ));
-      }
+      final axis = _nodeAxis(chart, depth);
+      if (axis != null) sections.add(axis);
       final balancePositions = positions
           .where((position) => _classicalBodies.contains(position.bodyId))
           .toList();
@@ -410,7 +386,7 @@ class RadixInterpreter {
   /// Die mittlere Ebene erklärt das Thema im tatsächlich berechneten
   /// Lebensfeld. Zeichen, Haus und Planet stehen nicht als drei unabhängige
   /// Definitionsbausteine nebeneinander.
-  String _mediumPlanetMeaning(CelestialPosition position, int signIndex, int? house) {
+  String _planetMeaning(CelestialPosition position, int signIndex, int? house, InterpretationDepth depth) {
     final sign = _signs[signIndex];
     final quality = _qualities[signIndex];
     final houseTopic = house == null ? null : _houses[house - 1];
@@ -453,36 +429,128 @@ class RadixInterpreter {
       'pluto' => 'Pluto im Zeichen $sign stellt Wandlungsprozesse symbolisch in einen Zusammenhang, der $quality sein kann.',
       _ => '${_bodyName(position.bodyId)} steht im Zeichen $sign.',
     };
-    return '$opening $signContext' +
+    final introduction = depth == InterpretationDepth.detailed
+        ? '$opening $signContext'
+        : '$signContext Das Zeichen gehört zum Element ${_elements[signIndex]}.';
+    return introduction +
         (houseTopic == null
             ? ''
             : ' Im $house. Haus – $houseTopic – erhält dieses Thema '
                 'einen konkreten Lebensbezug. $application');
   }
 
-  String _positionMeaning(String id, String sign, String quality) {
-    if (id == 'lilith_mean' || id == 'lilith_osculating') {
-      final method = id == 'lilith_mean'
-          ? 'Die mittlere Mond-Lilith glättet die Bewegung des Mondapogäums.'
-          : 'Die wahre/osculierende Mond-Lilith folgt dem momentanen oskulierenden Mondapogäum und kann stärker schwanken.';
-      return method + ' In der astrologischen Symbolik steht Lilith für Autonomie, Grenzen, nicht angepasste Bedürfnisse und Themen, bei denen ein Mensch sich nicht vereinnahmen lassen möchte. Im Zeichen ' +
-          sign + ' kann sich dieses Motiv auf eine ' + quality +
-          ' Weise zeigen. Das ist eine Einladung zur Reflexion, keine Diagnose und kein Urteil über die Persönlichkeit. Schwarze Mond-Lilith ist kein Planet und nicht identisch mit dem Asteroiden 1181 Lilith.';
+  String _variantComparison(
+    CelestialPosition mean,
+    CelestialPosition other,
+    ChartCalculationResult chart,
+    InterpretationDepth depth,
+  ) {
+    final a = mean.longitudeDegrees;
+    final b = other.longitudeDegrees;
+    final first = _houseOf(a, chart.houseCuspsDegrees);
+    final second = _houseOf(b, chart.houseCuspsDegrees);
+    final sameSign = _signIndex(a) == _signIndex(b);
+    final distance = ((a - b + 180) % 360 - 180).abs();
+    final notes = [
+      if (depth == InterpretationDepth.professional)
+        'Abstand in ekliptikaler Länge: ${distance.toStringAsFixed(2)}°.',
+      if (sameSign)
+        'Beide Varianten betonen dieselbe Zeichenqualität (${_sign(a)}).'
+      else
+        'Je nach Rechenmethode wechselt die Betonung von ${_sign(a)} zu ${_sign(b)}.',
+      if (first != null && second != null)
+        if (first == second)
+          'Der Lebensbereich bleibt derselbe – ${_houses[first - 1]}.'
+        else
+          'Vergleiche, wie du das Thema in zwei Bereichen erlebst – '
+              '${_houses[first - 1]} und ${_houses[second - 1]}.',
+      'Die beiden Werte beschreiben denselben Punkt nach unterschiedlichen '
+          'Verfahren. Sie zählen als ein Deutungsthema.',
+    ];
+    return notes.join(' ');
+  }
+
+  InterpretationSection? _nodeAxis(
+    ChartCalculationResult chart,
+    InterpretationDepth depth,
+  ) {
+    final mean = _find(chart, 'north_node_mean');
+    final exact = _find(chart, 'north_node_true');
+    if (mean == null && exact == null) return null;
+    String place(double longitude) {
+      final house = _houseOf(longitude, chart.houseCuspsDegrees);
+      return _sign(longitude) + (house == null ? '' : ' · Haus $house');
     }
-    final personalMeaning = switch (id) {
-      'mercury' => 'Du nimmst Informationen auf, ordnest Eindrücke und findest deinen eigenen Zugang, Gedanken auszudrücken. In manchen Situationen hilft es dir, erst zu sortieren und dann zu sprechen.',
-      'venus' => 'In Beziehungen und bei persönlichen Entscheidungen zeigt sich, was dir wirklich wertvoll ist. Du darfst darauf achten, ob du aus echter Zuneigung handelst oder eher versuchst, Erwartungen zu erfüllen.',
-      'mars' => 'Wenn dir etwas wichtig ist, brauchst du einen Weg, deinen Willen und deine Energie konstruktiv einzusetzen. Beobachte, wann Entschlossenheit dich voranbringt und wann aus Druck unnötige Reibung entsteht.',
-      'jupiter' => 'Du entwickelst dich besonders dort weiter, wo du deinen Horizont erweitern und einen Sinn in dem erkennen kannst, was du tust. Hilfreich ist, Zuversicht mit einem realistischen Blick zu verbinden.',
-      'saturn' => 'Bei diesem Thema wächst Vertrauen oft Schritt für Schritt. Du kannst lernen, Verantwortung zu übernehmen, ohne dir dabei mehr aufzubürden, als tatsächlich zu dir gehört.',
-      'uranus' => 'Du brauchst bei diesem Thema wahrscheinlich Freiraum, eigene Lösungen zu finden. Veränderung kann befreiend wirken, wenn sie nicht nur aus dem Wunsch entsteht, Einschränkungen möglichst schnell hinter dir zu lassen.',
-      'neptune' => 'Deine Vorstellungskraft und Empfänglichkeit können dir einen feinen Zugang zu diesem Lebensbereich geben. Gleichzeitig hilft es, Wünsche und tatsächliche Gegebenheiten immer wieder auseinanderzuhalten.',
-      'pluto' => 'In diesem Lebensbereich können Fragen von Vertrauen, Kontrolle und Veränderung eine größere Tiefe bekommen. Du musst nicht alles festhalten; manchmal entsteht Stärke gerade dadurch, dass du einen Wandel bewusst zulässt.',
-      _ => 'Dieses Thema kann auf eine sehr persönliche Weise Teil deiner Entwicklung werden.',
-    };
-    return personalMeaning + ' Im Zeichen ' + sign +
-        ' erhält dieses Thema eine ' + quality +
-        ' Grundfärbung. Welche Seite davon in deinem Leben sichtbar wird, hängt auch von Hausstellung, Aspekten und dem Zusammenspiel mit den übrigen Faktoren ab.';
+
+    String axis(CelestialPosition node) {
+      final north = node.longitudeDegrees;
+      final south = (north + 180) % 360;
+      final label = node.bodyId == 'north_node_mean' ? 'Mittlerer' : 'Wahrer';
+      return '$label nördlicher Mondknoten: ${place(north)}\n'
+          'Südlicher Mondknoten: ${place(south)}';
+    }
+
+    const steps = [
+      'selbst den ersten Schritt zu tun', 'dir Zeit für Beständigkeit zu nehmen',
+      'neugierig nachzufragen', 'deine Bedürfnisse auszusprechen',
+      'etwas Eigenes zu zeigen', 'eine Idee praktisch zu erproben',
+      'eine Entscheidung gemeinsam zu treffen', 'dich auf tiefe Nähe einzulassen',
+      'deine Perspektive zu erweitern', 'ein langfristiges Ziel zu verfolgen',
+      'einen ungewohnten Weg zu wählen', 'Ungewissheit auszuhalten',
+    ];
+    String question(CelestialPosition node) {
+      final index = _signIndex(node.longitudeDegrees);
+      return 'Wie hilft dir die vertraute Fähigkeit, ${steps[(index + 6) % 12]}, '
+          'wenn du versuchst, ${steps[index]}?';
+    }
+
+    return InterpretationSection(
+      title: 'Mondknotenachse',
+      subtitle: 'Vertraute Fähigkeiten und neue Erfahrungen',
+      body: [
+        if (mean != null) axis(mean),
+        if (exact != null) axis(exact),
+        'Am südlichen Mondknoten kannst du nach vertrauten Fähigkeiten fragen. '
+            'Der nördliche Pol regt dazu an, mit diesen Fähigkeiten etwas Neues auszuprobieren.',
+        if (mean != null && exact != null)
+          _variantComparison(mean, exact, chart, depth),
+        if (mean != null) question(mean),
+        if (exact != null && (mean == null ||
+            _signIndex(mean.longitudeDegrees) != _signIndex(exact.longitudeDegrees)))
+          question(exact),
+        if (depth == InterpretationDepth.professional)
+          'Die Mondknoten liegen auf der Schnittlinie von Mondbahnebene und Ekliptik. '
+              'Der mittlere Knoten glättet kurzfristige Schwankungen, der wahre folgt '
+              'der momentanen Bahnebene. Der Südpunkt liegt jeweils 180° gegenüber.',
+      ].join('\n\n'),
+    );
+  }
+
+  String _lilithMeaning(
+    CelestialPosition p,
+    CelestialPosition? mean,
+    ChartCalculationResult chart,
+    InterpretationDepth depth,
+    int? house,
+  ) {
+    final i = _signIndex(p.longitudeDegrees);
+    return [
+      if (p.bodyId == 'lilith_mean')
+        'Die mittlere Mond-Lilith glättet die Bewegung des Mondapogäums.'
+      else
+        'Diese Variante folgt dem momentanen oskulierenden Mondapogäum '
+            'und kann stärker schwanken.',
+      if (mean == null)
+        'Die Schwarze Mond-Lilith bezeichnet den erdfernsten Punkt der '
+            'Mondbahn. Sie ist vom Asteroiden 1181 Lilith zu unterscheiden. '
+            'Symbolisch geht es darum, eigene Grenzen wahrzunehmen.',
+      if (mean == null || _signIndex(mean.longitudeDegrees) != i)
+        'Wie setzt du Grenzen? Im Zeichen ${_signs[i]} könnte deine '
+            'Antwort so ausfallen – ${_qualities[i]}.',
+      if (mean != null) _variantComparison(mean, p, chart, depth),
+      if (mean == null && house != null)
+        'Wo brauchst du mehr Freiraum im Bereich „${_houses[house - 1]}“?',
+    ].join(' ');
   }
 
   InterpretationSection? _ascendantRulerInterpretation(
@@ -1381,12 +1449,9 @@ class RadixInterpreter {
         balanceText + ' Die engste Verbindung in dieser Gruppe ist der Kontakt zu ' +
         _bodyName(closest.key) + ' mit ' +
         closest.value.orbDegrees.toStringAsFixed(2) + '° Orb. ' +
-        'Das ist eine Aussage über die geometrische Nähe zum exakten Aspekt, ' +
-        'nicht über einen objektiv messbaren Einfluss oder eine pauschale Rangordnung. ' +
-        'In der Deutung bedeutet das Zusammenspiel: Unterstützende Kontakte können ' +
-        'Ressourcen zwischen den Themen zugänglich machen, während Spannungsaspekte ' +
-        'unterschiedliche Anforderungen sichtbar halten. Beides gehört zum selben ' +
-        'Gesamtbild und sollte nicht getrennt voneinander gelesen werden.',
+        (supportiveCount > 0 && tensionCount > 0
+            ? 'Welche der leichteren Verbindungen hilft dir, mit der Spannung umzugehen?'
+            : ''),
       );
     }
 
@@ -1579,18 +1644,14 @@ class RadixInterpreter {
       final sourceNames = sources.map(_bodyName).join(', ');
       final house = _houseOf(center.longitudeDegrees, chart.houseCuspsDegrees);
       paragraphs.add(
-        _bodyName(centerId) + ' bildet einen gemeinsamen Schwerpunkt auf '
-        'zwei Ebenen: Der Faktor ist mit ' + partnerNames +
-        ' durch mehrere tatsächlich vorhandene Aspektverbindungen in das '
-        'Radix-Netz eingebunden und zugleich der traditionelle Dispositor '
-        'der Themen von ' + sourceNames + '. ' +
-        'Seine Stellung im Zeichen ' + _sign(center.longitudeDegrees) +
-        (house == null ? '' : ' und im ' + house.toString() + '. Haus') +
-        ' verbindet damit die Aspektbeziehungen und die zusammenlaufenden '
-        'Herrscherwege. Für die Gesamtauslegung ist dieser Faktor deshalb '
-        'nicht nur ein einzelnes Planetenthema: Seine konkrete Zeichen-, '
-        'Haus- und Aspektstellung färbt mehrere miteinander verbundene '
-        'Bereiche des Horoskops.',
+        '${_bodyName(centerId)} bildet einen gemeinsamen Schwerpunkt '
+        'im Zeichen ${_sign(center.longitudeDegrees)}'
+        '${house == null ? '' : ' in Haus $house'}. '
+        'Aspektverbindungen bestehen zu $partnerNames. '
+        'In den Herrscherketten von $sourceNames erscheint '
+        '${_bodyName(centerId)} als der traditionelle Dispositor. '
+        'Das gemeinsame Thema ist „${_roles[centerId]}“.'
+        '${house == null ? '' : ' Besonders anschaulich wird es im Bereich „${_houses[house - 1]}“.'}',
       );
       if (chart.houseCuspsDegrees.length == 12) {
         final routedHouses = <int>[];
@@ -1605,13 +1666,8 @@ class RadixInterpreter {
                   ' (' + _houses[number - 1] + ')')
               .join(', ');
           paragraphs.add(
-            'Auch die Häuserherrschaft bindet diesen Schwerpunkt konkret '
-            'ein: ' + _bodyName(centerId) + ' ist traditioneller Herrscher von ' +
-            houseNames + '. Da derselbe Faktor zugleich die genannten '
-            'Aspektverbindungen trägt und mehrere Dispositorwege aufnimmt, '
-            'laufen diese Hausbereiche symbolisch in seinem tatsächlichen '
-            'Zeichen- und Hausstand zusammen. Das beschreibt eine gemeinsame '
-            'Deutungsebene, keine Ursache-Wirkungs-Kette.',
+            '${_bodyName(centerId)} ist traditioneller Herrscher von $houseNames. '
+            'Wie wirken Entscheidungen in diesen Lebensbereichen aufeinander zurück?',
           );
         }
       }
@@ -1622,12 +1678,10 @@ class RadixInterpreter {
         final hubNames = hubs.map(_bodyName).join(', ');
         final rulerNames = convergentRulers.map(_bodyName).join(', ');
         paragraphs.add(
-          'Das Aspektnetz und die Dispositorwege zeigen beide wiederkehrende '
-          'Schwerpunkte, führen in den vorliegenden Daten jedoch nicht zum '
-          'selben Faktor zusammen. Die Aspektknoten sind ' + hubNames +
-          '; die zusammenlaufenden traditionellen Herrscherwege führen zu ' +
-          rulerNames + '. Diese Ebenen sollten gemeinsam gelesen, aber nicht '
-          'zu einer direkten Verbindung erklärt werden, die das Radix nicht zeigt.',
+          'Knotenpunkte im Aspektnetz: $hubNames. '
+          'Die Herrscherketten bündeln sich bei anderen Faktoren ($rulerNames). '
+          'Welche Themen erlebst du im direkten Zusammenspiel, welche kehren '
+          'in unterschiedlichen Situationen wieder?',
         );
       } else {
         return null;
@@ -1638,12 +1692,8 @@ class RadixInterpreter {
       title: 'Gesamtsynthese des Radix',
       subtitle: 'Zusammenführung von Aspektnetz und Dispositorstruktur',
       body: paragraphs.join('\n\n') +
-          '\n\nDiese Synthese verbindet nur Faktoren, die sowohl im '
-          'gelieferten Aspektgefüge als auch in den nachvollziehbaren '
-          'traditionellen Dispositorwegen tatsächlich eine gemeinsame Rolle '
-          'spielen. Wo diese Überschneidung fehlt, wird keine Verbindung '
-          'behauptet. Die Aussagen sind astrologische Deutungen der '
-          'Berechnungsdaten und keine Kausalbehauptungen oder Vorhersagen.',
+          '\n\nDie Gewichtung ist eine astrologische Lesart der berechneten '
+          'Beziehungen und erlaubt keine Vorhersage.',
     );
   }
 

@@ -490,6 +490,58 @@ void main() {
     expect(result.sections.where((section) => section.title.startsWith('Mondknoten im')).isEmpty, isTrue);
   });
 
+  test('both readings compare variants across the zodiac boundary', () {
+    final variants = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'north_node_true', longitudeDegrees: 1),
+        CelestialPosition(bodyId: 'north_node_mean', longitudeDegrees: 359),
+        CelestialPosition(bodyId: 'lilith_osculating', longitudeDegrees: 42),
+        CelestialPosition(bodyId: 'lilith_mean', longitudeDegrees: 41),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000),
+      houseCuspsDegrees: const [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330],
+      requestedHouseSystem: 'Whole Sign',
+      effectiveHouseSystem: 'Whole Sign',
+    );
+    for (final depth in [InterpretationDepth.detailed, InterpretationDepth.professional]) {
+      final sections = interpreter.interpret(variants, depth: depth).sections;
+      final axis = sections.singleWhere((s) => s.title == 'Mondknotenachse').body;
+      expect(axis, contains('Mittlerer nördlicher Mondknoten: Fische · Haus 12'));
+      expect(axis, contains('Südlicher Mondknoten: Jungfrau · Haus 6'));
+      expect(axis, contains('Wahrer nördlicher Mondknoten: Widder · Haus 1'));
+      expect(axis, contains('Südlicher Mondknoten: Waage · Haus 7'));
+      final lilith = sections.singleWhere((s) => s.title.startsWith('Schwarze Mond-Lilith (wahre')).body;
+      expect(lilith, contains('dieselbe Zeichenqualität (Stier)'));
+      expect(lilith, contains('Werte, Besitz und Selbstwert'));
+      expect(lilith, isNot(contains('Asteroiden')));
+      if (depth == InterpretationDepth.professional) {
+        expect(axis, contains('2.00°'));
+        expect(lilith, contains('1.00°'));
+      } else {
+        expect(axis, isNot(contains('ekliptikaler Länge')));
+      }
+    }
+  });
+
+  test('true node alone needs neither a mean position nor houses', () {
+    final data = ChartCalculationResult(
+      positions: const [
+        CelestialPosition(bodyId: 'north_node_true', longitudeDegrees: 15),
+      ],
+      engineId: 'test-engine',
+      engineVersion: '1.0',
+      calculatedAtUtc: DateTime.utc(2000),
+    );
+    final axis = interpreter.interpret(data).sections.singleWhere(
+      (s) => s.title == 'Mondknotenachse',
+    );
+    expect(axis.body, contains('Wahrer nördlicher Mondknoten: Widder'));
+    expect(axis.body, isNot(contains('Haus')));
+    expect(axis.body, isNot(contains('Mittlerer')));
+  });
+
   test('Lilith interpretation distinguishes mean and osculating definitions', () {
     final lilithChart = ChartCalculationResult(
       positions: const [
@@ -824,7 +876,7 @@ void main() {
     expect(synthesis.body, contains('Jupiter bildet einen gemeinsamen Schwerpunkt'));
     expect(synthesis.body, contains('traditioneller Herrscher von Haus 9'));
     expect(synthesis.body, contains('Haus 12'));
-    expect(synthesis.body, contains('laufen diese Hausbereiche symbolisch'));
+    expect(synthesis.body, contains('Horizonterweiterung und Sinnsuche'));
   });
 
   test('whole-chart synthesis does not invent house links without complete cusps', () {
@@ -866,7 +918,7 @@ void main() {
     );
 
     expect(synthesis.body, contains('Jupiter bildet einen gemeinsamen Schwerpunkt'));
-    expect(synthesis.body, isNot(contains('Auch die Häuserherrschaft bindet')));
+    expect(synthesis.body, isNot(contains('traditioneller Herrscher von Haus')));
   });
 
   test('whole-chart synthesis connects an aspect hub with converging dispositors only in professional output', () {

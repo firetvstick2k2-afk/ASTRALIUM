@@ -556,3 +556,10 @@ Bei „Jupiter im Löwen im 12. Haus“ darf ASTRALIUM nicht bei einer allgemein
 - Regression: Jupiter Löwe/Haus 12 mit Sonne in Haus 8 und Mars in Haus 3, Trigon bzw. Quadrat und Zeichenherrscher Sonne. Testet auch fehlende Aspekte und das Entfernen der redundanten Satzschablone in der mittleren Häuserherrscher-Übersicht.
 - CI für dieses Paket noch ausstehend; erst nach grünem Run zur professionellen Deutung wechseln. Keine neue Ephemeriden-, Haus- oder Aspektberechnung. Main, Paket-ID und Lizenzierung unverändert.
 - Nächste Schritte: professionelle Synthese von Wiederholungen entlasten, aber konkrete Faktoren und technische Tiefe erhalten; Varianten von Mondknoten und Lilith korrekt gemeinsam einordnen; Beispieltexte abschließend prüfen.
+
+## Radix – mittlere und professionelle Texte (23.12.2026)
+
+- Ausgangsstand b786acc, Flutter CI #491 erfolgreich. Nur development.
+- Eine Mondknotenachse zeigt alle gelieferten Varianten mit jeweils gegenüberliegendem Südpunkt. Die Fragen greifen die Zeichen beider Pole auf. Lilith behält die beiden Methodentitel und erläutert das gemeinsame Thema einmal. Die professionelle Ebene nennt den kürzesten Längenabstand.
+- Die professionelle Planetenbeschreibung verwendet die individuellen Zeichentexte und Hausbezüge. Die Netzbetrachtung erklärt die Orb-Reihenfolge einmal. Der Abschluss benennt Aspektpartner, Wege über traditionelle Dispositoren und verfügbare Häuser.
+- Regressionen für den Übergang 359°/1°, gleiche Lilith-Zeichen und den alleinigen wahren Knoten ohne Häuser ergänzt. Keine Änderungen an Ephemeriden, Kompaktmodus oder Lizenzierung. CI zum neuen Commit in Actions prüfen.
