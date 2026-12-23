@@ -298,6 +298,21 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
         labelStyle: const TextStyle(color: Color(0xFFE5C98F)),
       );
 
+  Widget _question(String text) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            text,
+            style: const TextStyle(
+              color: Color(0xFFE5C98F),
+              fontSize: 14,
+              height: 1.35,
+            ),
+          ),
+        ),
+      );
+
   Widget _dateTile(String title, DateTime? date, VoidCallback onTap, {String? subtitle}) =>
       ListTile(
         contentPadding: EdgeInsets.zero,
@@ -319,15 +334,18 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
         child: Form(
           key: _formKey,
           child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(vertical: 8),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
+                _question('Zu welchem Menschen gehört dieses Profil?'),
                 DropdownButtonFormField<String>(
+                  isExpanded: true,
                   value: _humanId,
-                  decoration: _decoration('Zu welchem Menschen gehört dieses Profil?'),
+                  decoration: const InputDecoration(),
                   items: widget.profiles.map((profile) => DropdownMenuItem(
                     value: profile.id,
-                    child: Text(profile.name),
+                    child: Text(profile.name, overflow: TextOverflow.ellipsis),
                   )).toList(),
                   onChanged: (value) => setState(() => _humanId = value ?? _humanId),
                 ),
@@ -339,6 +357,7 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
                       ? 'Bitte den Namen deines Tieres eingeben'
                       : null,
                 ),
+                const SizedBox(height: 12),
                 TextFormField(
                   controller: _species,
                   decoration: _decoration('Tierart', hint: 'z. B. Katze, Hund, Pferd'),
@@ -348,6 +367,7 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
                 ),
                 const SizedBox(height: 10),
                 DropdownButtonFormField<AnimalSex>(
+                  isExpanded: true,
                   value: _sex,
                   decoration: _decoration('Geschlecht'),
                   items: const [
@@ -359,9 +379,11 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
                 ),
                 const SizedBox(height: 18),
                 const _FormSectionTitle('Geburtsdaten deines Tieres'),
+                _question('Wie genau ist das Geburtsdatum bekannt?'),
                 DropdownButtonFormField<AnimalDateAccuracy>(
+                  isExpanded: true,
                   value: _birthAccuracy,
-                  decoration: _decoration('Wie genau ist das Geburtsdatum bekannt?'),
+                  decoration: const InputDecoration(),
                   items: const [
                     DropdownMenuItem(value: AnimalDateAccuracy.exact, child: Text('Genau bekannt')),
                     DropdownMenuItem(value: AnimalDateAccuracy.approximate, child: Text('Ungefähr / geschätzt')),
@@ -382,6 +404,7 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
                     },
                     subtitle: _birthDate == null ? 'Bitte auswählen' : _formatDate(_birthDate),
                   ),
+                const SizedBox(height: 12),
                 TextFormField(
                   controller: _birthTime,
                   decoration: _decoration('Geburtszeit (optional)', hint: 'HH:MM'),
@@ -421,6 +444,7 @@ class _AnimalCompanionDialogState extends State<_AnimalCompanionDialog> {
                   subtitle: _startDate == null ? 'Optional – kann später ergänzt werden' : _formatDate(_startDate),
                 ),
                 DropdownButtonFormField<SharedStartType>(
+                  isExpanded: true,
                   value: _startType,
                   decoration: _decoration('Was war dieser Moment?'),
                   items: const [
